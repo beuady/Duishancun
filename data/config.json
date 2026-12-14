@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "day": {
+    "stamina_max": 12,
+    "action_costs": {
+      "plant": 1,
+      "water_plot": 1,
+      "water_field": 2,
+      "forage": 3
+    }
+  },
+  "crops": [
+    { "id": "hong_taicai", "name": "红苔菜", "days": 2, "seed": 2, "price": 5,  "food": 1, "tier": "速生", "color": "#d14059" },
+    { "id": "suanmiao",    "name": "蒜苗",   "days": 2, "seed": 2, "price": 5,  "food": 1, "tier": "速生", "color": "#73d173" },
+    { "id": "baicai",      "name": "白菜",   "days": 3, "seed": 3, "price": 7,  "food": 2, "tier": "口粮", "color": "#ccf0b8" },
+    { "id": "luobo",       "name": "萝卜",   "days": 3, "seed": 3, "price": 7,  "food": 2, "tier": "口粮", "color": "#f2e6e6" },
+    { "id": "dabiandou",   "name": "大扁豆", "days": 4, "seed": 4, "price": 11, "food": 2, "tier": "均衡", "color": "#947542" },
+    { "id": "xihulu",      "name": "西葫芦", "days": 4, "seed": 4, "price": 11, "food": 2, "tier": "均衡", "color": "#4db852" },
+    { "id": "sijidou",     "name": "四季豆", "days": 4, "seed": 5, "price": 13, "food": 2, "tier": "均衡", "color": "#5cc770" },
+    { "id": "piaogua",     "name": "瓢瓜",   "days": 5, "seed": 6, "price": 16, "food": 2, "tier": "均衡", "color": "#9edb6b" },
+    { "id": "caomi",       "name": "糙米",   "days": 5, "seed": 6, "price": 17, "food": 3, "tier": "主粮", "color": "#e0c257" },
+    { "id": "dasuan",      "name": "大蒜",   "days": 6, "seed": 8, "price": 23, "food": 1, "tier": "高价", "color": "#f5f0d1" },
+    { "id": "nangua",      "name": "南瓜",   "days": 6, "seed": 9, "price": 26, "food": 3, "tier": "高价", "color": "#f58a24" }
+  ],
+  "start": {
+    "money": 50,
+    "family": 4,
+    "day": 1,
+    "inventory": { "baicai": 2, "caomi": 2 }
+  },
+  "welfare": {
+    "start": 65,
+    "max": 100,
+    "ending_threshold": 80
+  },
+  "harvest": {
+    "yield": 2,
+    "growth_watered_days": 2,
+    "growth_dry_days": 1
+  },
+  "house": {
+    "stage2_cost": 200,
+    "stage2_family": 3,
+    "stage2_welfare_gain": 15,
+    "stage3_cost": 500,
+    "stage3_family": 2,
+    "stage3_welfare_gain": 20
+  },
+  "food": {
+    "welfare_gain_full": 4,
+    "welfare_loss_per_portion": 7,
+    "wild_goods_food": 2
+  },
+  "weather": {
+    "rain_chance": 0.28,
+    "rain_from_day": 2
+  },
+  "market": {
+    "period_days": 3,
+    "hot_multiplier": 1.6,
+    "hot_crop_count": 3,
+    "wild_goods_price": 14,
+    "wild_goods_market_price": 18
+  },
+  "player": {
+    "speed": 250.0,
+    "interact_range": 76.0,
+    "spawn": [250, 440]
+  },
+  "world": {
+    "viewport": [1280, 720],
+    "bounds": [24, 165, 1256, 636],
+    "plot": {
+      "cols": 5,
+      "rows": 3,
+      "size": [104, 88],
+      "origin": [350, 290],
+      "inset": 4
+    },
+    "zones": {
+      "mountain": [320, 145, 580, 95],
+      "house": [30, 230, 290, 230],
+      "well": [30, 480, 150, 110],
+      "market": [950, 210, 310, 300]
+    }
+  }
+}
