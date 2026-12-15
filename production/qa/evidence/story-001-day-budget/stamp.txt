@@ -1,0 +1,9 @@
+Reviewed-Content-Hash: src/main/main.gd 5d7ec0ac39350f537280eaa205fa23987f8eed01
+Reviewed-Content-Hash: src/main/main.tscn 7e4d32ca927cfd4c962be70047c667fbcccf16a6
+Reviewed-Content-Hash: src/day/day_budget.gd adf5e4907cb3d8ff0aeb346be47c9dbb26cb7399
+Reviewed-Content-Hash: src/world/farm_world.gd 844bedda7bc499a98a203150b4c0c560f55b4615
+Reviewed-Content-Hash: src/world/crop_type.gd 13cb64da80a4b65bb0364ab256e01a1259ad445b
+Reviewed-Content-Hash: src/config/game_config.gd 974e90d84feb0da5467955e6adaefb052ae8f23c
+Reviewed-Content-Hash: data/config.json 7362435e172c393fbd6217b48db7a2d504289245
+Reviewed-Content-Hash: data/config-notes.md 97f7b556878ea031e7f9bb51a5acfb056491dc2e
+Reviewed-Content-Hash: project.godot f3bb2490f4c9eee0d54055e8875af5be4006c2bf
