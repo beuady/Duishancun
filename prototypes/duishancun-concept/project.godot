@@ -1,6 +1,10 @@
-; PROTOTYPE - NOT FOR PRODUCTION
-; Question: 堆山村种地 + 口粮 + 大平镇卖菜，能否让「瓦房 → 红砖两层楼、安居乐业」形成节奏感？
-; Date: 2026-12-14
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
 
