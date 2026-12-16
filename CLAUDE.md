@@ -67,6 +67,13 @@ See `docs/COLLABORATIVE-DESIGN-PRINCIPLE.md` for full protocol and examples.
 > **First session?** Say "make me a game" (`/prototype`), or run `/start` to begin
 > the guided onboarding flow.
 
+## Documentation Language
+
+- 所有生成的文档（`design/`、`docs/`、`production/` 下的 Markdown）正文使用简体中文。
+- 专有名词保留英文：Godot、GDScript、ADR、TR-ID、Story、Epic、AC 等。
+- 结构性字段和标题保持英文，不翻译：`Status`、`Type`、`Estimate`、`Layer`、`ADR`、`Requirement`、`Acceptance Criteria`、`Test Evidence`、`Dependencies`、`Files` 等。技能和脚本依赖这些键名做解析。
+- 代码注释与代码标识符不受此节约束，沿用 `project.yaml` 中的 `naming` 规则。
+
 ## Coding Standards
 
 @.claude/docs/coding-standards.md

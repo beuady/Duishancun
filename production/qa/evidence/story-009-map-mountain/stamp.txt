@@ -1,0 +1,2 @@
+Reviewed-Content-Hash: prototypes/duishancun-concept/Scenes/map_mountain.tscn fa194cf93bfccdb32e10f08a7a72cc98ce99f1a3
+Reviewed-Content-Hash: prototypes/duishancun-concept/Scenes/player.gd 5ebdadd6d78f773d31cb7240acbf66190b34bab8

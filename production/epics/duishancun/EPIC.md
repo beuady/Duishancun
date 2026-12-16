@@ -37,3 +37,6 @@ brief 的 6 条 Features：
 | 004 | 市场会压价：卖多了跌价、隔天回涨 | Logic | Ready | N/A |
 | 005 | 地会累：连作减产、轮作休耕恢复 | Logic | Ready | N/A |
 | 006 | 余粮加工：腌菜 / 干菜 | Integration | Ready | N/A |
+| 007 | 底图：农田家园（`Scenes/map_farm_home.tscn`，田块 / 小院 / 塘） | Visual/Feel | Ready | N/A |
+| 008 | 底图：菜市场（大平镇，`Scenes/map_market.tscn`，摊位 / 卖菜点） | Visual/Feel | Ready | N/A |
+| 009 | 底图：山上（`Scenes/map_mountain.tscn`，小道 / 山顶 / 采集点） | Visual/Feel | Ready | N/A |

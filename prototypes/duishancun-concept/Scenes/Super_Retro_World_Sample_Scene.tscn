@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://ct4jmth5pdq0b"]
 
-[ext_resource type="TileSet" uid="uid://m21v8yum2f4y" path="res://addons/SuperRetroWorld_Farming/Tilesets/Super_Retro_Tilesets.tres" id="1_ot2lp"]
+[ext_resource type="TileSet" uid="uid://m21v8yum2f4y" path="res://Tilesets/Super_Retro_Tilesets.tres" id="1_ot2lp"]
 
 [node name="Sample_scene" type="Node2D"]
 position = Vector2(400, 0)
