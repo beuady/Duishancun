@@ -1,12 +1,12 @@
 # Story 002: 米缸与背篓分开：晚饭吃你留的、卖菜卖你挑的
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: L
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: [set by /dev-story when implementation begins]
+> **Last Updated**: 2026-12-16
 
 ## Context
 
@@ -66,14 +66,13 @@
 
 ## Files
 
-*计划中的文件；`/dev-story` 会用实际改动的文件替换本表。*
-
 - `src/food/rice_jar.gd`
 - `src/market/market_stall.gd`
-
-（`qa.level: minimal` — 不写测试文件）
-
----
+- `src/config/game_config.gd`
+- `src/world/farm_world.gd`
+- `src/main/main.gd`
+- `data/config.json`
+- `data/config-notes.md`
 
 ## QA Test Cases
 

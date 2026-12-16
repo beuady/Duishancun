@@ -14,6 +14,10 @@ config/name="堆山村原型"
 run/main_scene="res://Scenes/map_farm_home.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+MapRouter="*res://Scenes/map_router.gd"
+
 [display]
 
 window/size/viewport_width=1280

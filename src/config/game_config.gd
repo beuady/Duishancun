@@ -30,13 +30,16 @@ var crop_index_by_id: Dictionary
 var start_money: int
 var start_family: int
 var start_day: int
-## Crop id to portions the family already has on day 1.
-var start_inventory: Dictionary
+## Crop id to units already in the basket on day 1.
+var start_basket: Dictionary
+## Crop id to units already in the rice jar on day 1.
+var start_rice_jar: Dictionary
 
 # --- 安居 (family welfare) -------------------------------------------------
 var welfare_start: float
 var welfare_max: float
 var welfare_ending_threshold: float
+var welfare_fail_threshold: float
 
 # --- Harvest and growth ----------------------------------------------------
 var harvest_yield: int
@@ -52,9 +55,11 @@ var house_stage3_family: int
 var house_stage3_welfare_gain: float
 
 # --- Dinner ----------------------------------------------------------------
+var food_portions_per_person: int
 var food_welfare_gain: float
 var food_welfare_loss_per_portion: float
 var wild_goods_food: int
+var food_transfer_batch_size: int
 
 # --- Weather ---------------------------------------------------------------
 var rain_chance: float
@@ -115,12 +120,14 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	config.start_money = int(start_data["money"])
 	config.start_family = int(start_data["family"])
 	config.start_day = int(start_data["day"])
-	config.start_inventory = (start_data["inventory"] as Dictionary).duplicate()
+	config.start_basket = (start_data["basket"] as Dictionary).duplicate()
+	config.start_rice_jar = (start_data["rice_jar"] as Dictionary).duplicate()
 
 	var welfare_data: Dictionary = data["welfare"]
 	config.welfare_start = float(welfare_data["start"])
 	config.welfare_max = float(welfare_data["max"])
 	config.welfare_ending_threshold = float(welfare_data["ending_threshold"])
+	config.welfare_fail_threshold = float(welfare_data["fail_threshold"])
 
 	var harvest_data: Dictionary = data["harvest"]
 	config.harvest_yield = int(harvest_data["yield"])
@@ -136,9 +143,11 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	config.house_stage3_welfare_gain = float(house_data["stage3_welfare_gain"])
 
 	var food_data: Dictionary = data["food"]
+	config.food_portions_per_person = int(food_data["portions_per_person"])
 	config.food_welfare_gain = float(food_data["welfare_gain_full"])
 	config.food_welfare_loss_per_portion = float(food_data["welfare_loss_per_portion"])
 	config.wild_goods_food = int(food_data["wild_goods_food"])
+	config.food_transfer_batch_size = int(food_data["transfer_batch_size"])
 
 	var weather_data: Dictionary = data["weather"]
 	config.rain_chance = float(weather_data["rain_chance"])

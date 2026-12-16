@@ -26,12 +26,14 @@
     "money": 50,
     "family": 4,
     "day": 1,
-    "inventory": { "baicai": 2, "caomi": 2 }
+    "basket": { "caomi": 2 },
+    "rice_jar": { "baicai": 2 }
   },
   "welfare": {
     "start": 65,
     "max": 100,
-    "ending_threshold": 80
+    "ending_threshold": 80,
+    "fail_threshold": 0
   },
   "harvest": {
     "yield": 2,
@@ -47,9 +49,11 @@
     "stage3_welfare_gain": 20
   },
   "food": {
+    "portions_per_person": 1,
     "welfare_gain_full": 4,
     "welfare_loss_per_portion": 7,
-    "wild_goods_food": 2
+    "wild_goods_food": 2,
+    "transfer_batch_size": 4
   },
   "weather": {
     "rain_chance": 0.28,

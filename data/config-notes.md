@@ -41,8 +41,8 @@ label shown when selecting seed, `color` = the plot marker colour.
 | `start.money` | 50 | Cash the family begins day 1 with. |
 | `start.family` | 4 | Mouths to feed each night; also the opening family size. |
 | `start.day` | 1 | Calendar day the run begins on; drives rain/market rolling. |
-| `start.inventory.baicai` | 2 | 白菜 portions already in the basket on day 1. |
-| `start.inventory.caomi` | 2 | 糙米 portions already in the basket on day 1. |
+| `start.basket.caomi` | 2 | 糙米 portions already in the basket on day 1 (available to sell or pour into the rice jar). |
+| `start.rice_jar.baicai` | 2 | 白菜 portions already in the rice jar on day 1 (2 × 2 = 4 dinner portions, enough for night 1). |
 
 ## `welfare`
 
@@ -51,6 +51,7 @@ label shown when selecting seed, `color` = the plot marker colour.
 | `welfare.start` | 65 | 安居 (family welfare) at day 1. |
 | `welfare.max` | 100 | Ceiling 安居 can climb to. |
 | `welfare.ending_threshold` | 80 | 安居 needed for the 安居乐业 ending once the brick house stands. |
+| `welfare.fail_threshold` | 0 | 安居 at or below which「一家挨饿散伙」triggers and ends the run. |
 
 ## `harvest`
 
@@ -75,9 +76,11 @@ label shown when selecting seed, `color` = the plot marker colour.
 
 | Key | Value | What it does |
 |-----|-------|--------------|
-| `food.welfare_gain_full` | 4 | 安居 gained by a night where every mouth is fed. |
+| `food.portions_per_person` | 1 | Dinner food portions consumed per family member each night (`FarmWorld.dinner_need`). |
+| `food.welfare_gain_full` | 4 | 安居 gained by a night where every mouth is fed from the rice jar. |
 | `food.welfare_loss_per_portion` | 7 | 安居 lost per portion still missing after the night's meal. |
-| `food.wild_goods_food` | 2 | Portions one bundle of mountain goods covers at dinner. |
+| `food.wild_goods_food` | 2 | Portions one bundle of mountain goods covers at dinner when stored in the rice jar. |
+| `food.transfer_batch_size` | 4 | Units moved per batch transfer between basket and rice jar at home (`FarmWorld`). |
 
 ## `weather`
 
