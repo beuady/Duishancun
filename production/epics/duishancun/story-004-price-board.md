@@ -2,7 +2,7 @@
 
 > **Epic**: 堆山村
 > **Status**: Ready
-> **Layer**: Core
+> **Layer**: Feature
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (minimal — no control manifest)

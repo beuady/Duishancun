@@ -29,14 +29,19 @@ brief 的 6 条 Features：
 
 ## Stories
 
-| # | Story | Type | Status | ADR |
-|---|-------|------|--------|-----|
-| 001 | 一天有预算：体力 12 与只在家过夜 | Logic | Complete | N/A |
-| 002 | 米缸与背篓分开：晚饭吃你留的、卖菜卖你挑的 | Integration | Ready | N/A |
-| 003 | 库存会变：背篓上限与速生菜变蔫 | Logic | Ready | N/A |
-| 004 | 市场会压价：卖多了跌价、隔天回涨 | Logic | Ready | N/A |
-| 005 | 地会累：连作减产、轮作休耕恢复 | Logic | Ready | N/A |
-| 006 | 余粮加工：腌菜 / 干菜 | Integration | Ready | N/A |
-| 007 | 底图：农田家园（`Scenes/map_farm_home.tscn`，田块 / 小院 / 塘） | Visual/Feel | Ready | N/A |
-| 008 | 底图：菜市场（大平镇，`Scenes/map_market.tscn`，摊位 / 卖菜点） | Visual/Feel | Ready | N/A |
-| 009 | 底图：山上（`Scenes/map_mountain.tscn`，小道 / 山顶 / 采集点） | Visual/Feel | Ready | N/A |
+按 `design/gdd/systems-index.md` 的顺序执行（Story 编号保持不变，仅调整执行顺序）：
+
+| Order | System | Story | Layer | Type | Status | ADR |
+|-------|--------|-------|-------|------|--------|-----|
+| 1 | 1 作物与物品数据表 | 无独立 story（数据在 `data/config.json`） | Foundation | — | — | N/A |
+| 2 | 2 世界地图与场景切换 | 007 农田家园 / 008 菜市场 / 009 山上 | Foundation | Visual/Feel | In Progress | N/A |
+| 3 | 3 日程与天气 | 无独立 story（并入 001 的过夜与天气结算、004 的赶集日） | Foundation | — | — | N/A |
+| 4 | 5 体力与过夜结算 | 001 一天有预算：体力 12 与只在家过夜 | Core | Logic | Complete | N/A |
+| 5 | 7 背篓与库存变质 | 003 库存会变：背篓上限与速生菜变蔫 | Core | Logic | Ready | N/A |
+| 6 | 4 移动与互动 | 无独立 story（E / U 键与拨菜面板并入 002） | Core | — | — | N/A |
+| 7 | 8 米缸与安居度 | 002 米缸与背篓分开 | Core | Integration | In Progress | N/A |
+| 8 | 9 市场与动态定价 | 004 市场会压价：卖多了跌价、隔天回涨 | Feature | Logic | Ready | N/A |
+| 9 | 6 农耕与地力 | 005 地会累：连作减产、轮作休耕恢复 | Feature | Logic | Ready | N/A |
+| 10 | 10 余粮加工 | 006 余粮加工：腌菜 / 干菜 | Feature | Integration | Ready | N/A |
+| 11 | 11 家园升级与胜负 | 010 家园升级与胜负：攒钱盖房、安居乐业或一家散伙 | Feature | Logic | Ready | N/A |
+| 12 | 12 HUD 与可读性反馈 | 无独立 story（跨 story 收尾，见 Build order 第 4 步） | Presentation | — | — | N/A |

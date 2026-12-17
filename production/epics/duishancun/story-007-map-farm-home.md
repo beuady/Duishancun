@@ -2,7 +2,7 @@
 
 > **Epic**: 堆山村 (duishancun)
 > **Status**: In Progress
-> **Layer**: Presentation
+> **Layer**: Foundation
 > **Type**: Visual/Feel
 > **Estimate**: S
 > **Manifest Version**: N/A (minimal — no control manifest)

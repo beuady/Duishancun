@@ -1,0 +1,133 @@
+# Entity registry — 堆山村
+# LAYOUT: a section is a column-0 key holding a block list; an entry is "  - name: VALUE";
+# its fields sit two columns past the dash. Values here are owned by the source GDD.
+# Source of truth for numbers: data/config.json (crops). Changing a value here without
+# changing the GDD (design/gdd/crop-item-data.md) is a conflict, not an edit.
+
+entities: []
+
+items:
+  - name: 红苔菜
+    id: hong_taicai
+    seed: 2
+    price: 5
+    days: 2
+    food: 1
+    wilts: true
+    tier: 速生
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+  - name: 蒜苗
+    id: suanmiao
+    seed: 2
+    price: 5
+    days: 2
+    food: 1
+    wilts: true
+    tier: 速生
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+  - name: 白菜
+    id: baicai
+    seed: 3
+    price: 7
+    days: 3
+    food: 2
+    wilts: false
+    tier: 口粮
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+  - name: 萝卜
+    id: luobo
+    seed: 3
+    price: 7
+    days: 3
+    food: 2
+    wilts: false
+    tier: 口粮
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+  - name: 大扁豆
+    id: dabiandou
+    seed: 4
+    price: 11
+    days: 4
+    food: 2
+    wilts: false
+    tier: 均衡
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+  - name: 西葫芦
+    id: xihulu
+    seed: 4
+    price: 11
+    days: 4
+    food: 2
+    wilts: false
+    tier: 均衡
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+  - name: 四季豆
+    id: sijidou
+    seed: 5
+    price: 13
+    days: 4
+    food: 2
+    wilts: false
+    tier: 均衡
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+  - name: 瓢瓜
+    id: piaogua
+    seed: 6
+    price: 16
+    days: 5
+    food: 2
+    wilts: false
+    tier: 均衡
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+  - name: 糙米
+    id: caomi
+    seed: 6
+    price: 17
+    days: 5
+    food: 3
+    wilts: false
+    tier: 主粮
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+  - name: 大蒜
+    id: dasuan
+    seed: 8
+    price: 23
+    days: 6
+    food: 1
+    wilts: false
+    tier: 高价
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+  - name: 南瓜
+    id: nangua
+    seed: 9
+    price: 26
+    days: 6
+    food: 3
+    wilts: false
+    tier: 高价
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+  - name: 山货
+    id: wild_goods
+    seed: 0
+    price: 14
+    market_price: 18
+    days: 0
+    food: 2
+    wilts: false
+    tier: 山货
+    source: design/gdd/crop-item-data.md
+    referenced_by: []
+
+formulas: []
+constants: []
