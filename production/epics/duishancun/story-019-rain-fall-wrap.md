@@ -1,7 +1,7 @@
 # Story 019: 雨丝在可玩带内斜向下落并循环接回
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Presentation
 > **Type**: Visual/Feel
 > **Estimate**: M
@@ -98,7 +98,7 @@
 - `qa.level: minimal` 测试豁免；1280×720 截图不豁免。
 - 验收可临时调高 `weather.rain_chance` 后过夜，验收完改回。
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created — `production/qa/evidence/rain-anim/`
 
 ---
 

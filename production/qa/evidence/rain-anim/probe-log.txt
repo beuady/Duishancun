@@ -1,0 +1,20 @@
+ready=true day=1 rainy=false
+shot 01-clear-day1 err=0 size=1280x720
+clear hud_has_rain_check day=1 rainy=false
+after overnight day=2 rainy=true msg=第2天到了！体力已回满。
+shot 02-rain-burst-00 err=0 size=1280x720
+burst-00 drops=341 on=336 left=0 right=5 min_top_y=56.9 max_bottom=622.9
+shot 02-rain-burst-01 err=0 size=1280x720
+burst-01 drops=341 on=330 left=6 right=5 min_top_y=78.8 max_bottom=622.8
+shot 02-rain-burst-02 err=0 size=1280x720
+burst-02 drops=341 on=325 left=11 right=5 min_top_y=75.8 max_bottom=619.8
+shot 02-rain-burst-03 err=0 size=1280x720
+burst-03 drops=341 on=327 left=10 right=4 min_top_y=75.5 max_bottom=619.5
+shot 02-rain-burst-04 err=0 size=1280x720
+burst-04 drops=341 on=319 left=18 right=4 min_top_y=71.6 max_bottom=615.6
+shot 03-rain-after-wrap err=0 size=1280x720
+after-wrap drops=341 on=315 left=26 right=0 min_top_y=54.4 max_bottom=623.4
+bands left=24 right=7 top=17 bottom=12
+shot 04-rain-later-fill err=0 size=1280x720
+later-fill drops=341 on=312 left=29 right=0 min_top_y=68.4 max_bottom=612.4
+bands left=20 right=5 top=27 bottom=23

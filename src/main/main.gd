@@ -80,6 +80,16 @@ const HORIZON_Y := 155.0
 const ROAD_TOP := 595.0
 const ROAD_HEIGHT := 42.0
 const BOTTOM_HUD_HEIGHT := 96.0
+## One rain layer for story 019: current slope 6:16, wrap inside the playable band.
+const RAIN_SLOPE_DX := 6.0
+const RAIN_SLOPE_DY := 16.0
+const RAIN_FALL_SPEED := 180.0
+const RAIN_LINE_WIDTH := 2.5
+const RAIN_COLOR := Color(0.8, 0.9, 1.0, 0.55)
+const RAIN_COL_STEP := 46.0
+const RAIN_ROW_STEP := 48.0
+const RAIN_RIGHT_RESERVE := 240.0
+const RAIN_RIGHT_RESERVE_BAND := 36.0
 
 # Presentation palette — art, not balance; tuning lives in data/config.json.
 const SKY_CLEAR := Color(0.70, 0.86, 0.94)
@@ -145,6 +155,9 @@ var _opening_first_plant_done := false
 var _brick_goal_shown := false
 ## Reset reloads the farm through MapRouter; keep a live short message if one is up.
 var _keep_message_on_transition := false
+## Screen-space rain tops. Seeded once per run; each drop only slides along the slope.
+var _rain_tops: Array[Vector2] = []
+var _rain_clock_msec := -1
 
 
 func _ready() -> void:
@@ -195,6 +208,7 @@ func _reset() -> void:
 	_brick_goal_shown = false
 	_keep_message_on_transition = false
 	_clear_yellow_message()
+	_seed_rain()
 	if _router != null:
 		_router.force_farm()
 
@@ -1119,11 +1133,111 @@ func _draw_crop_ripe(rect: Rect2, crop_color: Color, keep_tuft: bool = false) ->
 	_stamp_pixels(rect, shine, highlight)
 
 
+func _playable_rain_rect() -> Rect2:
+	var width := float(_config.viewport_size.x)
+	var height := float(_config.viewport_size.y)
+	return Rect2(0.0, TOP_HUD_HEIGHT, width, height - BOTTOM_HUD_HEIGHT - TOP_HUD_HEIGHT)
+
+
+func _seed_rain() -> void:
+	_rain_tops.clear()
+	_rain_clock_msec = -1
+	if _config == null:
+		return
+	var width := float(_config.viewport_size.x)
+	var play := _playable_rain_rect()
+	var row_end := play.end.y - RAIN_SLOPE_DY
+	var index := 0
+	var rain_x := 12.0
+	while rain_x < width + RAIN_RIGHT_RESERVE:
+		var rain_y := play.position.y
+		while rain_y <= row_end:
+			var off_right := rain_x >= width
+			var in_top_band := rain_y <= play.position.y + RAIN_RIGHT_RESERVE_BAND
+			if not off_right or in_top_band:
+				var stagger_x := float((index * 13) % 17)
+				var stagger_y := float((index * 19) % 23)
+				var top := Vector2(rain_x + stagger_x, rain_y + stagger_y)
+				if top.y > row_end:
+					top.y = row_end
+				_rain_tops.append(top)
+				index += 1
+			rain_y += RAIN_ROW_STEP
+		rain_x += RAIN_COL_STEP
+
+
+func _advance_rain(delta: float) -> void:
+	if delta <= 0.0 or _rain_tops.is_empty():
+		return
+	var play := _playable_rain_rect()
+	var width := play.size.x
+	var slope := RAIN_SLOPE_DX / RAIN_SLOPE_DY
+	var dy := RAIN_FALL_SPEED * delta
+	var dx := dy * slope
+	for i in range(_rain_tops.size()):
+		var top := _rain_tops[i]
+		top.y += dy
+		top.x -= dx
+		while top.y + RAIN_SLOPE_DY >= play.end.y:
+			var overflow := top.y + RAIN_SLOPE_DY - play.end.y
+			top.y = play.position.y
+			if top.x < 0.0:
+				top.x += width
+			top.y += overflow
+			top.x -= overflow * slope
+		_rain_tops[i] = top
+
+
+func _clip_line_to_rect(p0: Vector2, p1: Vector2, rect: Rect2) -> PackedVector2Array:
+	var dx := p1.x - p0.x
+	var dy := p1.y - p0.y
+	var t0 := 0.0
+	var t1 := 1.0
+	var edges: Array[Vector2] = [
+		Vector2(-dx, p0.x - rect.position.x),
+		Vector2(dx, rect.end.x - p0.x),
+		Vector2(-dy, p0.y - rect.position.y),
+		Vector2(dy, rect.end.y - p0.y),
+	]
+	for edge in edges:
+		var p := edge.x
+		var q := edge.y
+		if is_zero_approx(p):
+			if q < 0.0:
+				return PackedVector2Array()
+			continue
+		var r := q / p
+		if p < 0.0:
+			if r > t1:
+				return PackedVector2Array()
+			if r > t0:
+				t0 = r
+		else:
+			if r < t0:
+				return PackedVector2Array()
+			if r < t1:
+				t1 = r
+	return PackedVector2Array([
+		Vector2(p0.x + t0 * dx, p0.y + t0 * dy),
+		Vector2(p0.x + t1 * dx, p0.y + t1 * dy),
+	])
+
+
 func _draw_rain() -> void:
-	for rain_x in range(20, int(_config.viewport_size.x), 55):
-		for rain_y in range(60, int(_config.viewport_size.y) - 70, 65):
-			_canvas.draw_line(Vector2(rain_x, rain_y), Vector2(rain_x - 6, rain_y + 16),
-				Color(0.8, 0.9, 1.0, 0.55), 2.5)
+	if _rain_tops.is_empty():
+		_seed_rain()
+	var now := Time.get_ticks_msec()
+	if _rain_clock_msec < 0:
+		_rain_clock_msec = now
+	else:
+		_advance_rain(float(now - _rain_clock_msec) / 1000.0)
+		_rain_clock_msec = now
+	var play := _playable_rain_rect()
+	for top in _rain_tops:
+		var bottom := Vector2(top.x - RAIN_SLOPE_DX, top.y + RAIN_SLOPE_DY)
+		var clipped := _clip_line_to_rect(top, bottom, play)
+		if clipped.size() == 2:
+			_canvas.draw_line(clipped[0], clipped[1], RAIN_COLOR, RAIN_LINE_WIDTH)
 
 
 func _format_basket_items() -> String:
