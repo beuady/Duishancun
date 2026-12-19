@@ -1,7 +1,7 @@
 # Story 026: 播放挂钩：分地图晴雨 BGM、雨声底噪与必做短音
 
 > **Epic**: 堆山村
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Polish
 > **Type**: Integration
 > **Estimate**: L
@@ -119,3 +119,18 @@
 
 - Depends on: `production/epics/duishancun/story-025-audio-assets-draft.md`
 - Unlocks: `production/epics/duishancun/story-027-audio-listen-accept.md`
+
+## Completion Notes
+**Completed**: 2026-12-19
+**Criteria**: 10/10 passing
+**Deviations**: ADVISORY — 故事 Manifest Version 为 N/A，现行 control-manifest 为 2026-12-17。过夜淡出 0.35 秒写在 `src/audio/audio_director.gd`，协调方已保留。
+**Test Evidence**: production/qa/evidence/audio-bgm/（qa.level minimal 下 Integration 测试豁免；听辨记录、探针日志与 1280×720 截图仍在）
+**Reviewed by**: self, no independent review
+**Run result**: OBSERVED — 1280×720 开局家园晴曲无雨声，切图换曲，雨天共用雨声跨图，成功才播成功音，胜负停曲后重开音仍在。证据 production/qa/evidence/audio-bgm/026-listen-log.md
+
+## Calls beyond the design
+- 默认电平 Music -8 dB、SFX 0 dB、Ambient -6 dB、雨声再减 4 dB（`data/config.json`）；混音是否压过动作留给 story 027 · kept 2026-12-19
+- 过夜时当前曲 0.35 秒淡出（`src/audio/audio_director.gd`） · kept 2026-12-19
+- 胜负面板出现后底噪和雨声也停（`src/audio/audio_director.gd`） · kept 2026-12-19
+- Music / SFX / Ambient 三条总线（`default_bus_layout.tres`） · kept 2026-12-19
+- 播种、浇水、收获两条短音按顺序轮换（`src/audio/audio_director.gd`） · kept 2026-12-19
