@@ -1,7 +1,7 @@
 # Story 022: 家园北口去堆山只切一次且落地必须是堆山
 
 > **Epic**: 堆山村
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: S
@@ -31,10 +31,10 @@
 
 *对着短规格 §2 Acceptance Criteria。验收窗口固定 1280×720。以切图完成后的稳定画面为准；落地当帧若仍拿到上一张图的旧画面，不算中间转场。现行 `PORTALS` 已指向堆山；若实机仍只切一次，本故事仍要锁死这条验收。跑游戏用 `godot-nofocus --path . --windowed --resolution 1280x720`。*
 
-- [ ] **北上只切一次，稳定画面是堆山。** 从家园北口向北走，稳定画面是堆山，不是家园。切图次数为 1。禁止中间再进 `map_farm_home.tscn`，也禁止进入任何看起来像家园、实际却不是堆山的图。
-- [ ] **落地在堆山南口土路。** 落地在堆山南口土路，坐标约为 `(248, 368)`，能看见堆山采集点与山路，看不见家园房子和水井。不得落到家园 `Spawn` 或其他家园 Marker。
-- [ ] **回程仍走原出口。** 从堆山南口向南走，回到家园北口内侧约 `(248, 32)`，切图次数为 1。回程走堆山 `ExitToFarm`，落回家园 `ExitToMountain` 南侧 `(0, +24)`。
-- [ ] **No regression。** 东口去菜市场、西口回家园、采集仍是同一次 `forage`、切图不重置天数体力背篓米缸。不改冷却 `0.35 s`，不改触发半径 `18`，不改 `Spawn`。
+- [x] **北上只切一次，稳定画面是堆山。** 从家园北口向北走，稳定画面是堆山，不是家园。切图次数为 1。禁止中间再进 `map_farm_home.tscn`，也禁止进入任何看起来像家园、实际却不是堆山的图。
+- [x] **落地在堆山南口土路。** 落地在堆山南口土路，坐标约为 `(248, 368)`，能看见堆山采集点与山路，看不见家园房子和水井。不得落到家园 `Spawn` 或其他家园 Marker。
+- [x] **回程仍走原出口。** 从堆山南口向南走，回到家园北口内侧约 `(248, 32)`，切图次数为 1。回程走堆山 `ExitToFarm`，落回家园 `ExitToMountain` 南侧 `(0, +24)`。
+- [x] **No regression。** 东口去菜市场、西口回家园、采集仍是同一次 `forage`、切图不重置天数体力背篓米缸。不改冷却 `0.35 s`，不改触发半径 `18`，不改 `Spawn`。
 
 ---
 
@@ -93,7 +93,7 @@
 - 至少覆盖：家园北上切图完成后的堆山稳定画面（能看见采集点与山路，看不见房子和水井）；落地约 `(248, 368)` 的记录；堆山南口回程后家园北口内侧约 `(248, 32)`；切图次数为 1 的手测记录。
 - 跑游戏：`godot-nofocus --path . --windowed --resolution 1280x720`。不要改 `/Applications/Godot.app`。
 
-**Status**: [x] Created — `production/qa/evidence/ux-feel/`（实机 1280×720；`022-evidence.md`、`022-probe-log.txt`）。`/story-done` 尚未跑。
+**Status**: [x] Verified — `production/qa/evidence/ux-feel/`（实机 1280×720；`022-evidence.md`、`022-probe-log.txt`、`022-01` 至 `022-06`）。
 
 ---
 
@@ -101,3 +101,14 @@
 
 - Depends on: None
 - Unlocks: None
+
+## Completion Notes
+**Completed**: 2026-12-19
+**Criteria**: 4/4 passing
+**Deviations**: None
+**Test Evidence**: `production/qa/evidence/ux-feel/` ；探针日志 `production/qa/evidence/ux-feel/022-probe-log.txt`。`qa.level: minimal` 豁免 Integration 测试文件；1280×720 截图仍保留。6 张 PNG 均为 1280×720。无 stamp，证据是否旧于代码无法从收据判断。
+**Reviewed by**: self, no independent review
+**Run result**: OBSERVED — 实机 1280×720。家园北上只切一次，稳定画面是堆山南口土路，落点 `(248, 368)`，能看见采集点与山路，看不见房子和水井。回程只切一次，落点 `(248, 32)`，房子和水井仍在。东口去菜市场、西口回家园仍可用。采集仍是同一次 `forage`。切图不重置天数、体力、背篓、米缸。冷却仍为 `0.35 s`，触发半径仍为 `18`，`Spawn` 仍为 `(120, 120)`。本轮未改 `src/world/map_router.gd`。
+
+## Calls beyond the design
+- none beyond the design

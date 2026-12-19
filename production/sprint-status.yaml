@@ -57,7 +57,8 @@ stories:
     name: "家园北口去堆山只切一次且落地必须是堆山"
     file: "production/epics/duishancun/story-022-north-exit-to-mountain.md"
     priority: must-have
-    status: in-progress
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 0.5
     blocker: ""
+    completed: "2026-12-19"
