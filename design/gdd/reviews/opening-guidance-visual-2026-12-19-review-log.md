@@ -219,3 +219,72 @@ Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8
 Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
 Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
 Reviewed-Content-Hash: production/qa/evidence/play-south-camera/results.md f3c08cc6151aaeeb1cb705d3a978b0c91476cfee
+
+## Review — 2026-12-19 — Verdict: APPROVED
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 0 | Recommended: 4
+Summary: 独立复审提交 `4d703fd` 的视觉规格。上一轮两处阻塞已消除：§4.3 与 §6 已写死「盖成红砖楼」开局第一眼不得出现、第一次过夜与第一次打开院内面板先到先出现；§4.4 与 AC-V21 已把关面板后行动句写成全文「WASD 走到褐色的地里，按 E 播种。」方向 A、描边 `(6, 10)` 与 `(8, 10)`、箭头 `(5, 10)`、暖金 `#f0c14a` 与 1.2 秒慢呼吸仍在正文与验收。上一轮阻塞未回潮：距离仍是 `50.596` / `50.596` / `67.882`；近田后行动句、描边、箭头必须同一帧收起。与玩法规格 `4acf250` 不再打架。workflow 为 minimal，缺 8 节 GDD 章节不作为失败理由。
+Prior verdict resolved: Yes
+
+### Completeness
+workflow 为 `minimal`，本文件是视觉规格，不要求 8 节 GDD。`gdd-structure-check.sh` 报 8 节均 ABSENT，按任务约定视为预期，不据此判失败。本文自有 §0–§6，含焦点、文字层、指示、收起、验收与已确认项。
+
+### Dependency Graph
+本文无 GDD 式 Dependencies 节。点名对照文件均存在：
+- ✓ design/quick-specs/opening-guidance-2026-12-19.md（提交 `4acf250`）
+- ✓ design/game-brief.md
+- ✓ design/gdd/world-map.md
+- ✓ design/gdd/hud-feedback.md
+- ✓ design/gdd/movement-interaction.md
+- ✓ production/qa/evidence/play-features-full/01-spawn-empty.png
+- ✓ production/qa/evidence/play-south-camera/results.md
+
+### Registry Values
+检索了 registry 全部 `name` 及数值键。本文出现「糙米」，与开局背篓配置一致。未改作物价、天数、口粮值。玩法规格中的白菜种子价 3 文、肥力 `3`、米缸 4/4 仍与注册表及 `data/config.json` 一致。
+
+### 对照结论（任务指定项）
+- 上一轮阻塞已消除：§4.3 开篇与 §6 已确认项写「盖成红砖楼」开局第一眼不得出现，第一次过夜与第一次打开院内面板先到的那一次出现。全文无「待主人拍板」「不代选」。§4.4 两处与 AC-V21 都写关面板后行动句回到全文「WASD 走到褐色的地里，按 E 播种。」全文无「去地里播种」。
+- 已定口径：§0 采用方向 A。§1.1、§3.1、AC-V2 描边只框 `(6, 10)` 与 `(8, 10)`。§1.1、§3.2、AC-V3 箭头落在草地格 `(5, 10)`。§3.1、§3.2 写暖金 `#f0c14a` 与 1.2 秒慢呼吸。§0、§1.2、§3.3、AC-V1、AC-V5 写行动句「WASD 走到褐色的地里，按 E 播种。」未再把方向、描边地块、颜色闪动写成候选。
+- 上一轮阻塞未回潮：按 16 px 格心复核，Spawn `(7,7)` 世界 `(120, 120)` 到 `(6, 10)`、`(8, 10)` 均为 `50.596443`，到 `(10, 10)` 为 `67.882251`。§1.1 表、§3.1、§6 与此一致。§3 近田硬规则、§3.1 至 §3.3、§4.1、AC-V17 都写行动句、暖金描边、向下箭头必须同一帧全部收起。
+- 与玩法规格：开局行动句全文、近田同一帧收起、红砖楼先到时机、关面板后行动句全文均同向。玩法按 S0–S11 分机位验收；本文沿用同一套文件名，并补 V-breath、V-yard-open、S10、S11。
+- 玩法数值、互动半径、Spawn 规则：文首与 §4.5 写明不改。三块西田北排距 Spawn 都 `≥ 32`，开局不得画近身黄框。
+- 验收能否对着 1280×720 截图判定：AC-V1 至 AC-V14、AC-V16、AC-V18 至 AC-V22 都能对上表机位勾描边、箭头、句子、禁挡、红砖楼短句与收起。AC-V15 已要求两帧或不少于 1.2 秒短记录。AC-V17、AC-V21 的「同一帧」用单张静帧只能看到三者都已消失或都已恢复。
+- 文首已改玩法基线为 `4acf250`。规格里已定项不再写成待确认或候选。brief 与 GDD 仍保持原文，本文声明不改那些文件。
+
+### Required Before Implementation
+无。本文阻塞项为零。
+
+### Recommended Revisions
+1. [RECOMMENDED] §3.1 把现行近身高亮写成「线宽 1、外扩 1 世界 px」，与现行 `main.gd` 一致；`movement-interaction.md` 仍写黄色边框 3 px。本文未改近身规则，但对照文档不一致，宜注明以何者为准。
+2. [RECOMMENDED] AC-V17、AC-V21 写「同一帧」消失或恢复。单张 S4、S6 只能证明三者都已不在或都已回到画面上。若要判定同一帧，宜补近田瞬间与关面板瞬间的连拍或短记录。
+3. [RECOMMENDED] 玩法 §2.3 步 3 写「按 T 回家过夜」若保留，摆放交给本文。本文仍未写这一句的位置与禁挡。若不做这句，宜写明不做；若做，宜补摆放，避免实现时另起一套。
+4. [RECOMMENDED] brief First minute 仍是三行目的与第一个动作后消失。两份规格都已通过，实现前须同步 brief，否则验收会同时对照两套开局文案。本次不改 brief。
+
+### Specialist Disagreements
+solo 模式，未召专项代理。
+
+### Scope Signal
+Rough scope signal: M（producer should verify before sprint planning）
+
+### Verdict: APPROVED（通过）
+
+Findings:
+- [RECOMMENDED] §3.1: 近身黄框线宽与 `movement-interaction.md` 的 3 px 不一致。
+- [RECOMMENDED] AC-V17 / AC-V21: 「同一帧」无法只用单张静帧判定。
+- [RECOMMENDED] §2.3 对照: 「按 T 回家过夜」若保留，本文未写摆放。
+- [RECOMMENDED] 跨文档: brief First minute 仍是旧开局文案，实现前须同步。
+Reviewed-Content-Hash: design/art/opening-guidance-visual-2026-12-19.md 1eb553ab183261bc502ea9eb64a809dcdcd80a4e
+Reviewed-Content-Hash: design/quick-specs/opening-guidance-2026-12-19.md 2206b22d3633cd0503008afbf15071719f6c3494
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/game-brief.md ab1e8ef850fc70dbf5c8578f7e5a99bfd4b96bde
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/gdd/hud-feedback.md d275079eb68a2499c28ddcca74b99ea69da7ffd2
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 71269f0dcead3324927876d67f4a85ceae81d1a7
+Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5977a23df33af667e
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+Reviewed-Content-Hash: production/qa/evidence/play-south-camera/results.md f3c08cc6151aaeeb1cb705d3a978b0c91476cfee
