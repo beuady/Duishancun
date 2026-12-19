@@ -1,0 +1,83 @@
+# Story 018 独立实机核对日志
+# 窗口 1280×720。命令：godot-nofocus --path . --windowed --resolution 1280x720
+# 实现代理截图与通过结论未直接采用。按住过程按时间采样，不只看静帧。
+# 原始过程日志另见 independent-verify-018-retest-log.txt；首轮原始输出里的 FAIL 来自负重循环把家人饿死、以及走路撞上水井，不是 AC 失败。
+
+viewport=1280x720
+day5 market_day=false baicai=2 wild=12 money=41
+
+PASS cabbage open qty 1
+PASS cabbage qty 2
+PASS cabbage 2 quote 13 ratio 1000
+shot live-29 matches repo 29-cabbage-2-for-13.png
+
+PASS 017 tap D -> 2
+PASS 017 tap A -> 1
+PASS 017 tap did not sell
+PASS 017 hold D press -> 2
+PASS 017 hold D pause stays 2
+PASS 017 hold D saw 3 4 5
+PASS 017 hold D did not sell
+PASS 017 release D stays
+PASS 017 hold Right press -> 2
+PASS 017 hold Right pause stays 2
+PASS 017 hold Right saw 3 4 5
+
+PASS S moved row
+PASS S resets qty to 1
+PASS W resets qty to 1
+PASS Up resets qty to 1
+PASS Down resets qty to 1
+PASS hold S moved exactly one step
+PASS D press before row change -> 2
+PASS hold D before row change reached 4
+PASS row change while holding D resets to 1
+PASS still holding D after row change stays 1 for 1.05s
+PASS repress D after row change -> 2
+
+PASS wheel resets qty to 1
+PASS hold D before wheel reached 4
+PASS wheel while holding D resets to 1
+PASS still holding D after wheel stays 1 for 1.05s
+
+PASS hold D before close reached 4
+PASS Esc closed market
+PASS reopen qty is 1
+PASS Q closed market
+PASS reopen after Q qty is 1
+
+PASS hold D before sell reached 4
+PASS sell during hold sold once wild 12 -> 8 money 41 -> 97
+PASS sell stops hold, qty stays 4 for 1.05s
+PASS repress D after sell steps once
+
+PASS hold E sold 2 wild 8 -> 6 money 97 -> 125
+PASS hold E no second sale while still held
+PASS hold Space sold 2 wild 6 -> 4 money 125 -> 153
+PASS hold Space no second sale while still held
+PASS hold Enter sold 2 wild 4 -> 2 money 153 -> 181
+PASS hold Enter no second sale while still held
+PASS hold F sold all wild 2 -> 0 money 181 -> 209
+PASS hold F kept cabbage row
+PASS hold F no second sell-out
+
+PASS walk hold D moved on open road start.x=280 mid.x=316 later.x=352
+PASS yard tap D moved 1
+PASS yard hold D moved only 1 more basket 2 -> 0
+
+PASS hold T overnight once day 5 -> 6
+PASS hold T did not skip two days
+PASS F sold out wild once while holding D
+PASS sell-out stops hold qty stays synced
+PASS money >= 700 got 725 before hold U
+PASS hold U upgraded once stage 1 -> 2 money 725 -> 525
+PASS hold U did not jump to brick
+PASS hold U did not spend 500
+PASS hold R reset to day 1 money 50
+PASS R closed panels
+
+NOTE 24-27 repo png and live-24/25/26/27 are byte-identical sha256=92fa3b7cb8a7f07b03e0de5a0a9038967f9d627d79197d3fc1833d8bf0a4f9d4
+NOTE that frame is the same post-row-change cabbage row qty 1 money 41 day 5 screen, not four different states.
+NOTE hold-not-repeat, stop-hold, and hold-D-after-row-change were judged by 1s time sampling, not by those stills alone.
+
+failed=0
