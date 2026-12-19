@@ -1,0 +1,6 @@
+Reviewed-Content-Hash: assets/audio/bgm_farm_clear.ogg cde864bfd3f40b49b1020795641cc25303b70b8e
+Reviewed-Content-Hash: assets/audio/bgm_farm_rain.ogg dcb21da9a367298daa824f430f7d57ee80052e20
+Reviewed-Content-Hash: assets/audio/bgm_market_clear.ogg b7e084b5f0af59f2df910351d6c9800b6e0f6701
+Reviewed-Content-Hash: assets/audio/bgm_market_rain.ogg 47ff6efa6e349accdb6b8cab36d2feabe63b95cb
+Reviewed-Content-Hash: assets/audio/bgm_mountain_clear.ogg 04d4bc060195fc678b94afea22784f17ed58218f
+Reviewed-Content-Hash: assets/audio/bgm_mountain_rain.ogg 456c79223c5824d061baeefaa3f72febbf3ef188
