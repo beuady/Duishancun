@@ -1,0 +1,54 @@
+map ready: true
+stand Spawn pos=(120.0, 120.0)
+look stage=1 tex=res://src/world/maps/Props/Houses/Sprites/house_01.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -24.0) rect=[P: (72.5, 48.0), S: (63.0, 48.0)]
+collision [P: (64.0, 48.0), S: (80.0, 48.0)]
+shot 01-stage1-old-tile err=0 size=(1280, 720)
+stand HouseDoor pos=(104.0, 104.0)
+open yard for upgrade mode=1
+upgrade2 msg=喜事！大娃成婚了，院子修缮一新，家里剩 3 口人，安居+15。 stage=2 money=800
+stand Spawn pos=(120.0, 120.0)
+look stage=2 tex=res://src/world/maps/Props/Houses/Sprites/house_stage2_yard.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -32.0) rect=[P: (48.0, 32.0), S: (112.0, 64.0)]
+collision [P: (64.0, 48.0), S: (80.0, 48.0)]
+shot 02-stage2-yard err=0 size=(1280, 720)
+stand HouseDoor pos=(104.0, 104.0)
+upgrade3 msg=两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；今晚过夜时结算结局。 stage=3 money=300
+stand Spawn pos=(120.0, 120.0)
+look stage=3 tex=res://src/world/maps/Props/Houses/Sprites/house_stage3_yard.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -40.0) rect=[P: (48.0, 16.0), S: (112.0, 80.0)]
+collision [P: (64.0, 48.0), S: (80.0, 48.0)]
+shot 03-stage3-brick err=0 size=(1280, 720)
+left to market scene=res://src/world/maps/map_market.tscn
+returned farm scene=res://src/world/maps/map_farm_home.tscn stage=3
+stand Spawn pos=(120.0, 120.0)
+look stage=3 tex=res://src/world/maps/Props/Houses/Sprites/house_stage3_yard.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -40.0) rect=[P: (48.0, 16.0), S: (112.0, 80.0)]
+collision [P: (64.0, 48.0), S: (80.0, 48.0)]
+return farm look kept stage 3; same view as 03-stage3-brick, not shot again
+stand HouseDoor pos=(104.0, 104.0)
+reach HouseDoor drift=0.000 pos=(104.0, 104.0)
+shot 05-brick-housedoor err=0 size=(1280, 720)
+stand RiceJar pos=(72.0, 117.9589)
+reach RiceJar drift=2.041 pos=(72.0, 117.9589)
+note RiceJar drift is existing pot collision, marker still reachable
+shot 05-brick-ricejar err=0 size=(1280, 720)
+stand PickleJar pos=(88.0, 117.9589)
+reach PickleJar drift=2.041 pos=(88.0, 117.9589)
+note PickleJar drift is existing pot collision, marker still reachable
+shot 05-brick-picklejar err=0 size=(1280, 720)
+stand Spawn pos=(120.0, 120.0)
+reach Spawn drift=0.000 pos=(120.0, 120.0)
+spawn stand covered by 03-stage3-brick, not shot again
+stand Spawn pos=(120.0, 120.0)
+spawn E panel=0 msg=走近农田、堆山、水井、我家或大平镇菜市场再按 E。
+shot 06-spawn-e err=0 size=(1280, 720)
+spawn T day 1 -> 1 msg=只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。
+shot 07-spawn-t err=0 size=(1280, 720)
+stand HouseDoor pos=(104.0, 104.0)
+HouseDoor E panel=1 zone=house
+shot 08-housedoor-panel err=0 size=(1280, 720)
+stand RiceJar pos=(72.0, 117.9589)
+RiceJar E panel=1
+stand PickleJar pos=(88.0, 117.9589)
+PickleJar E panel=1
+stand HouseDoor pos=(104.0, 104.0)
+HouseDoor T day 1 -> 2 msg=达成「安居乐业」！本局结束，按 R 重开。
+shot 09-housedoor-overnight err=0 size=(1280, 720)
+RESULT PASS failed=0
