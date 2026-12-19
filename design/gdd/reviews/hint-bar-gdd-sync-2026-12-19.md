@@ -12,12 +12,12 @@
 Date of revision: 2026-12-19
 
 Changed sections:
-- Detailed Design / Core Rules #5：补上开局行动句、`hint_text`、短消息共用深色底板、1 px 暖金边；`hint_text` 改浅暖白；三张地图同一套底板；禁挡与对比取样。
+- Detailed Design / Core Rules #5：补上开局行动句、`hint_text`、短消息共用深色底板、1 px 暖金边；`hint_text` 改浅暖白；三张地图同一套底板；禁挡与对比取样。并写入主人原话「这段提示词的UI也改清晰点，带蒙层比较好。」近田播种提示例如「按 E 播种 白菜 (3文, -1体力, 3天熟 | 肥力3)」全文不改，`hint_text` 必须带蒙层，不能再让绿字贴在草地上。
 - Edge Cases：`hint_text` 与短消息同时出现时两块底板分槽。
 - Visual/Audio Requirements：去掉「提示绿」，改成浅暖白 / 黄字加底板。
 - UI Requirements：实现时按 Core Rules #5 画底板。
 - Cross-References：补 `hint-bar-2026-12-19.md`。
-- Acceptance Criteria：补开局行动句底板、近田播种提示可读、短消息底板、菜市场与堆山、雨天静帧、Spawn 按 T 不过夜。
+- Acceptance Criteria：补开局行动句底板、近田播种提示可读且带蒙层、短消息底板、菜市场与堆山、雨天静帧、Spawn 按 T 不过夜。
 
 Unchanged sections:
 - Summary、Overview、Formulas、Dependencies、Tuning Knobs、Game Feel、Open Questions
@@ -57,3 +57,11 @@ No ADR check at minimal workflow — design change recorded; no architecture imp
 已收口故事保持原文，未回头改故事正文。
 
 Verdict: COMPLETE — change impact recorded at minimal workflow; no ADR check.
+
+## 补记：主人点名近田提示要带蒙层
+
+GDD 再次改动后仍按 `workflow: minimal` 记录，不假装查过 ADR。
+
+No ADR check at minimal workflow — design change recorded; no architecture impact analysis.
+
+本次只补文档：主人原话和近田播种提示写入 `hud-feedback.md` 与开局引导视觉。未改这句全文，未改代码。
