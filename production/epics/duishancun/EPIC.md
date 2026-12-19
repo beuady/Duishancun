@@ -52,4 +52,4 @@ brief 的 6 条 Features：
 | 17 | 12 HUD 与可读性反馈 | 015 开局视觉焦点：西田北排描边与向下箭头 | Presentation | Visual/Feel | Complete | N/A |
 | 18 | 12 HUD 与可读性反馈 | 016 引导收起、分步露出与红砖楼短句 | Presentation | Integration | Complete | N/A |
 | 19 | 12 HUD 与可读性反馈 | 019 雨丝在可玩带内斜向下落并循环接回 | Presentation | Visual/Feel | Complete | N/A |
-| 20 | 12 HUD 与可读性反馈 | 020 远近两层、打散可读与三张地图同一套雨 | Presentation | Visual/Feel | Ready | N/A |
+| 20 | 12 HUD 与可读性反馈 | 020 远近两层、打散可读与三张地图同一套雨 | Presentation | Visual/Feel | Complete | N/A |
