@@ -1,0 +1,182 @@
+map ready: true
+viewport (1280.0, 720.0) window (1280, 720)
+PASS viewport is 1280x720
+spawn pos=(120.0, 120.0) zone= nearest=-1 dist=50.596 hint=''
+PASS AC-2.1 spawn nearest_plot is -1
+PASS AC-2.1 spawn has no farm hint
+PASS AC-2.1 spawn is not house or plot zone
+shot 01-spawn err=0 size=(1280, 720)
+PASS shot 01-spawn is 1280x720
+spawn E panel=0 empty 15 -> 15 stamina 12 -> 12 msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。'
+PASS AC-2.2 spawn E does not open yard
+PASS AC-2.2 spawn E does not plant
+PASS AC-2.2 spawn E spends no stamina
+shot 02-spawn-e err=0 size=(1280, 720)
+PASS shot 02-spawn-e is 1280x720
+spawn T day 1 -> 1 stamina=12 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。'
+PASS spawn T does not overnight
+shot 03-spawn-t err=0 size=(1280, 720)
+PASS shot 03-spawn-t is 1280x720
+HouseDoor pos=(104.0, 104.0) zone=house nearest=-1 dist_marker=0.000 hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 150 文）｜按 T 过夜'
+PASS AC-2.4 HouseDoor zone is house
+PASS AC-2.3 HouseDoor within 18
+PASS AC-2.4 HouseDoor nearest_plot is -1
+PASS AC-2.4 HouseDoor has no farm hint
+HouseDoor E panel=1 empty 15 stamina 12 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。'
+PASS AC-2.3 HouseDoor E opens yard
+PASS AC-2.4 HouseDoor E does not farm
+PASS AC-2.3 HouseDoor E is not processing
+shot 04-housedoor-panel err=0 size=(1280, 720)
+PASS shot 04-housedoor-panel is 1280x720
+PASS HouseDoor Esc closes yard
+RiceJar pos=(72.0, 117.9589) zone=house nearest=-1 dist_marker=2.041 hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 150 文）｜按 T 过夜'
+PASS AC-2.4 RiceJar zone is house
+PASS AC-2.3 RiceJar within 18
+PASS AC-2.4 RiceJar nearest_plot is -1
+PASS AC-2.4 RiceJar has no farm hint
+RiceJar E panel=1 empty 15 stamina 12 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。'
+PASS AC-2.3 RiceJar E opens yard
+PASS AC-2.4 RiceJar E does not farm
+PASS AC-2.3 RiceJar E is not processing
+shot 05-ricejar-panel err=0 size=(1280, 720)
+PASS shot 05-ricejar-panel is 1280x720
+PASS RiceJar Esc closes yard
+PickleJar pos=(88.0, 117.9589) zone=house nearest=-1 dist_marker=2.041 hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 150 文）｜按 T 过夜'
+PASS AC-2.4 PickleJar zone is house
+PASS AC-2.3 PickleJar within 18
+PASS AC-2.4 PickleJar nearest_plot is -1
+PASS AC-2.4 PickleJar has no farm hint
+PickleJar E panel=1 empty 15 stamina 12 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。'
+PASS AC-2.3 PickleJar E opens yard
+PASS AC-2.4 PickleJar E does not farm
+PASS AC-2.3 PickleJar E is not processing
+shot 06-picklejar-panel err=0 size=(1280, 720)
+PASS shot 06-picklejar-panel is 1280x720
+PASS PickleJar Esc closes yard
+plot near pos=(104.0, 168.0) nearest=0 dist=0.000 zone=plot hint='按 E 播种 白菜（3文，-1体力，3天熟｜肥力3）'
+PASS AC-2.5 standing on plot selects it
+PASS AC-2.5 near plot shows plant hint
+shot 07-plot-near err=0 size=(1280, 720)
+PASS shot 07-plot-near is 1280x720
+plot E crop=2 stamina=11 msg='播下白菜（-3文，-1体力）。'
+PASS AC-2.5 near plot E plants
+shot 08-plot-planted err=0 size=(1280, 720)
+PASS shot 08-plot-planted is 1280x720
+plot 31.5 pos=(104.0, 136.5) nearest=0 dist=31.500 hint='按 E 浇水（-1体力，加速生长｜肥力3）'
+PASS AC-2.5 inside sample is < 32
+PASS AC-2.5 distance < 32 selects plot
+PASS AC-2.5 distance < 32 shows hint
+shot 09-plot-inside-31 err=0 size=(1280, 720)
+PASS shot 09-plot-inside-31 is 1280x720
+plot 32.0 pos=(104.0, 136.0) nearest=-1 dist=32.000 zone= hint=''
+PASS AC-2.5 edge sample is >= 32
+PASS AC-2.5 distance >= 32 does not select plot
+PASS AC-2.5 distance >= 32 has no farm hint
+shot 10-plot-edge-32 err=0 size=(1280, 720)
+PASS shot 10-plot-edge-32 is 1280x720
+PASS plot range constant is 32
+PASS config interact_range stays 76 unused by plots
+HouseDoor T zone=house day 1 -> 2 stamina=12 msg='第2天到了！体力已回满。'
+PASS HouseDoor overnight zone is house
+PASS HouseDoor T overnights
+shot 11-overnight-housedoor err=0 size=(1280, 720)
+PASS shot 11-overnight-housedoor is 1280x720
+reset day=1 stamina=12 scene=res://src/world/maps/map_farm_home.tscn
+RiceJar T zone=house day 1 -> 2 stamina=12 msg='第2天到了！体力已回满。'
+PASS RiceJar overnight zone is house
+PASS RiceJar T overnights
+shot 12-overnight-ricejar err=0 size=(1280, 720)
+PASS shot 12-overnight-ricejar is 1280x720
+reset day=1 stamina=12 scene=res://src/world/maps/map_farm_home.tscn
+PickleJar T zone=house day 1 -> 2 stamina=12 msg='第2天到了！体力已回满。'
+PASS PickleJar overnight zone is house
+PASS PickleJar T overnights
+shot 13-overnight-picklejar err=0 size=(1280, 720)
+PASS shot 13-overnight-picklejar is 1280x720
+reset day=1 stamina=12 scene=res://src/world/maps/map_farm_home.tscn
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS entered market
+PASS price board node exists
+PASS vendor node exists
+board pos=(360.0, 176.0) tex=res://src/world/maps/Props/Signs/Sprites/market_price_board_24x28.png
+PASS price board stays at (360, 176)
+PASS price board uses Art Girl texture
+vendor pos=(368.0, 148.0) tex=res://src/world/maps/Characters/vendor_front_16x20.png children=0
+PASS vendor stays at (368, 148)
+PASS vendor uses Art Girl texture
+PASS vendor has no child nodes
+PASS duplicate price board removed
+PASS duplicate vendor removed
+market mid pos=(344.0, 248.0) zone= hint='' panel=0
+shot 14-market-board-vendor err=0 size=(1280, 720)
+PASS shot 14-market-board-vendor is 1280x720
+PASS SellPoint zone is market
+sellpoint E panel=2
+PASS SellPoint E opens market panel
+shot 15-sellpoint-panel err=0 size=(1280, 720)
+PASS shot 15-sellpoint-panel is 1280x720
+sold msg='卖出糙米 × 1（单价17文），入账 17 文！（下份16文）' money 50 -> 67 caomi 2 -> 1
+PASS SellPoint sell increases money
+PASS SellPoint sell removes one caomi
+shot 16-after-sell err=0 size=(1280, 720)
+PASS shot 16-after-sell is 1280x720
+near vendor pos=(368.0, 192.0) dist_sell=25.3 zone= hint=''
+PASS near vendor is not SellPoint zone
+near vendor E panel=0 msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。'
+PASS near vendor E opens no panel
+PASS near vendor E has no seed or dialogue
+shot 17-near-vendor-no-panel err=0 size=(1280, 720)
+PASS shot 17-near-vendor-no-panel is 1280x720
+portal from res://src/world/maps/map_market.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS entered mountain
+mountain scene=res://src/world/maps/map_mountain.tscn pos=(248.0, 368.0)
+shot 18-mountain-entrance err=0 size=(1280, 720)
+PASS shot 18-mountain-entrance is 1280x720
+shot 19-ridge-stairs err=0 size=(1280, 720)
+PASS shot 19-ridge-stairs is 1280x720
+PASS duplicate forage anchor removed
+PASS forage_bamboo_01 sprite exists
+sprite forage_bamboo_01 pos=(232.0, 232.0) tex=res://src/world/maps/Props/Forage/Sprites/forage_hill_goods_24x20.png
+PASS forage_bamboo_01 stays on marker
+PASS forage_bamboo_01 uses Art Girl hill goods
+zone at Forage_Bamboo_01 = mountain hint='按 E 上堆山采山货（-3体力，进背篓，可卖或拨进米缸）'
+PASS Forage_Bamboo_01 zone is mountain
+shot 20-forage-bamboo-01 err=0 size=(1280, 720)
+PASS shot 20-forage-bamboo-01 is 1280x720
+PASS forage_bamboo_02 sprite exists
+sprite forage_bamboo_02 pos=(408.0, 248.0) tex=res://src/world/maps/Props/Forage/Sprites/forage_hill_goods_24x20.png
+PASS forage_bamboo_02 stays on marker
+PASS forage_bamboo_02 uses Art Girl hill goods
+zone at Forage_Bamboo_02 = mountain hint='按 E 上堆山采山货（-3体力，进背篓，可卖或拨进米缸）'
+PASS Forage_Bamboo_02 zone is mountain
+shot 21-forage-bamboo-02 err=0 size=(1280, 720)
+PASS shot 21-forage-bamboo-02 is 1280x720
+PASS forage_drywood_01 sprite exists
+sprite forage_drywood_01 pos=(136.0, 168.0) tex=res://src/world/maps/Props/Forage/Sprites/forage_hill_goods_24x20.png
+PASS forage_drywood_01 stays on marker
+PASS forage_drywood_01 uses Art Girl hill goods
+zone at Forage_DryWood_01 = mountain hint='按 E 上堆山采山货（-3体力，进背篓，可卖或拨进米缸）'
+PASS Forage_DryWood_01 zone is mountain
+shot 22-forage-drywood-01 err=0 size=(1280, 720)
+PASS shot 22-forage-drywood-01 is 1280x720
+PASS forage_drywood_02 sprite exists
+sprite forage_drywood_02 pos=(488.0, 376.0) tex=res://src/world/maps/Props/Forage/Sprites/forage_hill_goods_24x20.png
+PASS forage_drywood_02 stays on marker
+PASS forage_drywood_02 uses Art Girl hill goods
+zone at Forage_DryWood_02 = mountain hint='按 E 上堆山采山货（-3体力，进背篓，可卖或拨进米缸）'
+PASS Forage_DryWood_02 zone is mountain
+shot 23-forage-drywood-02 err=0 size=(1280, 720)
+PASS shot 23-forage-drywood-02 is 1280x720
+forage A msg='在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！' stamina 12 -> 9 wild 0 -> 1
+PASS first forage costs 3 stamina
+PASS first forage adds 1 wild goods
+shot 24-forage-first err=0 size=(1280, 720)
+PASS shot 24-forage-first is 1280x720
+forage B msg='在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！' stamina 9 -> 6 wild 1 -> 2
+PASS second forage still costs 3 stamina
+PASS second forage still adds 1 wild goods
+PASS second point still runs shared forage
+shot 25-forage-second-shared err=0 size=(1280, 720)
+PASS shot 25-forage-second-shared is 1280x720
+failed=0

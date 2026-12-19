@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" path="res://src/world/maps/Props/Trees/Sprites/tree_30.png" id="17_8h8vv"]
 [ext_resource type="Script" path="res://src/world/player.gd" id="18_qomwy"]
 [ext_resource type="Texture2D" path="res://src/world/maps/Characters/Farm/farm_walk_01_16x20.png" id="19_jn8j7"]
-[ext_resource type="Texture2D" path="res://src/world/maps/Props/Forage/forage_anchor_24x20.png" id="20_forage"]
+[ext_resource type="Texture2D" path="res://src/world/maps/Props/Forage/Sprites/forage_hill_goods_24x20.png" id="20_forage"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u8vv7"]
 size = Vector2(10, 8)

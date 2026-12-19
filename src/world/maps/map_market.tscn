@@ -29,8 +29,8 @@
 [ext_resource type="Texture2D" path="res://src/world/maps/Props/Trees/Sprites/tree_11.png" id="27_k7cfm"]
 [ext_resource type="Script" path="res://src/world/player.gd" id="28_jetpf"]
 [ext_resource type="Texture2D" path="res://src/world/maps/Characters/Farm/farm_walk_01_16x20.png" id="29_kptna"]
-[ext_resource type="Texture2D" path="res://src/world/maps/Props/Signs/Sprites/price_board_24x28.png" id="30_prcbd"]
-[ext_resource type="Texture2D" path="res://src/world/maps/Characters/stall_vendor_front_16x20.png" id="31_vendr"]
+[ext_resource type="Texture2D" path="res://src/world/maps/Props/Signs/Sprites/market_price_board_24x28.png" id="30_prcbd"]
+[ext_resource type="Texture2D" path="res://src/world/maps/Characters/vendor_front_16x20.png" id="31_vendr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mvtxy"]
 size = Vector2(10, 8)
