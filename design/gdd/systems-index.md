@@ -67,7 +67,7 @@
 | **Alpha** | All features present in rough form. Complete mechanical scope, placeholder content OK. | Alpha milestone | Design THIRD |
 | **Full Vision** | Polish, edge cases, nice-to-haves, and content-complete features. | Beta / Release | Design as needed |
 
-**MVP（12 项）**：本版范围即 `design/game-brief.md` 的 Features 列表加上目标与失败条件、HUD。Vertical Slice、Alpha 为空。
+**MVP（12 项）**：上表第 1–12 项，加上 `design/game-brief.md` 的目标与失败条件、HUD。Features 列表另含音效和 BGM；音效是第 13 项本版小系统，不是这 12 项 MVP 之一。Vertical Slice、Alpha 为空。
 
 **Full Vision（不纳入本索引）**：留种、季节、更多作物、天气病虫害、菜单、存档、美术、NPC 对话、成就、多人。这些在 Brief 的 Out of scope 中明确排除。音效与背景音乐本版要做，见上表第 13 项，不放在 Full Vision。
 
@@ -155,11 +155,16 @@ Effort 估计：S = 1 次设计会话，M = 2–3 次，L = 4 次及以上。
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 13 |
-| Design docs started | 13 |
-| Design docs reviewed | 13 |
-| Design docs approved | 13 |
+| Design docs started | 12 |
+| Design docs reviewed | 12 |
+| Design docs approved | 12 |
+| Audio short spec started | 1 |
+| Audio short spec reviewed | 1 |
+| Audio short spec approved | 1 |
 | MVP systems designed | 12/12 |
 | Vertical Slice systems designed | 0/0 |
+
+Design docs 计数只含上表 12 份 GDD。第 13 项音效与背景音乐没有独立 GDD，设计记录是短规格 `design/quick-specs/audio-bgm-2026-12-19.md`，不计入 GDD 份数。
 
 ---
 
