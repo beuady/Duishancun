@@ -42,8 +42,13 @@ const SOIL_FERTILITY_2 := Color(0.54, 0.40, 0.27)
 const SOIL_FERTILITY_1 := Color(0.66, 0.56, 0.43)
 const SOIL_EDGE := Color(0.24, 0.17, 0.10)
 const DRY_SOIL_DOT := Color("#8a7358")
+const FALLOW_GRASS := Color("#6aa84a")
 const SOIL_RIDGE_DARKEN := 0.12
+const SOIL_FAINT_RIDGE_DARKEN := 0.06
 const SOIL_CRACK_DARKEN := 0.20
+const HARVEST_SOIL_DARKEN := 0.18
+const STUBBLE_DARKEN := 0.15
+const FADED_STUBBLE_DARKEN := 0.35
 const FERTILITY_TEXT := Color(1.0, 0.96, 0.85)
 const FERTILITY_LOW_TEXT := Color(1.0, 0.72, 0.42)
 const EMPTY_PLOT_TEXT := Color(0.82, 0.76, 0.66)
@@ -595,11 +600,15 @@ func _draw_plot(index: int) -> void:
 		soil_color = soil_color.darkened(0.22)
 	_canvas.draw_rect(rect, soil_color)
 	_draw_plot_soil_texture(rect, plot, soil_color)
+	# Planted plots always draw the crop stage first. `harvested_today` can
+	# still be true after a same-day replant; empty-plot stubble must not win.
 	if plot.crop_index >= 0:
 		var crop: CropType = _config.crops[plot.crop_index]
 		_draw_plot_crop(rect, crop, plot.days, soil_color)
 		if plot.watered:
 			_canvas.draw_circle(rect.position + Vector2(2, 2), 1.5, WATER_DOT)
+	else:
+		_draw_empty_plot_days(rect, plot)
 	var fert_label := "1休" if plot.fertility <= 1 else str(plot.fertility)
 	var fert_color := FERTILITY_LOW_TEXT if plot.fertility <= 1 else FERTILITY_TEXT
 	_canvas.draw_string(_font, rect.position + Vector2(1, rect.size.y - 2), fert_label,
@@ -615,26 +624,67 @@ func _soil_color_for(fertility: int) -> Color:
 	return SOIL_FERTILITY_3
 
 
-## Opening empty plots keep three shallow ridges. Planted and post-harvest
-## plots skip them; cracks still follow fertility on every plot.
+## Opening empty plots keep three shallow ridges. Harvested-today plots skip
+## them; unrested and fallow empty plots may keep a fainter set.
 func _is_opening_empty(plot: FarmWorld.Plot) -> bool:
-	return plot.crop_index < 0 and plot.last_crop < 0 and not plot.harvested_today
+	return (
+		plot.crop_index < 0
+		and plot.last_crop < 0
+		and not plot.harvested_today
+		and not plot.rested
+	)
+
+
+func _is_just_harvested(plot: FarmWorld.Plot) -> bool:
+	return plot.crop_index < 0 and plot.harvested_today
+
+
+func _is_unrested_empty(plot: FarmWorld.Plot) -> bool:
+	return (
+		plot.crop_index < 0
+		and not plot.harvested_today
+		and not plot.rested
+		and plot.last_crop >= 0
+	)
+
+
+func _is_fallow_empty(plot: FarmWorld.Plot) -> bool:
+	return plot.crop_index < 0 and plot.rested and not plot.harvested_today
 
 
 func _draw_plot_soil_texture(rect: Rect2, plot: FarmWorld.Plot, soil_color: Color) -> void:
-	if _is_opening_empty(plot):
-		_draw_empty_ridges(rect, soil_color)
+	if _is_just_harvested(plot):
+		_draw_harvest_turned_soil(rect, soil_color)
+	elif _is_opening_empty(plot):
+		_draw_empty_ridges(rect, soil_color, SOIL_RIDGE_DARKEN)
+	elif _is_unrested_empty(plot) or _is_fallow_empty(plot):
+		_draw_empty_ridges(rect, soil_color, SOIL_FAINT_RIDGE_DARKEN)
+	# Cracks sit above turned soil so tired harvest plots still read as tired.
+	# Darken from the turned patch when present; otherwise 18% turned soil and
+	# 20% cracks land on nearly the same shade.
+	var crack_base := soil_color
+	if _is_just_harvested(plot):
+		crack_base = soil_color.darkened(HARVEST_SOIL_DARKEN)
 	if plot.fertility == 2:
-		_draw_fertility_cracks(rect, soil_color, false)
+		_draw_fertility_cracks(rect, crack_base, false)
 	elif plot.fertility <= 1:
-		_draw_fertility_cracks(rect, soil_color, true)
+		_draw_fertility_cracks(rect, crack_base, true)
 
 
-func _draw_empty_ridges(rect: Rect2, soil_color: Color) -> void:
-	var ridge := soil_color.darkened(SOIL_RIDGE_DARKEN)
+func _draw_empty_ridges(rect: Rect2, soil_color: Color, darken: float) -> void:
+	var ridge := soil_color.darkened(darken)
 	for y in [3, 6, 9]:
 		for x in range(2, 12):
 			_plot_pixel(rect, x, y, ridge)
+
+
+## Disturbed harvest soil stays in x ∈ [3, 10], y ∈ [4, 9], clear of the
+## fertility label at `(0, 10)`–`(3, 13)`.
+func _draw_harvest_turned_soil(rect: Rect2, soil_color: Color) -> void:
+	var turned := soil_color.darkened(HARVEST_SOIL_DARKEN)
+	for y in range(4, 10):
+		for x in range(3, 11):
+			_plot_pixel(rect, x, y, turned)
 
 
 ## Cracks sit in the lower-middle right, clear of the fertility label
@@ -658,6 +708,82 @@ func _draw_fertility_cracks(rect: Rect2, soil_color: Color, heavy: bool) -> void
 	if heavy:
 		var dots: Array[Vector2i] = [Vector2i(6, 7), Vector2i(11, 10), Vector2i(8, 11)]
 		_stamp_pixels(rect, dots, DRY_SOIL_DOT)
+
+
+## Empty-plot day marks: today's stubble, next-morning faded stubble, or
+## fallow grass. Never called for a planted plot.
+func _draw_empty_plot_days(rect: Rect2, plot: FarmWorld.Plot) -> void:
+	if _is_just_harvested(plot):
+		_draw_harvest_stubble(rect, plot)
+	elif _is_fallow_empty(plot):
+		_draw_fallow_tufts(rect)
+	elif _is_unrested_empty(plot):
+		_draw_faded_stubble(rect, plot)
+
+
+func _last_crop_color(plot: FarmWorld.Plot) -> Color:
+	if plot.last_crop < 0 or plot.last_crop >= _config.crops.size():
+		return SOIL_EDGE
+	var crop: CropType = _config.crops[plot.last_crop]
+	return crop.color
+
+
+func _needs_light_stubble_outline(plot: FarmWorld.Plot) -> bool:
+	if plot.fertility > 2 or plot.last_crop < 0 or plot.last_crop >= _config.crops.size():
+		return false
+	var crop_id: String = _config.crops[plot.last_crop].id
+	return crop_id == "baicai" or crop_id == "luobo" or crop_id == "dasuan"
+
+
+## Four 1×2 stubble stalks, darkened last-crop color, dark roots, two leaves.
+## Light crops on fertility 2 / 1 soil get a 1 px outline so the cut remains
+## readable. All marks stay at y ≤ 10.
+func _draw_harvest_stubble(rect: Rect2, plot: FarmWorld.Plot) -> void:
+	var stalk := _last_crop_color(plot).darkened(STUBBLE_DARKEN)
+	var stalks: Array[Vector2i] = [
+		Vector2i(4, 5), Vector2i(4, 6),
+		Vector2i(6, 6), Vector2i(6, 7),
+		Vector2i(8, 5), Vector2i(8, 6),
+		Vector2i(10, 6), Vector2i(10, 7),
+	]
+	var roots: Array[Vector2i] = [
+		Vector2i(4, 7), Vector2i(6, 8), Vector2i(8, 7), Vector2i(10, 8),
+	]
+	var leaves: Array[Vector2i] = [Vector2i(5, 5), Vector2i(9, 5)]
+	var marks: Array[Vector2i] = []
+	marks.append_array(stalks)
+	marks.append_array(leaves)
+	if _needs_light_stubble_outline(plot):
+		_outline_pixels(rect, marks)
+	_stamp_pixels(rect, stalks, stalk)
+	_stamp_pixels(rect, leaves, stalk)
+	_stamp_pixels(rect, roots, SOIL_EDGE)
+
+
+## Three 1 px faded stalks from the previous harvest. No turned soil, no grass.
+func _draw_faded_stubble(rect: Rect2, plot: FarmWorld.Plot) -> void:
+	var faded := _last_crop_color(plot).darkened(FADED_STUBBLE_DARKEN)
+	var stalks: Array[Vector2i] = [Vector2i(5, 4), Vector2i(7, 5), Vector2i(9, 7)]
+	if _needs_light_stubble_outline(plot):
+		_outline_pixels(rect, stalks)
+	_stamp_pixels(rect, stalks, faded)
+
+
+## Three 2×2 grass tufts on the inner soil edge: top-center, left-center,
+## right-center. Fertility 3 empty nights keep the same three tufts.
+func _draw_fallow_tufts(rect: Rect2) -> void:
+	var tufts: Array[Vector2i] = [
+		Vector2i(6, 1), Vector2i(7, 1), Vector2i(6, 2), Vector2i(7, 2),
+		Vector2i(1, 5), Vector2i(2, 5), Vector2i(1, 6), Vector2i(2, 6),
+		Vector2i(11, 5), Vector2i(12, 5), Vector2i(11, 6), Vector2i(12, 6),
+	]
+	var roots: Array[Vector2i] = [
+		Vector2i(6, 3), Vector2i(7, 3),
+		Vector2i(1, 7), Vector2i(2, 7),
+		Vector2i(11, 7), Vector2i(12, 7),
+	]
+	_stamp_pixels(rect, tufts, FALLOW_GRASS)
+	_stamp_pixels(rect, roots, SOIL_EDGE)
 
 
 ## Pixel crop on a planted plot. Empty plots never call this.
