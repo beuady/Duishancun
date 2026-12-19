@@ -6,6 +6,12 @@ const SCENE_FARM := "res://src/world/maps/map_farm_home.tscn"
 const SCENE_MARKET := "res://src/world/maps/map_market.tscn"
 const SCENE_MOUNTAIN := "res://src/world/maps/map_mountain.tscn"
 
+const HOUSE_TEX_STAGE1 := preload("res://src/world/maps/Props/Houses/Sprites/house_01.png")
+const HOUSE_TEX_STAGE2 := preload("res://src/world/maps/Props/Houses/Sprites/house_stage2_yard.png")
+const HOUSE_TEX_STAGE3 := preload("res://src/world/maps/Props/Houses/Sprites/house_stage3_yard.png")
+## Yard composites are 112 px wide. Left edge sits on reserved x=48, south edge on y=96.
+const HOUSE_FOOT := Vector2(104.0, 96.0)
+
 const PORTAL_RADIUS := 18.0
 const PORTAL_COOLDOWN := 0.35
 ## House, well, market and forage markers use the same stand-on-cell radius as portals.
@@ -267,16 +273,22 @@ func _bind_farm(map: Node2D) -> void:
 func _apply_house_look(map: Node2D) -> void:
 	if map == null or _current_scene != SCENE_FARM or _main == null:
 		return
-	var house := map.get_node_or_null("Props/house_01_6_5") as CanvasItem
+	var house := map.get_node_or_null("Props/house_01_6_5") as Sprite2D
 	if house == null:
 		return
+	## Real textures per stage. modulate stays original; stages are not tinted.
+	house.modulate = Color.WHITE
+	house.position = HOUSE_FOOT
 	match int(_main.house_stage()):
 		2:
-			house.modulate = Color(0.95, 0.93, 0.86)
+			house.texture = HOUSE_TEX_STAGE2
+			house.offset = Vector2(0.0, -32.0)
 		3:
-			house.modulate = Color(0.92, 0.45, 0.38)
+			house.texture = HOUSE_TEX_STAGE3
+			house.offset = Vector2(0.0, -40.0)
 		_:
-			house.modulate = Color(0.86, 0.82, 0.72)
+			house.texture = HOUSE_TEX_STAGE1
+			house.offset = Vector2(0.0, -24.0)
 
 
 func _zones() -> Node:
