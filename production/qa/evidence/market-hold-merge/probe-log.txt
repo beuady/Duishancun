@@ -1,0 +1,69 @@
+launch: godot-nofocus --path . --windowed --resolution 1280x720 -s /tmp/market_hold_merge_boot.gd
+engine=4.7.2-stable (official) current_scene=Main:<Node2D#33940309458>
+PASS map ready with 15 plots
+viewport (1280.0, 720.0) window (1280, 720)
+PASS viewport is 1280x720
+PASS window is 1280x720
+PASS current_scene is Main
+opening_flag=true
+spawn pos=(120.0, 120.0) near=-1 opening=true empty=15 ridges=15
+PASS spawn still shows opening action
+PASS spawn has 15 empty plots
+PASS spawn 15 empty plots have shallow ridges
+PASS spawn has no near plot
+shot 01-spawn err=0 size=(1280, 720) hash=9e8f96cc86e3
+PASS shot 01-spawn saved
+PASS shot 01-spawn is 1280x720
+stocked baicai=4 wild=6
+PASS arrived at market
+PASS standing on sell point
+market mode=2 qty=1 cursor=0 rows=3
+PASS market panel opened
+PASS open qty is 1
+PASS market has at least two rows
+shot 02-market-open-qty-1 err=0 size=(1280, 720) hash=d7d011d7bb3b
+PASS shot 02-market-open-qty-1 saved
+PASS shot 02-market-open-qty-1 is 1280x720
+PASS tap D -> 2
+PASS tap D did not sell
+shot 03-tap-d-qty-2 err=0 size=(1280, 720) hash=6e8160ffc563
+PASS shot 03-tap-d-qty-2 saved
+PASS shot 03-tap-d-qty-2 is 1280x720
+PASS tap A back to 1 before hold
+PASS hold D press -> 2
+PASS hold D pause stays 2
+hold D qty=4 saw3=true saw4=true
+PASS hold D kept increasing
+PASS hold D did not sell
+shot 04-hold-d-qty-up err=0 size=(1280, 720) hash=c62105e3cf5b
+PASS shot 04-hold-d-qty-up saved
+PASS shot 04-hold-d-qty-up is 1280x720
+PASS release D stops qty
+PASS qty back to 2 before hold E
+hold E money 50 -> 63 baicai 4 -> 2 samples=566
+PASS hold E sold exactly 2 cabbage
+PASS hold E paid once
+PASS hold E no second sale
+shot 05-hold-e-once err=0 size=(1280, 720) hash=615b3ac4e0d9
+PASS shot 05-hold-e-once saved
+PASS shot 05-hold-e-once is 1280x720
+PASS qty raised before row change
+row change cursor 0 -> 1 qty=1
+PASS S changed row
+PASS row change resets qty to 1
+shot 06-row-change-qty-1 err=0 size=(1280, 720) hash=9a7970b1186f
+PASS shot 06-row-change-qty-1 saved
+PASS shot 06-row-change-qty-1 is 1280x720
+PASS market panel closed
+PASS returned to farm
+PASS standing in yard
+PASS yard panel opened
+yard hold D basket 2 -> 1 jar 2 -> 3
+PASS yard hold D moved only 1 from basket
+PASS yard hold D moved only 1 into jar
+shot 07-yard-hold-d-once err=0 size=(1280, 720) hash=627ae57894bb
+PASS shot 07-yard-hold-d-once saved
+PASS shot 07-yard-hold-d-once is 1280x720
+PASS yard release D did not move more
+unique_shots=7 failed=false
+failed=0
