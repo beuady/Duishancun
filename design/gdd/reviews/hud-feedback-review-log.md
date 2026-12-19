@@ -98,3 +98,38 @@ Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0
 Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
 Reviewed-Content-Hash: production/qa/evidence/opening-hints/evidence.md 1f5f7882310b6882af540501ee621ee25a4973d2
 
+## Review — 2026-12-19 — Verdict: APPROVED
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 0 | Recommended: 4
+Summary: 独立复审提交 `41cc749` 对 `hud-feedback.md` 的雨丝下落同步。Core Rules 第 7 条已改为雨天斜向下落、远近两层，并写明可玩带 `y = 54` 到 `y = 624`、下端到 `y = 624` 后从 `y = 54` 接回、只从上方进入、左缘走出后下次纵向接回时横向加画面宽度、右侧外预留也只从上方进入、三张地图同一套雨，以及不改下雨概率、自动浇水、雨天播种即湿、不加雨声。Visual/Audio 已写雨丝在动、不挡顶栏字、也不挡底栏。新增两条雨天/晴天验收可在 1280×720 实机判定。与已通过规格 `design/quick-specs/rain-anim-2026-12-19.md`（复审 APPROVED，提交 `25bcf44`）及本轮已定口径对齐。玩法数值、顶栏 54、底栏 96、开局引导条款未改。`design/game-brief.md` 未被这次同步改掉。workflow 为 minimal，缺 Player Fantasy 不阻塞。本次不改 GDD、规格正文和代码。
+Prior verdict resolved: Yes
+Findings:
+- [RECOMMENDED] Acceptance Criteria: 新增雨天条已核雨丝在动、斜向下落、远近两层、可玩带、顶栏字和底栏可读，但未单列下端到 `y = 624` 后从 `y = 54` 接回、不从侧面飞入、三张地图同一套雨。这些口径已写在 Core Rules 第 7 条，细则指向已通过规格。
+- [RECOMMENDED] States and Transitions: `NONE` 仍只写「雨」，未写下落循环与远近两层。
+- [RECOMMENDED] Acceptance Criteria: 上一轮开局引导建议项仍在，本轮同步未改那些句子，不阻塞本次通过。
+- [RECOMMENDED] 跨文档: `stamina-day-cycle.md` 仍写顶栏次行显示最新 `daily_report` 全文，未排除第 1 天开局长句。本条为更早未写入建议，不阻塞本次通过。
+Reviewed-Content-Hash: design/gdd/hud-feedback.md b9100e94e0c1d34bb1f25c4f85787e9e1fd644a0
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: /Users/lespark/项目/Duishancun/.claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/game-brief.md 95fbab021634367bc469ee2ecd70464dc333cc82
+Reviewed-Content-Hash: design/quick-specs/rain-anim-2026-12-19.md 30693b2ed8468687fd67cca3a965ccee9d4e67d2
+Reviewed-Content-Hash: design/gdd/reviews/rain-anim-2026-12-19-review-log.md 4b3b27d8e9c97e11b89313f5ee4261c50120e161
+Reviewed-Content-Hash: design/gdd/calendar-weather.md 3cdd3d0126e58e8d3516f01d3d019cd14e552367
+Reviewed-Content-Hash: design/gdd/stamina-day-cycle.md 3925fc37d1aaa831db0c558afc011fa8f8f54048
+Reviewed-Content-Hash: design/gdd/farming-soil.md e8f39f8df865c8cf1aea0cc6fc7d63a822e28147
+Reviewed-Content-Hash: design/gdd/basket-inventory.md 730c0804ff96255baea8d4de79390203da8c6e3d
+Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5977a23df33af667e
+Reviewed-Content-Hash: design/gdd/market-pricing.md 008d051eda9ae81596923a2e2a73053e13ee09a7
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 9a7c1a97a0eb52fa0b0b0b704ccb756e28121aad
+Reviewed-Content-Hash: design/gdd/food-processing.md facecd9f5de5fa3e7444ba94bfd2b89f078e7e12
+Reviewed-Content-Hash: design/gdd/homestead-progression.md bcdbfa43fc029085d791734b335ff3ffe6702f79
+Reviewed-Content-Hash: design/gdd/crop-item-data.md f3ba66184d4e93e3abf4674d3368a0b2295853e6
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+Reviewed-Content-Hash: src/main/main.gd fcaf3f80fd93aed0e13d752ba6f187dbb8e4a8fe
+Reviewed-Content-Hash: src/main/screen_overlay.gd 597133b1ef37c4b8c0a5a1f7eead508b1c063a1b
+
