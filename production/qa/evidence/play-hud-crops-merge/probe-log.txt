@@ -1,0 +1,164 @@
+map ready: true
+viewport (1280.0, 720.0) window (1280, 720)
+PASS viewport is 1280x720
+PASS window is 1280x720
+PASS stage1 house sprite exists
+look stage1 stage=1 tex=res://src/world/maps/Props/Houses/Sprites/house_01.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -24.0)
+PASS stage1 house_stage is 1
+PASS stage1 uses house_01.png
+PASS stage1 modulate is white, not tinted
+PASS stage1 offset is (0.0, -24.0)
+PASS opening plots empty
+shot 01-empty-plots-stage1 err=0 size=(1280, 720) hash=70d16ede293b scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='WASD移动 | E互动(院内拨米缸/集市挑菜) | [ ]选种 | T回家过夜 | R重开' day=1 jar=4/4
+PASS shot 01-empty-plots-stage1 is 1280x720
+plot4=(136.0, 200.0) plot5=(168.0, 200.0)
+plant baicai days=0 crop=2 watered=false msg=播下白菜（-3文，-1体力）。
+PASS AC-1.1 planted sprout days=0
+water baicai watered=true msg=浇了水（-1体力），长势更好。
+plant nangua days=0 crop=10 msg=播下南瓜（-9文，-1体力）。
+PASS second crop pumpkin planted
+shot 02-planted-sprout err=0 size=(1280, 720) hash=21ba541c4acd scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='浇了水（-1体力），长势更好。' day=1 jar=4/4
+PASS shot 02-planted-sprout is 1280x720
+after night1 baicai days=2 nangua days=2 rainy=false day=2
+PASS AC-1.2 baicai growing
+shot 03-growing err=0 size=(1280, 720) hash=9ef66c30df17 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='第2天到了！体力已回满。' day=2 jar=0/4
+PASS shot 03-growing is 1280x720
+ripe check baicai days=3 nangua days=3 day=3
+PASS AC-1.3 baicai ripe
+PASS pumpkin still growing
+shot 04-ripe err=0 size=(1280, 720) hash=00f67528f8d1 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='第3天到了！体力已回满。' day=3 jar=0/4
+PASS shot 04-ripe is 1280x720
+harvest crop=-1 days=0 msg=收获了白菜 × 2，放进背篓！
+PASS AC-1.4 harvested plot empty
+PASS pumpkin still planted after harvest
+shot 05-harvested err=0 size=(1280, 720) hash=523eb26d95f6 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='收获了白菜 × 2，放进背篓！' day=3 jar=0/4
+PASS shot 05-harvested is 1280x720
+farm yellow before market msg=播下白菜（-3文，-1体力）。 left=3.50
+PASS farm yellow present before market
+shot 06-farm-yellow-before-market err=0 size=(1280, 720) hash=8600acf62f41 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='播下白菜（-3文，-1体力）。' day=3 jar=0/4
+PASS shot 06-farm-yellow-before-market is 1280x720
+PASS portal ExitToMarket -> map_market.tscn
+market first frame msg='' left=0.00 scene=res://src/world/maps/map_market.tscn
+PASS entered market
+PASS AC-3.1 market first frame cleared farm yellow
+shot 07-market-first-frame err=0 size=(1280, 720) hash=c680079b25b7 scene=res://src/world/maps/map_market.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 07-market-first-frame is 1280x720
+PASS SellPoint opens market panel
+market yellow before return msg=卖出白菜 × 1（单价7文），入账 7 文！（下份6文） left=3.50
+PASS market yellow present before return
+shot 08-market-yellow-before-return err=0 size=(1280, 720) hash=b526a7a22883 scene=res://src/world/maps/map_market.tscn panel=0 msg='卖出白菜 × 1（单价7文），入账 7 文！（下份6文）' day=3 jar=0/4
+PASS shot 08-market-yellow-before-return is 1280x720
+PASS portal ExitToFarm -> map_farm_home.tscn
+farm return first frame msg='' left=0.00 scene=res://src/world/maps/map_farm_home.tscn
+PASS returned farm from market
+PASS AC-3.2 farm return cleared market yellow
+shot 09-farm-return-no-yellow err=0 size=(1280, 720) hash=1c6e4c932506 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 09-farm-return-no-yellow is 1280x720
+farm yellow before mountain msg=选种：萝卜（口粮｜3天｜种子3文｜卖7文｜口粮2） left=3.50
+PASS farm yellow present before mountain
+shot 10-farm-yellow-before-mountain err=0 size=(1280, 720) hash=6d74b639d0c3 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='选种：萝卜（口粮｜3天｜种子3文｜卖7文｜口粮2）' day=3 jar=0/4
+PASS shot 10-farm-yellow-before-mountain is 1280x720
+PASS portal ExitToMountain -> map_mountain.tscn
+mountain first frame msg='' left=0.00 scene=res://src/world/maps/map_mountain.tscn
+PASS entered mountain
+PASS AC-3.1 mountain first frame cleared farm yellow
+shot 11-mountain-first-frame err=0 size=(1280, 720) hash=aed121e1481f scene=res://src/world/maps/map_mountain.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 11-mountain-first-frame is 1280x720
+PASS portal ExitToFarm -> map_farm_home.tscn
+farm from mountain first frame msg='' left=0.00 scene=res://src/world/maps/map_farm_home.tscn
+PASS returned farm from mountain
+PASS AC-3.2 farm return cleared mountain yellow
+shot 12-farm-from-mountain-no-yellow err=0 size=(1280, 720) hash=a8107d83d835 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 12-farm-from-mountain-no-yellow is 1280x720
+yard open mode=1 cursor=1
+PASS yard panel opened
+cursor stock rows=2 cursor=1
+PASS AC-F2.1 cursor on first basket>0 row
+shot 13-yard-cursor-stock err=0 size=(1280, 720) hash=0cbe0ed60739 scene=res://src/world/maps/map_farm_home.tscn panel=1 msg='' day=3 jar=4/4
+PASS shot 13-yard-cursor-stock is 1280x720
+yard open mode=1 cursor=0
+PASS yard panel opened
+cursor empty basket rows=1 cursor=0 basket=0
+PASS AC-F2.2 empty basket cursor row 1
+shot 14-yard-cursor-empty-basket err=0 size=(1280, 720) hash=e04f44480100 scene=res://src/world/maps/map_farm_home.tscn panel=1 msg='' day=3 jar=4/4
+PASS shot 14-yard-cursor-empty-basket is 1280x720
+yard open mode=1 cursor=0
+PASS yard panel opened
+empty list rows=0 cursor=0
+PASS empty yard list
+shot 15-yard-empty-list err=0 size=(1280, 720) hash=cdd5b845b2ff scene=res://src/world/maps/map_farm_home.tscn panel=1 msg='' day=3 jar=0/4
+PASS shot 15-yard-empty-list is 1280x720
+yard open mode=1 cursor=10
+PASS yard panel opened
+cursor scrolled rows=11 cursor=10 window=(3, 11)
+PASS default cursor on last stocked row
+PASS window follows clipped cursor
+shot 16-yard-cursor-scrolled err=0 size=(1280, 720) hash=d1d8b17c6ba2 scene=res://src/world/maps/map_farm_home.tscn panel=1 msg='' day=3 jar=21/4
+PASS shot 16-yard-cursor-scrolled is 1280x720
+PASS opening family need 4
+PASS AC-F3.5 opening jar enough
+shot 17-hud-enough err=0 size=(1280, 720) hash=3a0bf300e524 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='' day=3 jar=4/4
+PASS shot 17-hud-enough is 1280x720
+stage1 jar=3 need=4 short=1 loss=7
+PASS AC-F3.1 jar 3 short 1
+stage1 jar=2 need=4 short=2 loss=14
+PASS AC-F3.1 jar 2 short 2
+stage1 jar=1 need=4 short=3 loss=21
+PASS AC-F3.1 jar 1 short 3
+stage1 jar=0 need=4 short=4 loss=28
+PASS AC-F3.1 jar 0 short 4
+shot 18-hud-short-need4 err=0 size=(1280, 720) hash=7e7488d3c428 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='' day=3 jar=3/4
+PASS shot 18-hud-short-need4 is 1280x720
+yard open mode=1 cursor=1
+PASS yard panel opened
+shot 19-yard-short-need4 err=0 size=(1280, 720) hash=1574257dff53 scene=res://src/world/maps/map_farm_home.tscn panel=1 msg='' day=3 jar=3/4
+PASS shot 19-yard-short-need4 is 1280x720
+overnight short3 welfare 41.0 -> 20.0 day=4 msg=第4天到了！体力已回满。
+PASS AC-F3.4 overnight drop 21 for short 3
+shot 20-overnight-short err=0 size=(1280, 720) hash=fdfe922c4dd1 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='第4天到了！体力已回满。' day=4 jar=0/4
+PASS shot 20-overnight-short is 1280x720
+yard open mode=1 cursor=0
+PASS yard panel opened
+upgrade2 msg=喜事！大娃成婚了，院子修缮一新，家里剩 3 口人，安居+15。 stage=2 family=3 need=3
+PASS stage2 family/need 3
+PASS stage2 house sprite exists
+look stage2 stage=2 tex=res://src/world/maps/Props/Houses/Sprites/house_stage2_yard.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -32.0)
+PASS stage2 house_stage is 2
+PASS stage2 uses house_stage2_yard.png
+PASS stage2 modulate is white, not tinted
+PASS stage2 offset is (0.0, -32.0)
+shot 21-stage2-yard err=0 size=(1280, 720) hash=e30f542ff0a4 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='喜事！大娃成婚了，院子修缮一新，家里剩 3 口人，安居+15。' day=4 jar=0/3
+PASS shot 21-stage2-yard is 1280x720
+PASS AC-F3.2/F3.5 stage2 enough
+shot 22-hud-enough-stage2 err=0 size=(1280, 720) hash=ccf2d48d52c8 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='喜事！大娃成婚了，院子修缮一新，家里剩 3 口人，安居+15。' day=4 jar=3/3
+PASS shot 22-hud-enough-stage2 is 1280x720
+PASS AC-F3.2 jar 2
+shot 23-hud-short-stage2 err=0 size=(1280, 720) hash=78638213a7be scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='喜事！大娃成婚了，院子修缮一新，家里剩 3 口人，安居+15。' day=4 jar=2/3
+PASS shot 23-hud-short-stage2 is 1280x720
+PASS AC-F3.2 jar 1
+PASS AC-F3.2 jar 0
+yard open mode=1 cursor=0
+PASS yard panel opened
+upgrade3 msg=两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；还差 25 安居才能安居乐业。 stage=3 family=2 need=2
+PASS stage3 family/need 2
+PASS stage3 house sprite exists
+look stage3 stage=3 tex=res://src/world/maps/Props/Houses/Sprites/house_stage3_yard.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -40.0)
+PASS stage3 house_stage is 3
+PASS stage3 uses house_stage3_yard.png
+PASS stage3 modulate is white, not tinted
+PASS stage3 offset is (0.0, -40.0)
+shot 24-stage3-brick err=0 size=(1280, 720) hash=9fdf7031190b scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；还差 25 安居才能安居乐业。' day=4 jar=0/2
+PASS shot 24-stage3-brick is 1280x720
+PASS AC-F3.3/F3.5 stage3 enough
+shot 25-hud-enough-stage3 err=0 size=(1280, 720) hash=5e28d1b3a15b scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；还差 25 安居才能安居乐业。' day=4 jar=2/2
+PASS shot 25-hud-enough-stage3 is 1280x720
+PASS AC-F3.3 jar 1
+shot 26-hud-short-stage3 err=0 size=(1280, 720) hash=713eec481bb5 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；还差 25 安居才能安居乐业。' day=4 jar=1/2
+PASS shot 26-hud-short-stage3 is 1280x720
+PASS AC-F3.3 jar 0
+yard open mode=1 cursor=1
+PASS yard panel opened
+shot 27-yard-short-stage3 err=0 size=(1280, 720) hash=9dbd3ac3d941 scene=res://src/world/maps/map_farm_home.tscn panel=1 msg='两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；还差 25 安居才能安居乐业。' day=4 jar=1/2
+PASS shot 27-yard-short-stage3 is 1280x720
+unique_shots=27 failed=0
+PASS all shots unique
