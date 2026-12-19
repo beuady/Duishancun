@@ -55,3 +55,7 @@ brief 的 6 条 Features：
 | 20 | 4 移动与互动 | 018 市场长按停调、换行复位与卖出键回归 | Core | Integration | Complete | N/A |
 | 21 | 12 HUD 与可读性反馈 | 019 雨丝在可玩带内斜向下落并循环接回 | Presentation | Visual/Feel | Complete | N/A |
 | 22 | 12 HUD 与可读性反馈 | 020 远近两层、打散可读与三张地图同一套雨 | Presentation | Visual/Feel | Complete | N/A |
+| 23 | 12 HUD 与可读性反馈 | 021 没体力时按动作键前就能看见拒绝原因 | Presentation | UI | Ready | N/A |
+| 24 | 2 世界地图与场景切换 | 022 家园北口去堆山只切一次且落地必须是堆山 | Foundation | Integration | Ready | N/A |
+| 25 | 4 移动与互动 | 023 按 R 先出确认弹窗，Enter 重开，Esc 取消 | Core | UI | Ready | N/A |
+| 26 | 4 移动与互动 | 024 确认弹窗打开期间冻结面板键、拨菜、滚轮与卖菜 Enter | Core | Integration | Ready | N/A |
