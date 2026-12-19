@@ -101,6 +101,17 @@ label shown when selecting seed, `wilts` = the basket ages this crop overnight
 | `weather.rain_chance` | 0.28 | Chance per overnight that the new day is rainy. |
 | `weather.rain_from_day` | 2 | First day rain may fall; rain auto-waters the planted field. |
 
+## `audio`
+
+| Key | Value | What it does |
+|-----|-------|--------------|
+| `audio.crossfade_seconds` | 0.8 | Seconds to crossfade map BGM and map beds on a portal or weather change (`AudioDirector`). |
+| `audio.panel_duck_db` | 4.0 | How far the Music bus drops while the yard or market panel is open. Closing the panel restores it. |
+| `audio.music_volume_db` | -8.0 | Default Music bus level. Story 027 still owns whether action cues sit clearly above BGM. |
+| `audio.sfx_volume_db` | 0.0 | Default SFX bus level for action, panel, map, overnight and restart cues. |
+| `audio.ambient_volume_db` | -6.0 | Default Ambient bus level for the three map beds. |
+| `audio.rain_volume_db` | -4.0 | Extra trim on the shared rain loop player, on top of the Ambient bus. |
+
 ## `market`
 
 | Key | Value | What it does |

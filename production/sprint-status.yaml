@@ -54,3 +54,11 @@ stories:
     blocker: ""
     completed: "2026-12-19"
 
+  - id: "026"
+    name: "播放挂钩：分地图晴雨 BGM、雨声底噪与必做短音"
+    file: "production/epics/duishancun/story-026-audio-playback-hooks.md"
+    priority: must-have
+    status: in-progress
+    owner: "gameplay-programmer"
+    estimate_days: 3
+    blocker: ""

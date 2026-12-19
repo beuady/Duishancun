@@ -29,6 +29,20 @@ class Plot extends RefCounted:
 	var rested := false
 
 
+## Last action result Main can hear. NONE means no success cue and no stamina deny.
+enum AudioCue {
+	NONE,
+	PLANT,
+	WATER_PLOT,
+	HARVEST,
+	WATER_FIELD,
+	FORAGE,
+	SELL,
+	PICKLE,
+	REPAIR,
+	DENY_STAMINA,
+}
+
 var config: GameConfig
 ## The day's stamina allowance; every action below spends through it.
 var budget: DayBudget
@@ -62,6 +76,8 @@ var milestones: Array[String] = []
 var ending_shown := false
 ## True once 安居 reaches `config.welfare_fail_threshold` (「一家挨饿散伙」).
 var is_game_over := false
+## Cue for the last mutating call. Reset to NONE at the start of each action.
+var last_audio_cue := AudioCue.NONE
 
 var _rng := RandomNumberGenerator.new()
 ## True while an overnight is running, so a second call cannot re-enter it.
@@ -95,11 +111,13 @@ func _init(config_data: GameConfig) -> void:
 		config.welfare_ending_threshold
 	)
 	_rng.randomize()
+	last_audio_cue = AudioCue.NONE
 	reset()
 
 
 ## Restarts at the configured opening day, money, family, basket and rice jar.
 func reset() -> void:
+	last_audio_cue = AudioCue.NONE
 	day = config.start_day
 	money = config.start_money
 	total_earned = 0
@@ -223,6 +241,7 @@ func yard_house_line() -> String:
 ## `zone` is market, mountain, house, well, or "" for the nearest plot.
 ## Yard and market panels are opened by Main before this is called.
 func interact(zone: String, position: Vector2, crop_index: int) -> String:
+	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
 	if zone == "market":
@@ -298,6 +317,7 @@ func hint_text(zone: String, position: Vector2, crop_index: int) -> String:
 ## Plants the chosen seed on an empty plot. Refuses without spending anything
 ## when the day's stamina or the family's money falls short.
 func plant_at(plot_index: int, crop_index: int) -> String:
+	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
 	if plot_index < 0 or plot_index >= plots.size():
@@ -313,6 +333,7 @@ func plant_at(plot_index: int, crop_index: int) -> String:
 	plot.crop_index = crop_index
 	plot.days = 0
 	plot.watered = is_rainy
+	last_audio_cue = AudioCue.PLANT
 	return "播下%s（-%d文，-%d体力）。" % [
 		crop.display_name, crop.seed_cost, budget.cost_of(DayBudget.ACTION_PLANT)]
 
@@ -321,6 +342,7 @@ func plant_at(plot_index: int, crop_index: int) -> String:
 ## Yield and resulting fertility come from Soil; refuses the whole yield when
 ## the basket cannot hold it, leaving the plot and its fertility unchanged.
 func harvest_at(plot_index: int) -> String:
+	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
 	if plot_index < 0 or plot_index >= plots.size():
@@ -345,6 +367,7 @@ func harvest_at(plot_index: int) -> String:
 	plot.crop_index = -1
 	plot.days = 0
 	plot.watered = false
+	last_audio_cue = AudioCue.HARVEST
 	var soon := "（隔夜会变蔫）" if crop.wilts else ""
 	var soil_note := ""
 	if preview["needs_rest"]:
@@ -358,6 +381,7 @@ func harvest_at(plot_index: int) -> String:
 
 ## Waters one plot. Refuses without spending anything when stamina is short.
 func water_plot(plot_index: int) -> String:
+	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
 	var plot: Plot = plots[plot_index]
@@ -367,12 +391,14 @@ func water_plot(plot_index: int) -> String:
 		return _short_of_stamina(DayBudget.ACTION_WATER_PLOT, "浇一块地")
 	budget.try_spend(DayBudget.ACTION_WATER_PLOT)
 	plot.watered = true
+	last_audio_cue = AudioCue.WATER_PLOT
 	return "浇了水（-%d体力），长势更好。" % budget.cost_of(DayBudget.ACTION_WATER_PLOT)
 
 
 ## Carries well water over every planted plot at once. Refuses without spending
 ## anything when stamina is short.
 func water_field() -> String:
+	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
 	var thirsty := 0
@@ -387,6 +413,7 @@ func water_field() -> String:
 	for plot in plots:
 		if plot.crop_index >= 0 and plot.days < config.crops[plot.crop_index].days:
 			plot.watered = true
+	last_audio_cue = AudioCue.WATER_FIELD
 	return "从水井挑水，一口气浇透了 %d 块田！（-%d体力）" % [
 		thirsty, budget.cost_of(DayBudget.ACTION_WATER_FIELD)]
 
@@ -396,6 +423,7 @@ func water_field() -> String:
 ## One trip up 堆山 for a bundle of wild goods into the basket. Refuses without
 ## spending anything when stamina is short.
 func forage() -> String:
+	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
 	if not basket.can_accept(1):
@@ -404,6 +432,7 @@ func forage() -> String:
 		return _short_of_stamina(DayBudget.ACTION_FORAGE, "上堆山砍柴挖笋")
 	budget.try_spend(DayBudget.ACTION_FORAGE)
 	basket.add_wild_goods(1)
+	last_audio_cue = AudioCue.FORAGE
 	return "在堆山采了 1 捆山货放进背篓（可拨进米缸顶 %d 份口粮，或去大平镇卖 %d 文）！" % [
 		config.wild_goods_food, config.wild_goods_price]
 
@@ -435,6 +464,7 @@ func food_per_unit(crop_index: int, wilted: bool) -> int:
 ## Sells `count` fresh or wilted units of `crop_index` from the basket.
 ## Never touches the rice jar.
 func sell_crop(crop_index: int, count: int, wilted: bool = false) -> String:
+	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
 	if crop_index < 0 or crop_index >= config.crops.size():
@@ -459,6 +489,7 @@ func sell_crop(crop_index: int, count: int, wilted: bool = false) -> String:
 	var next_price: int = result["next_price_after_sale"]
 	money += revenue
 	total_earned += revenue
+	last_audio_cue = AudioCue.SELL
 	var tag := "（赶集热销！）" if is_market_day and hot_crop_indices.has(crop_index) else ""
 	var wilt_tag := "（变蔫半价）" if wilted else ""
 	var price_note := "（已到收购下限%d文）" % next_price if market_stall.price_board.is_at_floor(crop_index) else "（下份%d文）" % next_price
@@ -479,6 +510,7 @@ func sell_crop_all(crop_index: int, wilted: bool = false) -> String:
 
 ## Sells `count` bundles of wild goods from the basket. Never touches the rice jar.
 func sell_wild_goods(count: int) -> String:
+	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
 	if basket.wild_goods <= 0:
@@ -492,6 +524,7 @@ func sell_wild_goods(count: int) -> String:
 	var unit_price: int = result["unit_price"]
 	money += revenue
 	total_earned += revenue
+	last_audio_cue = AudioCue.SELL
 	var tag := "（赶集高价！）" if is_market_day else ""
 	return "卖出山货 × %d（单价%d文），入账 %d 文！%s" % [sold, unit_price, revenue, tag]
 
@@ -504,6 +537,7 @@ func sell_wild_goods_all() -> String:
 ## Sells `count` processed units of `(crop_index, unit_price)` from the basket.
 ## Never reads or mutates `price_board`, and never applies the market-day 1.6x.
 func sell_processed(crop_index: int, unit_price: int, count: int) -> String:
+	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
 	if crop_index < 0 or crop_index >= config.crops.size():
@@ -521,6 +555,7 @@ func sell_processed(crop_index: int, unit_price: int, count: int) -> String:
 	var revenue: int = result["revenue"]
 	money += revenue
 	total_earned += revenue
+	last_audio_cue = AudioCue.SELL
 	return "卖出%s × %d（固定单价%d文），入账 %d 文！" % [label, sold, unit_price, revenue]
 
 
@@ -538,6 +573,7 @@ func sell_processed_all(crop_index: int, unit_price: int) -> String:
 ## Atomic: refuses without spending stamina or removing inputs on any failure.
 ## Never auto-deposits into the rice jar and never auto-sells.
 func process_crop(crop_index: int, prefer_wilted: bool = false) -> String:
+	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
 	if crop_index < 0 or crop_index >= config.crops.size():
@@ -579,6 +615,7 @@ func process_crop(crop_index: int, prefer_wilted: bool = false) -> String:
 		used_desc = "变蔫%s×%d" % [crop.display_name, wilted_used]
 	else:
 		used_desc = "新鲜%s×%d" % [crop.display_name, fresh_used]
+	last_audio_cue = AudioCue.PICKLE
 	return "花了 %d 体力，用%s做成「%s」×%d（单价 %d 文，口粮 %d，不腐坏），放进背篓。" % [
 		budget.cost_of(DayBudget.ACTION_PROCESS),
 		used_desc,
@@ -845,6 +882,7 @@ func _pick_next_dinner_item() -> Dictionary:
 ## otherwise explains what the next milestone costs. Never triggers the ending
 ## directly — win evaluation runs at overnight step 7.
 func upgrade_house() -> String:
+	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
 	var result := homestead.try_upgrade(house_stage, money, welfare)
@@ -861,6 +899,7 @@ func upgrade_house() -> String:
 	house_stage = int(result["new_stage"])
 	family = int(result["new_family"])
 	welfare = float(result["new_welfare"])
+	last_audio_cue = AudioCue.REPAIR
 	var cost: int = int(result["cost"])
 	var gain: int = int(result["welfare_gain"])
 	if house_stage == Homestead.STAGE_YARD:
@@ -895,6 +934,7 @@ func _needs_water(plot: Plot) -> bool:
 
 
 func _short_of_stamina(action: StringName, label: String) -> String:
+	last_audio_cue = AudioCue.DENY_STAMINA
 	return "%s要 %d 点体力，今天只剩 %d 点。回家按 T 过夜。" % [
 		label, budget.cost_of(action), budget.stamina()]
 

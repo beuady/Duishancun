@@ -98,6 +98,16 @@ var food_transfer_batch_size: int
 var rain_chance: float
 var rain_from_day: int
 
+# --- Audio -----------------------------------------------------------------
+## Crossfade when the map or weather changes BGM, in seconds.
+var audio_crossfade_seconds: float
+## Music-bus drop while a yard or market panel is open, in dB.
+var audio_panel_duck_db: float
+var audio_music_volume_db: float
+var audio_sfx_volume_db: float
+var audio_ambient_volume_db: float
+var audio_rain_volume_db: float
+
 # --- Market ----------------------------------------------------------------
 var market_period_days: int
 var hot_multiplier: float
@@ -239,6 +249,17 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	var weather_data: Dictionary = data["weather"]
 	config.rain_chance = float(weather_data["rain_chance"])
 	config.rain_from_day = int(weather_data["rain_from_day"])
+
+	assert(data.has("audio"), "GameConfig: data/config.json is missing audio")
+	var audio_data: Dictionary = data["audio"]
+	config.audio_crossfade_seconds = float(audio_data["crossfade_seconds"])
+	config.audio_panel_duck_db = float(audio_data["panel_duck_db"])
+	config.audio_music_volume_db = float(audio_data["music_volume_db"])
+	config.audio_sfx_volume_db = float(audio_data["sfx_volume_db"])
+	config.audio_ambient_volume_db = float(audio_data["ambient_volume_db"])
+	config.audio_rain_volume_db = float(audio_data["rain_volume_db"])
+	assert(config.audio_crossfade_seconds > 0.0, "GameConfig: audio.crossfade_seconds must be > 0")
+	assert(config.audio_panel_duck_db >= 0.0, "GameConfig: audio.panel_duck_db must be >= 0")
 
 	var market_data: Dictionary = data["market"]
 	config.market_period_days = int(market_data["period_days"])

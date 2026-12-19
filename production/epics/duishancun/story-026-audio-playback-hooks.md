@@ -1,7 +1,7 @@
 # Story 026: 播放挂钩：分地图晴雨 BGM、雨声底噪与必做短音
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Polish
 > **Type**: Integration
 > **Estimate**: L
@@ -83,19 +83,19 @@
 
 ## Files
 
+- `src/audio/audio_director.gd`
 - `src/main/main.gd`
-- `src/world/farm_world.gd`（只加成功/拒绝可观察结果，不改玩法数值）
-- `src/world/map_router.gd`
+- `src/main/audio_probe.gd`
+- `src/world/farm_world.gd`
 - `src/config/game_config.gd`
 - `data/config.json`
+- `data/config-notes.md`
 - `project.godot`
-- 拟新增声音脚本（`src/` 下）
-- `assets/audio/`（沿用 story-025）
-- `production/qa/evidence/audio-bgm/`
-
-（`qa.level: minimal` — 不写测试文件）
-
----
+- `default_bus_layout.tres`
+- `production/qa/evidence/audio-bgm/026-listen-log.md`
+- `production/qa/evidence/audio-bgm/026-probe-log.txt`
+- `production/qa/evidence/audio-bgm/026-master.wav`
+- `production/qa/evidence/audio-bgm/026-*.png`
 
 ## QA Test Cases
 

@@ -7,6 +7,7 @@
 extends Node2D
 
 const MapRouterScript := preload("res://src/world/map_router.gd")
+const AudioDirectorScript := preload("res://src/audio/audio_director.gd")
 
 enum PanelMode { NONE, YARD, MARKET, TRANSITIONING, GAME_OVER, ENDING }
 
@@ -152,7 +153,12 @@ var _config: GameConfig
 var _world: FarmWorld
 var _font: SystemFont
 var _router
+var _audio
 var _canvas: CanvasItem
+## First farm load is the opening, not a portal and not a restart.
+var _audio_boot := true
+## Set by R / `_reset()` so the farm reload does not play the map-change cue.
+var _audio_resetting := false
 var _selected_crop := 0
 var _message := ""
 var _message_left := 0.0
@@ -184,6 +190,10 @@ var _rain_clock_msec := -1
 func _ready() -> void:
 	_config = GameConfig.load_default()
 	_world = FarmWorld.new(_config)
+	_audio = AudioDirectorScript.new()
+	_audio.name = "AudioDirector"
+	add_child(_audio)
+	_audio.boot(_config)
 	_font = SystemFont.new()
 	_font.font_names = PackedStringArray(FONT_NAMES)
 	var window := get_window()
@@ -198,6 +208,10 @@ func _ready() -> void:
 		var probe := Node.new()
 		probe.set_script(load("res://src/main/map_probe.gd"))
 		add_child(probe)
+	if OS.get_cmdline_user_args().has("--audio-probe"):
+		var audio_probe := Node.new()
+		audio_probe.set_script(load("res://src/main/audio_probe.gd"))
+		add_child(audio_probe)
 
 
 func _build_view() -> void:
@@ -219,6 +233,9 @@ func _build_view() -> void:
 
 
 func _reset() -> void:
+	if _audio != null and not _audio_boot:
+		_audio.on_restart()
+		_audio_resetting = true
 	_world.reset()
 	_selected_crop = _default_crop_index()
 	_active_panel = PanelMode.NONE
@@ -278,6 +295,8 @@ func _process(delta: float) -> void:
 	_tick_market_qty_hold(delta)
 	if _message_left > 0.0:
 		_message_left -= delta
+	if _audio != null and _world != null and _active_panel != PanelMode.TRANSITIONING:
+		_audio.sync_weather(_world.is_rainy)
 
 
 func can_walk() -> bool:
@@ -309,6 +328,7 @@ func end_transition() -> void:
 	_sync_outcome_mode()
 	if _router.current_scene_path() == MapRouterScript.SCENE_FARM:
 		_router._apply_house_look(_router.current_map())
+	_sync_audio_after_map()
 
 
 func bind_plot_centers(centers: Array[Vector2]) -> void:
@@ -411,6 +431,7 @@ func _trigger_interact() -> void:
 		_active_panel = PanelMode.YARD
 		_panel_cursor = _yard_open_cursor()
 		_reveal_brick_goal()
+		_audio.on_panel_opened()
 		return
 	if zone == "market":
 		_active_panel = PanelMode.MARKET
@@ -419,8 +440,10 @@ func _trigger_interact() -> void:
 		_clear_market_qty_hold()
 		_market_qty_keys_down.clear()
 		_sync_market_sell_count()
+		_audio.on_panel_opened()
 		return
 	_show_message(_world.interact(zone, position, _selected_crop))
+	_play_world_cue()
 	_sync_outcome_mode()
 
 
@@ -508,7 +531,7 @@ func _handle_yard_input(keycode: Key) -> void:
 		_panel_cursor = 0
 	match keycode:
 		KEY_ESCAPE, KEY_Q:
-			_active_panel = PanelMode.NONE
+			_close_play_panel()
 		KEY_W, KEY_UP:
 			_move_panel_cursor(-1)
 		KEY_S, KEY_DOWN:
@@ -529,6 +552,7 @@ func _handle_yard_input(keycode: Key) -> void:
 			_show_message(_world.fill_jar_for_dinner())
 		KEY_U:
 			_show_message(_world.upgrade_house())
+			_play_world_cue()
 			if _router.current_map() != null:
 				_router._apply_house_look(_router.current_map())
 		KEY_P:
@@ -543,8 +567,9 @@ func _handle_yard_input(keycode: Key) -> void:
 					_show_message("腌菜已经是加工品，不能再次加工。")
 				else:
 					_show_message(_world.process_crop(int(row["crop_index"]), bool(row["wilted"])))
+					_play_world_cue()
 		KEY_T:
-			_active_panel = PanelMode.NONE
+			_close_play_panel()
 			_try_overnight()
 
 
@@ -716,7 +741,7 @@ func _handle_market_input(keycode: Key) -> void:
 	match keycode:
 		KEY_ESCAPE, KEY_Q:
 			_stop_market_qty_hold()
-			_active_panel = PanelMode.NONE
+			_close_play_panel()
 		KEY_W, KEY_UP:
 			_move_panel_cursor(-1)
 			_reset_market_qty_on_row_change()
@@ -734,6 +759,7 @@ func _handle_market_input(keycode: Key) -> void:
 					_show_message(_world.sell_processed(crop_index, int(row["unit_price"]), _market_sell_count))
 				else:
 					_show_message(_world.sell_crop(crop_index, _market_sell_count, row["wilted"]))
+				_play_world_cue()
 				_sync_market_sell_count()
 				_stop_market_qty_hold()
 		KEY_F:
@@ -747,6 +773,7 @@ func _handle_market_input(keycode: Key) -> void:
 					_show_message(_world.sell_processed_all(crop_index, int(row["unit_price"])))
 				else:
 					_show_message(_world.sell_crop_all(crop_index, row["wilted"]))
+				_play_world_cue()
 				_sync_market_sell_count()
 				_stop_market_qty_hold()
 
@@ -790,10 +817,45 @@ func _show_message(text: String) -> void:
 ## Overnight succeeds only in the yard. A day advance is the first-night brick-goal trigger.
 func _try_overnight() -> void:
 	var day_before := _world.day
-	_show_message(_world.try_end_day(_zone_at(_player_position()) == "house"))
+	var in_yard := _zone_at(_player_position()) == "house"
+	if in_yard and not _world.is_ended():
+		_audio.begin_overnight()
+	_show_message(_world.try_end_day(in_yard))
 	if _world.day > day_before:
 		_reveal_brick_goal()
+		if _world.is_game_over:
+			_audio.on_outcome(false)
+		elif _world.ending_shown:
+			_audio.on_outcome(true)
+		else:
+			_audio.after_overnight(_world.is_rainy)
 	_sync_outcome_mode()
+
+
+## Closes the yard or market panel and plays the close cue. Confirm-box Esc is not this path.
+func _close_play_panel() -> void:
+	if _active_panel != PanelMode.YARD and _active_panel != PanelMode.MARKET:
+		return
+	_active_panel = PanelMode.NONE
+	_audio.on_panel_closed()
+
+
+## Success and stamina-deny cues come from [member FarmWorld.last_audio_cue], never from the short message.
+func _play_world_cue() -> void:
+	if _audio != null and _world != null:
+		_audio.play_world_cue(_world.last_audio_cue)
+
+
+## Opening and a real restart start the day-1 farm track. A portal crossfades.
+func _sync_audio_after_map() -> void:
+	if _audio == null or _router == null:
+		return
+	if _audio_boot or _audio_resetting:
+		_audio.start_run(_world.is_rainy)
+		_audio_boot = false
+		_audio_resetting = false
+		return
+	_audio.arrive_map(_router.current_scene_path(), _world.is_rainy)
 
 
 func _clear_yellow_message() -> void:

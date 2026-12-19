@@ -85,6 +85,14 @@
     "rain_chance": 0.28,
     "rain_from_day": 2
   },
+  "audio": {
+    "crossfade_seconds": 0.8,
+    "panel_duck_db": 4.0,
+    "music_volume_db": -8.0,
+    "sfx_volume_db": 0.0,
+    "ambient_volume_db": -6.0,
+    "rain_volume_db": -4.0
+  },
   "market": {
     "period_days": 3,
     "hot_multiplier": 1.6,
