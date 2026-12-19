@@ -1,0 +1,72 @@
+map ready: true rainy=false
+opening day=1 jar=4 basket=2 | 0:c-1 d0 f3 last-1 hfalse rfalse 1:c-1 d0 f3 last-1 hfalse rfalse 2:c-1 d0 f3 last-1 hfalse rfalse 3:c-1 d0 f3 last-1 hfalse rfalse 4:c-1 d0 f3 last-1 hfalse rfalse 5:c-1 d0 f3 last-1 hfalse rfalse 6:c-1 d0 f3 last-1 hfalse rfalse 7:c-1 d0 f3 last-1 hfalse rfalse 8:c-1 d0 f3 last-1 hfalse rfalse 9:c-1 d0 f3 last-1 hfalse rfalse 10:c-1 d0 f3 last-1 hfalse rfalse 11:c-1 d0 f3 last-1 hfalse rfalse 12:c-1 d0 f3 last-1 hfalse rfalse 13:c-1 d0 f3 last-1 hfalse rfalse 14:c-1 d0 f3 last-1 hfalse rfalse
+plant 0 crop=2 msg=播下白菜（-3文，-1体力）。
+water 0 watered=true msg=浇了水（-1体力），长势更好。
+plant 5 crop=2 msg=播下白菜（-3文，-1体力）。
+water 5 watered=true msg=浇了水（-1体力），长势更好。
+feed 米缸已有 4 份口粮，够今晚一家4口吃饱。
+overnight day=2 msg=第2天到了！体力已回满。 rainy=false
+re-water 0 watered=true msg=浇了水（-1体力），长势更好。
+re-water 5 watered=true msg=浇了水（-1体力），长势更好。
+day2 morning fert3 rested never-planted day=2 jar=0 basket=2 | 0:c2 d2 f3 last-1 hfalse rfalse 1:c-1 d0 f3 last-1 hfalse rtrue 2:c-1 d0 f3 last-1 hfalse rtrue 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c2 d2 f3 last-1 hfalse rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+message gone left=1.50 msg_left=-0.01
+shot 06-fertility-3-rested-tufts err=0 size=(1280, 720) day=2 msg_left=-0.01 sample=(0.3961, 0.2627, 0.1569, 1.0)
+plant 1 crop=2 msg=播下白菜（-3文，-1体力）。
+water 1 watered=true msg=浇了水（-1体力），长势更好。
+feed 一键拨入 2 样进米缸：米缸现有 6 份口粮，够今晚一家4口吃饱！
+overnight day=3 msg=第3天到了！体力已回满。 rainy=true
+day3 morning plot0 and plot5 ripe day=3 jar=0 basket=0 | 0:c2 d3 f3 last-1 hfalse rfalse 1:c2 d2 f3 last-1 hfalse rtrue 2:c-1 d0 f3 last-1 hfalse rtrue 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c2 d3 f3 last-1 hfalse rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+harvest 0 fert=3 crop=-1 last=2 h=true msg=收获了白菜 × 2，放进背篓！
+harvest 5 fert=3 crop=-1 last=2 h=true msg=收获了白菜 × 2，放进背篓！
+plant 2 crop=2 msg=播下白菜（-3文，-1体力）。
+plant 5 crop=2 msg=播下白菜（-3文，-1体力）。
+feed 一键拨入 2 样进米缸：米缸现有 4 份口粮，够今晚一家4口吃饱！
+overnight day=4 msg=第4天到了！体力已回满。 rainy=false
+re-water 2 watered=true msg=浇了水（-1体力），长势更好。
+re-water 5 watered=true msg=浇了水（-1体力），长势更好。
+day4 morning plot0 unrested plot1 ripe day=4 jar=0 basket=2 | 0:c-1 d0 f3 last2 hfalse rfalse 1:c2 d3 f3 last-1 hfalse rtrue 2:c2 d2 f3 last-1 hfalse rtrue 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c2 d2 f3 last2 hfalse rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+harvest 1 fert=3 crop=-1 last=2 h=true msg=收获了白菜 × 2，放进背篓！
+feed 一键拨入 2 样进米缸：米缸现有 4 份口粮，够今晚一家4口吃饱！
+overnight day=5 msg=第5天到了！体力已回满。 rainy=false
+day5 morning plot0 fallow plot1 unrested plot2 ripe day=5 jar=0 basket=2 | 0:c-1 d0 f3 last2 hfalse rtrue 1:c-1 d0 f3 last2 hfalse rfalse 2:c2 d3 f3 last-1 hfalse rtrue 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c2 d3 f3 last2 hfalse rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+harvest 2 fert=3 crop=-1 last=2 h=true msg=收获了白菜 × 2，放进背篓！
+just harvested plot2 yellow on day=5 jar=0 basket=4 | 0:c-1 d0 f3 last2 hfalse rtrue 1:c-1 d0 f3 last2 hfalse rfalse 2:c-1 d0 f3 last2 htrue rfalse 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c2 d3 f3 last2 hfalse rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+shot 07-harvest-just-done err=0 size=(1280, 720) day=5 msg_left=3.44 sample=(0.3961, 0.2627, 0.1569, 1.0)
+message gone left=1.54 msg_left=-0.01
+just harvested plot2 yellow gone day=5 jar=0 basket=4 | 0:c-1 d0 f3 last2 hfalse rtrue 1:c-1 d0 f3 last2 hfalse rfalse 2:c-1 d0 f3 last2 htrue rfalse 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c2 d3 f3 last2 hfalse rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+shot 08-harvest-after-message err=0 size=(1280, 720) day=5 msg_left=-0.01 sample=(0.3961, 0.2627, 0.1569, 1.0)
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMarket now res://src/world/maps/map_market.tscn
+market scene=res://src/world/maps/map_market.tscn
+portal from res://src/world/maps/map_market.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+returned farm scene=res://src/world/maps/map_farm_home.tscn switching=false
+just harvested after market return day=5 jar=0 basket=4 | 0:c-1 d0 f3 last2 hfalse rtrue 1:c-1 d0 f3 last2 hfalse rfalse 2:c-1 d0 f3 last2 htrue rfalse 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c2 d3 f3 last2 hfalse rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+shot 09-harvest-return-home err=0 size=(1280, 720) day=5 msg_left=0.00 sample=(0.3961, 0.2627, 0.1569, 1.0)
+harvest 5 fert=2 crop=-1 last=2 h=true msg=收获了白菜 × 1，放进背篓！ 连作使肥力降至2（换种或休耕可恢复）。
+tired just harvested plot5 fert2 day=5 jar=0 basket=5 | 0:c-1 d0 f3 last2 hfalse rtrue 1:c-1 d0 f3 last2 hfalse rfalse 2:c-1 d0 f3 last2 htrue rfalse 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c-1 d0 f2 last2 htrue rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+shot 10-tired-just-harvested err=0 size=(1280, 720) day=5 msg_left=3.45 sample=(0.3961, 0.2627, 0.1569, 1.0)
+plant 5 crop=2 msg=播下白菜（-3文，-1体力）。
+water 5 watered=true msg=浇了水（-1体力），长势更好。
+feed 一键拨入 2 样进米缸：米缸现有 4 份口粮，够今晚一家4口吃饱！
+overnight day=6 msg=第6天到了！体力已回满。 rainy=false
+re-water 5 watered=true msg=浇了水（-1体力），长势更好。
+day6 morning unrested plot2 day=6 jar=0 basket=3 | 0:c-1 d0 f3 last2 hfalse rtrue 1:c-1 d0 f3 last2 hfalse rtrue 2:c-1 d0 f3 last2 hfalse rfalse 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c2 d2 f2 last2 hfalse rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+message gone left=1.52 msg_left=-0.01
+shot 11-next-morning-unrested err=0 size=(1280, 720) day=6 msg_left=-0.01 sample=(0.3961, 0.2627, 0.1569, 1.0)
+feed 一键拨入 2 样进米缸：米缸现有 4 份口粮，够今晚一家4口吃饱！
+overnight day=7 msg=第7天到了！体力已回满。 rainy=true
+day7 morning fallow after rest day=7 jar=0 basket=1 | 0:c-1 d0 f3 last2 hfalse rtrue 1:c-1 d0 f3 last2 hfalse rtrue 2:c-1 d0 f3 last2 hfalse rtrue 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c2 d3 f2 last2 hfalse rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+message gone left=1.57 msg_left=-0.00
+shot 12-fallow-after-rest err=0 size=(1280, 720) day=7 msg_left=-0.00 sample=(0.3961, 0.2627, 0.1569, 1.0)
+harvest 5 fert=1 crop=-1 last=2 h=true msg=收获了白菜 × 1，放进背篓！ 地力降至1，这块地该休耕了！
+fertility 1 just harvested plot5 day=7 jar=0 basket=2 | 0:c-1 d0 f3 last2 hfalse rtrue 1:c-1 d0 f3 last2 hfalse rtrue 2:c-1 d0 f3 last2 hfalse rtrue 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c-1 d0 f1 last2 htrue rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+shot 13-fertility-1-just-harvested err=0 size=(1280, 720) day=7 msg_left=3.41 sample=(0.3961, 0.2627, 0.1569, 1.0)
+feed 一键拨入 2 样进米缸：米缸现有 4 份口粮，够今晚一家4口吃饱！
+overnight day=8 msg=第8天到了！体力已回满。 rainy=false
+day8 fertility 1 unrested day=8 jar=0 basket=0 | 0:c-1 d0 f3 last2 hfalse rtrue 1:c-1 d0 f3 last2 hfalse rtrue 2:c-1 d0 f3 last2 hfalse rtrue 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c-1 d0 f1 last2 hfalse rfalse 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+message gone left=1.54 msg_left=-0.00
+shot 14-fertility-1-unrested err=0 size=(1280, 720) day=8 msg_left=-0.00 sample=(0.3961, 0.2627, 0.1569, 1.0)
+feed 背篓里没有余粮可拨！米缸还差 4 份口粮，快去收菜或上山采货。
+overnight day=9 msg=第9天到了！体力已回满。 rainy=false
+day9 fertility 2 fallow after one rest from 1 day=9 jar=0 basket=0 | 0:c-1 d0 f3 last2 hfalse rtrue 1:c-1 d0 f3 last2 hfalse rtrue 2:c-1 d0 f3 last2 hfalse rtrue 3:c-1 d0 f3 last-1 hfalse rtrue 4:c-1 d0 f3 last-1 hfalse rtrue 5:c-1 d0 f2 last2 hfalse rtrue 6:c-1 d0 f3 last-1 hfalse rtrue 7:c-1 d0 f3 last-1 hfalse rtrue 8:c-1 d0 f3 last-1 hfalse rtrue 9:c-1 d0 f3 last-1 hfalse rtrue 10:c-1 d0 f3 last-1 hfalse rtrue 11:c-1 d0 f3 last-1 hfalse rtrue 12:c-1 d0 f3 last-1 hfalse rtrue 13:c-1 d0 f3 last-1 hfalse rtrue 14:c-1 d0 f3 last-1 hfalse rtrue
+message gone left=1.52 msg_left=-0.01
+shot 15-tired-fallow-cracks err=0 size=(1280, 720) day=9 msg_left=-0.01 sample=(0.3961, 0.2627, 0.1569, 1.0)
