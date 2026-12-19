@@ -1,0 +1,20 @@
+stream res://assets/audio/sfx_farm_water_01.wav length=0.410 class=AudioStreamWAV
+stream res://assets/audio/sfx_farm_water_02.wav length=0.545 class=AudioStreamWAV
+cached after boot: 01=0.410 02=0.545
+map ready: true
+opening rainy=false day=1 stamina=12
+plant plot=0 crop=2 watered=false cue=1 last_sfx=plant path=res://assets/audio/sfx_farm_plant_01.wav
+shot water2-01-planted-dry err=0 size=1278x718
+water plot=0 watered=true cue=2 last_sfx=water path=res://assets/audio/sfx_farm_water_01.wav log=["plant","water"]
+shot water2-02-success-01 err=0 size=1278x718
+plant plot=1 crop=2 watered=false cue=1 last_sfx=plant path=res://assets/audio/sfx_farm_plant_02.wav
+water plot=1 watered=true cue=2 last_sfx=water path=res://assets/audio/sfx_farm_water_02.wav
+live sfx: sfx_farm_plant_02.wav len=0.280 pos=0.023; sfx_farm_water_02.wav len=0.545 pos=0.003
+mix water-1 music_max=-34.51 sfx_max=-9.11
+shot water2-03-success-02 err=0 size=1278x718
+plant plot=2 crop=2 watered=false last_sfx=plant path=res://assets/audio/sfx_farm_plant_01.wav
+water plot=2 watered=true cue=2 last_sfx=water path=res://assets/audio/sfx_farm_water_01.wav
+live sfx: sfx_farm_plant_01.wav len=0.280 pos=0.023; sfx_farm_water_01.wav len=0.410 pos=0.003
+mix water-2 music_max=-31.27 sfx_max=-9.75
+shot water2-04-success-01-again err=0 size=1278x718
+listen: 没听到
