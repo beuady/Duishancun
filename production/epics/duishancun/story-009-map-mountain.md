@@ -1,12 +1,12 @@
 # Story 009: 底图：山上
 
 > **Epic**: 堆山村 (duishancun)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Visual/Feel
 > **Estimate**: S
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: 2026-12-16
+> **Last Updated**: 2026-12-19
 
 ## Context
 
@@ -57,8 +57,8 @@
 
 ## Files
 
-- `prototypes/duishancun-concept/Scenes/map_mountain.tscn`
-- `prototypes/duishancun-concept/Scenes/player.gd`
+- `src/world/maps/map_mountain.tscn`（合拢自原型 `prototypes/duishancun-concept/Scenes/map_mountain.tscn`）
+- `src/world/player.gd`
 
 ## QA Test Cases
 
@@ -72,7 +72,7 @@
 **Required evidence**:
 - Visual/Feel: a retained screenshot in `production/qa/evidence/story-009-map-mountain/` + sign-off in `production/qa/evidence/story-009-map-mountain-evidence.md`
 
-**Status**: [ ] Not yet created
+**Status**: [x] Verified — `production/qa/evidence/story-009-map-mountain-evidence.md`（附 `world-map-merge/` 合拢后 1280×720 实机探针证据与 `stamp.txt`）
 
 ---
 
@@ -80,3 +80,12 @@
 
 - Depends on: `production/epics/duishancun/story-007-map-farm-home.md`（北出口对齐需要农田家园的出口位置）
 - Unlocks: None
+
+---
+
+## Completion Notes
+**Completed**: 2026-12-19
+**Criteria**: 5/5 passing
+**Deviations**: `Zones` 下保留 `Spawn` 节点作为缺 Marker 回落点（见 `world-map-merge/results.md`）
+**Test Evidence**: `production/qa/evidence/story-009-map-mountain-evidence.md`、`production/qa/evidence/world-map-merge/results.md`（`stamp.txt` 已更新为主工程 `src/world/maps/map_mountain.tscn` 与 `src/world/player.gd`）
+**Reviewed by**: self, no independent review（Solo mode）

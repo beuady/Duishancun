@@ -1,12 +1,12 @@
 # Story 007: 底图：农田家园
 
 > **Epic**: 堆山村 (duishancun)
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Foundation
 > **Type**: Visual/Feel
 > **Estimate**: S
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: 2026-12-16
+> **Last Updated**: 2026-12-19
 
 ## Context
 
@@ -31,11 +31,11 @@
 
 *From `production/levels/农田家园/layout.md`, scoped to this story:*
 
-- [ ] AC-1（第一分钟视野）：`Spawn` 距 `HouseDoor` 与 `RiceJar` ≤3 格；zoom 3 开局视口同时可见老瓦房、米缸、腌菜缸位与西田入口。
-- [ ] AC-2（Marker 完整）：场景包含全部约定 Marker（`Spawn`、`HouseDoor`、`RiceJar`、`PickleJar`、`HouseUpgradeOrigin`、`FieldWest`、`FieldEast`、`Pond`、`VillageGate`、`Well`、`ExitToMarket`、`ExitToMountain`），均不被碰撞体阻挡。
-- [ ] AC-3（道路与防踩田）：院子、西田、东田、土路、东出口与北出口均有道路连通；去北出口（第 15 列）无需穿过田块。
-- [ ] AC-4（预留与跨图对齐）：老瓦房周围预留升级区 (3..9, 2..5) 不与互动点重叠；`ExitToMarket` 与菜市场西出口行号对齐。**当前挂起**：菜市场西出口 (0,12) 尚未同步，待 `map_market.tscn` 对齐后验收。
-- [ ] AC-5（镜头与碰撞）：Camera2D 限制在 640×400 内无黑边；建筑、塘与地图外沿有基础碰撞，角色可走到全部互动点与出口。
+- [x] AC-1（第一分钟视野）：`Spawn` 距 `HouseDoor` 与 `RiceJar` ≤3 格；zoom 3 开局视口同时可见老瓦房、米缸、腌菜缸位与西田入口。
+- [x] AC-2（Marker 完整）：场景包含全部约定 Marker（`Spawn`、`HouseDoor`、`RiceJar`、`PickleJar`、`HouseUpgradeOrigin`、`FieldWest`、`FieldEast`、`Pond`、`VillageGate`、`Well`、`ExitToMarket`、`ExitToMountain`），均不被碰撞体阻挡。
+- [x] AC-3（道路与防踩田）：院子、西田、东田、土路、东出口与北出口均有道路连通；去北出口（第 15 列）无需穿过田块。
+- [x] AC-4（预留与跨图对齐）：老瓦房周围预留升级区 (3..9, 2..5) 不与互动点重叠；`ExitToMarket (39,16)` 已与菜市场西出口 `ExitToFarm (0,16)` 行号对齐并实机验证通过。
+- [x] AC-5（镜头与碰撞）：Camera2D 限制在 640×400 内无黑边；建筑、塘与地图外沿有基础碰撞，角色可走到全部互动点与出口。
 
 ---
 
@@ -61,8 +61,8 @@
 
 ## Files
 
-prototypes/duishancun-concept/Scenes/map_farm_home.tscn
-prototypes/duishancun-concept/Scenes/player.gd
+- `src/world/maps/map_farm_home.tscn`（合拢自原型 `prototypes/duishancun-concept/Scenes/map_farm_home.tscn`）
+- `src/world/player.gd`
 
 ## QA Test Cases
 
@@ -76,7 +76,7 @@ prototypes/duishancun-concept/Scenes/player.gd
 **Required evidence**:
 - Visual/Feel: a retained screenshot in `production/qa/evidence/story-007-map-farm-home/` + sign-off in `production/qa/evidence/story-007-map-farm-home-evidence.md`
 
-**Status**: [ ] Not yet created
+**Status**: [x] Verified — `production/qa/evidence/story-007-map-farm-home-evidence.md`（附 `world-map-merge/` 合拢后 1280×720 实机探针证据与 `stamp.txt`）
 
 ---
 
@@ -84,3 +84,12 @@ prototypes/duishancun-concept/Scenes/player.gd
 
 - Depends on: `production/epics/duishancun/story-001-day-budget.md`（已 Complete，仅作上下文）
 - Unlocks: None
+
+---
+
+## Completion Notes
+**Completed**: 2026-12-19
+**Criteria**: 5/5 passing（AC-4 已随 `story-008` 对齐 `ExitToFarm (0,16)` 及主工程合拢复核通过）
+**Deviations**: None
+**Test Evidence**: `production/qa/evidence/story-007-map-farm-home-evidence.md`、`production/qa/evidence/world-map-merge/results.md`（`stamp.txt` 已更新为主工程 `src/world/maps/map_farm_home.tscn` 与 `src/world/player.gd`）
+**Reviewed by**: self, no independent review（Solo mode）

@@ -1,2 +1,2 @@
-Reviewed-Content-Hash: prototypes/duishancun-concept/Scenes/map_farm_home.tscn 764b90454e2929dd428d687a8815d271d1899ba4
-Reviewed-Content-Hash: prototypes/duishancun-concept/Scenes/player.gd 5ebdadd6d78f773d31cb7240acbf66190b34bab8
+Reviewed-Content-Hash: src/world/maps/map_farm_home.tscn 55d0a2be410871717f9e73cdd9dd7c82683be98b
+Reviewed-Content-Hash: src/world/player.gd 85aff55fbfb98978e1da511d449ea3f59306b78d
