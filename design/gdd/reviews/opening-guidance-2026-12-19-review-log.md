@@ -1,0 +1,79 @@
+# Review Log: opening-guidance-2026-12-19.md
+
+## Review — 2026-12-19 — Verdict: NEEDS REVISION
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 2 | Recommended: 5
+Summary: 玩法规格把开局收成一条「走到褐色的地里，按 E 播种」，明确不改 Spawn 按 E/T、地块半径不到 32、院内半径 ≤ 18、米缸 4/4 与一家 4 口；也不做完整教程或 NPC 对话。与视觉规格在行动句语义、WASD 不提前关引导、近田后由地块提示接手、红砖楼目标延后出现这几条上大体同向。阻塞在两处：§1.4 写行动句「可以收起」，§4 与 AC-7 写必须消失；§5 导语要求全部 AC 在 Spawn 尚未按键时判定，但 AC-5 至 AC-10 必须按键或另拍。workflow 为 minimal，缺 8 节 GDD 章节不作为失败理由。
+Prior verdict resolved: First review
+
+### Completeness
+workflow 为 `minimal`，本文件是 quick-spec，不要求 8 节 GDD。`gdd-structure-check.sh` 报 8 节均 ABSENT，按任务约定视为预期，不据此判失败。本文自有 §0–§7，含规则、验收与待确认。
+
+### Dependency Graph
+本文无 GDD 式 Dependencies 节。点名对照文件均存在：
+- ✓ design/art/opening-guidance-visual-2026-12-19.md
+- ✓ design/game-brief.md
+- ✓ design/gdd/world-map.md
+- ✓ design/gdd/hud-feedback.md
+- ✓ design/gdd/movement-interaction.md
+- ✓ design/gdd/rice-jar-wellbeing.md
+- ✓ production/qa/evidence/play-features-full/01-spawn-empty.png（1280×720）
+
+### Registry Values
+检索了 registry 全部 `name` 及白菜/糙米/地力上限等数值键。本文写默认选种白菜、种子价 3 文、肥力数字 3、米缸 4 份，与 `entities.yaml` 的白菜 `seed: 3`、地力上限 `3`，以及 `data/config.json` 的 `start.rice_jar.baicai × 2`（口粮 4 份）、`family = 4` 一致。未发现改写注册表数值。
+
+### 对照结论（任务指定项）
+- 两份规格：行动句语义同为「走到褐色的地里，按 E 播种」，均可选带 WASD；都规定 WASD 起步不关引导；都规定近田 `< 32` 后由现行地块提示接手；都规定红砖楼不出现在第一眼，第一次过夜或第一次开院内面板后才可出现。玩法 §1.4「可以收起」与视觉 §4.1「同一帧全部消失」打架，根因在玩法正文未收口。
+- 玩法数值、互动半径、Spawn 规则：§2.4、AC-5、AC-11 写明不改。与现行规则一致：Spawn 按 E 不开面板、不播种，按 T 不过夜；地块 `< 32`；院内三点 `≤ 18`。
+- 完整教程 / NPC 对话：§0、§3、AC-11 明确不做。符合 brief Out of scope。
+- 南排：AC-4 要求最南排整格露在底栏上沿之上。开局截图南排完整可见。
+- 第 1 天米缸：开局截图底栏为「米缸（晚饭 4/4份 · 够吃）：白菜×2」，与本文 AC-3、brief 第 1 晚够吃一致。本文把第一件事定为播种而非拨缸，与此相符；但与现行 brief First minute「回院拨缸」及「三行目的、第一个动作后消失」不同。§6 已声明审核通过后再改 brief，本次不改 brief。
+- 验收能否对着 1280×720 截图判定：AC-1 至 AC-4 可对开局截图判定。AC-5 至 AC-10 需要对着按键后、近田、播种后、过夜或开面板、按 R 后的截图；§5 导语却写成全部在尚未按键时判定，无法执行。
+
+### Required Before Implementation
+1. [BLOCKING] §1.4 / §2.3 / §4 / AC-7：近田后行动句是「可以收起」还是「必须消失」未写死。§1.4 用「可以收起」，§2.3 步 1、§4 结束条件与 AC-7 用「收起 / 消失」。视觉规格 §4.1 按必须消失写。实现前须改成同一条硬规则。
+2. [BLOCKING] §5 导语：写「下列各条均在……尚未按键时判定」。AC-5 要按 E/T，AC-6 要 WASD 迈步，AC-7 要走近田心 `< 32`，AC-8 要播下第一块，AC-9 要过夜或开院内面板，AC-10 要按 R。这些条不能只靠开局那一张 1280×720 截图判定。须改导语，并写明每条对应哪一张截图。
+
+### Recommended Revisions
+1. [RECOMMENDED] 文首基线仍写 HEAD `6982726`，当前分支已到 `0ef593e`。
+2. [RECOMMENDED] §2.3：播种前打开院内面板再关掉后，行动句要回到「去地里播种」。视觉规格未写描边和箭头在面板期间是否仍在、关面板后是否恢复。两份宜补同一句。
+3. [RECOMMENDED] §2.3 步 3 允许出现「按 T 回家过夜」。视觉规格未规定这句的位置与禁挡。若保留，应交给视觉规格写摆放，避免变成第二条抢焦点的字。
+4. [RECOMMENDED] AC-1「第一眼能看出下一步是下地」、AC-9「可以再看到」偏软。可判定部分已有「有且只有一条行动句」「看不到红砖楼」，建议把软措辞改成截图上能勾的句子有无。
+5. [RECOMMENDED] 本文有意改写 brief First minute（三行目的、第一个动作后消失、开局拨缸）。实现前须先完成 §6 的 brief 同步，否则验收会同时对照两套开局文案。
+
+### 待主人拍板（审核不代选）
+- 是否采用本文推荐的「轻引导」档（§0）。
+- 开局行动句是否带 `WASD`，还是只写「走到褐色的地里，按 E 播种」。
+- 长线目标「盖成红砖楼」是第一次过夜后出现、第一次打开院内面板时出现，还是维持正文已写的「二者以先发生的为准」（§7 仍列为待确认，§2.3 / AC-9 已写先发生者）。
+
+### Specialist Disagreements
+solo 模式，未召专项代理。
+
+### Scope Signal
+Rough scope signal: M（producer should verify before sprint planning）
+
+### Verdict: NEEDS REVISION（需要修改）
+
+Findings:
+- [BLOCKING] §1.4 / §4 / AC-7: 近田后行动句「可以收起」与「必须消失」并存。
+- [BLOCKING] §5 导语: 全部 AC 须在 Spawn 尚未按键时判定，与 AC-5 至 AC-10 冲突。
+- [RECOMMENDED] 文首基线: 仍写 `6982726`。
+- [RECOMMENDED] §2.3: 院内面板开关后引导层是否恢复，视觉规格未对齐。
+- [RECOMMENDED] §2.3 步 3: 「按 T 回家过夜」未交给视觉规格写摆放。
+- [RECOMMENDED] AC-1 / AC-9: 「能看出」「可以再看到」偏软。
+- [RECOMMENDED] §6: 与现行 brief First minute 仍不一致，须审核通过后同步。
+- [OWNER] §0 / §1.3 / §7: 轻引导档、行动句是否带 WASD、红砖楼出现时机，待主人拍板。
+Reviewed-Content-Hash: design/quick-specs/opening-guidance-2026-12-19.md 405ebb609a6a25572e6fabd104eb843743dfe587
+Reviewed-Content-Hash: design/art/opening-guidance-visual-2026-12-19.md dfa5f5468fd80038b2f408266c7b0bbe5cff6bf4
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/game-brief.md 7e0945b6a5e6c8782f7b8cfc5e445b1a43afa5c5
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/gdd/hud-feedback.md e875d354250c04b626c3065d30288088dead96e8
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 71269f0dcead3324927876d67f4a85ceae81d1a7
+Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5977a23df33af667e
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee

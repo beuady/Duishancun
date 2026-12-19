@@ -1,0 +1,81 @@
+# Review Log: opening-guidance-visual-2026-12-19.md
+
+## Review — 2026-12-19 — Verdict: NEEDS REVISION
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 2 | Recommended: 5
+Summary: 视觉规格把开局焦点收到西田北排，规定减字、一条行动句、暖金描边与向下箭头，并写了南排、屋门、米缸、腌菜缸、水井的禁挡；不改 Spawn 规则与半径 32/18，也不做教程对话。镜头换算与南排底边 `y = 621`、底栏上沿 `y = 624` 能对上 `play-south-camera` 证据。阻塞在两处：§1.1 把 `(8, 10)` 与 `(10, 10)` 都写成距 Spawn `50.596` 且称为最近可种格，实测 `(10, 10)` 为 `67.882`，与 Spawn 等距最近的是 `(6, 10)` 与 `(8, 10)`；玩法 §1.4「可以收起」与本文 §4.1 必须消失未对齐。workflow 为 minimal，缺 8 节 GDD 章节不作为失败理由。
+Prior verdict resolved: First review
+
+### Completeness
+workflow 为 `minimal`，本文件是视觉规格，不要求 8 节 GDD。`gdd-structure-check.sh` 报 8 节均 ABSENT，按任务约定视为预期，不据此判失败。本文自有 §0–§6，含焦点、文字层、指示、收起、验收与待确认。
+
+### Dependency Graph
+本文无 GDD 式 Dependencies 节。点名对照文件均存在：
+- ✓ design/quick-specs/opening-guidance-2026-12-19.md（提交 `ed783a6`）
+- ✓ design/game-brief.md
+- ✓ design/gdd/world-map.md
+- ✓ design/gdd/hud-feedback.md
+- ✓ design/gdd/movement-interaction.md
+- ✓ production/qa/evidence/play-features-full/01-spawn-empty.png（1280×720）
+- ✓ production/qa/evidence/play-south-camera/results.md
+
+### Registry Values
+检索了 registry 全部 `name` 及数值键。本文出现「白菜」「糙米」「肥力 3」「米缸 4/4」，与注册表白菜、地力上限 `3` 及开局配置一致。未改作物价、天数、口粮值。
+
+### 对照结论（任务指定项）
+- 两份规格：行动句语义、WASD 不提前关引导、近田后地块黄框与播种提示接手、红砖楼第一眼不出现，与玩法规格同向。行动句是否带 WASD，本文交给玩法规格拍板，并按较长句预留宽度。收起时机：本文 §3 / §4.1 写近田后行动句、描边、箭头必须消失；玩法 §1.4 仍写「可以收起」。
+- 玩法数值、互动半径、Spawn 规则：文首与 §4.4 写明不改。开局距 `(8, 10)` / `(10, 10)` 均 `≥ 32`，不得画近身黄框，与「Spawn 按 E 不播种」一致。
+- 完整教程 / NPC 对话：§2.2 不做对话框、全屏说明、头顶气泡。符合 brief Out of scope。
+- 引导层是否挡南排、屋门、米缸、腌菜缸、水井：按本文给出的开局坐标，箭头落在西田北排东侧草地约 `(552, 405)`，行动句在北排顶边 `y = 381` 之上、左缘约 `x = 540`。水井开局屏幕约占 `x ∈ [336, 480)`、`y ∈ [285, 381)`；屋门、米缸、腌菜缸在院子更上方；南排底边 `y = 621`。规格坐标本身不压这些点。AC-V12 至 AC-V14 可在实现后的 1280×720 截图上核对。当前开局截图尚无引导层，南排已整格露在底栏上方。
+- 第 1 天米缸：开局截图底栏为「米缸（晚饭 4/4份 · 够吃）：白菜×2」。本文要求保留够吃行，与截图和 hud-feedback 一致。
+- 验收能否对着 1280×720 截图判定：AC-V2 至 AC-V14 大多可对开局截图判定。AC-V1「第一眼焦点是西田北排」偏主观。AC-V15「慢呼吸时位置不跳」单张静帧不够。AC-V16 至 AC-V20 需要迈步、近田、播种、Spawn 按 E/T、按 R 后的截图；§5 已要求重拍开局、近田、播下第一块之后的图，但未把 V16/V19/V20 的机位写全。
+
+### Required Before Implementation
+1. [BLOCKING] §1.1：写「Spawn `(7,7)` 世界 `(120, 120)` 到这两块中心都是 `50.596` 世界 px，是开局里最近的可种格」，并据此框 `(8, 10)` 与 `(10, 10)`。按 16 px 格心计算：`(6, 10)` 与 `(8, 10)` 距 Spawn 均为 `50.596`；`(10, 10)` 为 `67.882`。焦点地块、描边对象、箭头指向与 AC-V2 都建立在这组坐标上。实现前须改正距离，并由主人确认到底框哪两块（审核不代选）。
+2. [BLOCKING] §4.1 与玩法规格 §1.4：近田后行动句、描边、箭头是否必须同一帧收起。本文写必须消失；玩法 §1.4 写「可以收起」。两份须改成同一条硬规则后才能实现。
+
+### Recommended Revisions
+1. [RECOMMENDED] §3.1 把现行近身高亮写成「线宽 1、外扩 1 世界 px」，与现行 `main.gd` 一致；`movement-interaction.md` 仍写黄色边框 3 px。本文未改近身规则，但对照文档不一致，宜注明以何者为准。
+2. [RECOMMENDED] AC-V1 改为可勾选项：开局截图须同时见到两块指定空地的暖金描边、田旁箭头和唯一一条行动句，且顶栏长句、三行目的框、底栏键位、田上黄字均不出现。
+3. [RECOMMENDED] AC-V15 补两帧或短记录，才能判定 1.2 秒慢呼吸时位置不跳、不扫过南排。
+4. [RECOMMENDED] §5 补拍清单：WASD 迈出第一步但未近田、Spawn 按 E/T 之后、按 R 重开。否则 AC-V16、AC-V19、AC-V20 无法只靠开局截图判定。
+5. [RECOMMENDED] 玩法 §2.3 要求关上院内面板后若尚未播种则行动句回来；本文未写面板打开期间引导层是否隐藏、关闭后描边与箭头是否恢复。
+
+### 待主人拍板（审核不代选）
+- 是否采用推荐方向 A（减字 + 一条行动句 + 近田描边 + 小箭头）。
+- 暖金 `#f0c14a`、1.2 秒慢呼吸，是否改成静止或其他颜色。
+- 行动句是否带 `WASD`（玩法规格列为待拍板；本文已按较长句预留宽度）。
+- 在改正距离之后，开局描边到底框哪两块空地：正文写死的 `(8, 10)` 与 `(10, 10)`，还是与 Spawn 等距最近的 `(6, 10)` 与 `(8, 10)`。
+
+### Specialist Disagreements
+solo 模式，未召专项代理。
+
+### Scope Signal
+Rough scope signal: M（producer should verify before sprint planning）
+
+### Verdict: NEEDS REVISION（需要修改）
+
+Findings:
+- [BLOCKING] §1.1: `(10, 10)` 距 Spawn 不是 `50.596`，也不是最近可种格；最近的是 `(6, 10)` 与 `(8, 10)`。
+- [BLOCKING] §4.1: 近田后引导层必须消失，玩法 §1.4 仍写可以收起。
+- [RECOMMENDED] §3.1: 近身黄框线宽与 `movement-interaction.md` 的 3 px 不一致。
+- [RECOMMENDED] AC-V1: 「第一眼焦点」偏主观。
+- [RECOMMENDED] AC-V15: 慢呼吸无法用单张截图判定。
+- [RECOMMENDED] §5: AC-V16 / AC-V19 / AC-V20 缺对应截图机位。
+- [RECOMMENDED] §4: 院内面板开关后描边与箭头是否恢复未写。
+- [OWNER] §0 / §3 / §6: 方向 A、暖金与慢呼吸、行动句是否带 WASD、描边框哪两块，待主人拍板。
+Reviewed-Content-Hash: design/art/opening-guidance-visual-2026-12-19.md dfa5f5468fd80038b2f408266c7b0bbe5cff6bf4
+Reviewed-Content-Hash: design/quick-specs/opening-guidance-2026-12-19.md 405ebb609a6a25572e6fabd104eb843743dfe587
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/game-brief.md 7e0945b6a5e6c8782f7b8cfc5e445b1a43afa5c5
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/gdd/hud-feedback.md e875d354250c04b626c3065d30288088dead96e8
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 71269f0dcead3324927876d67f4a85ceae81d1a7
+Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5977a23df33af667e
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+Reviewed-Content-Hash: production/qa/evidence/play-south-camera/results.md f3c08cc6151aaeeb1cb705d3a978b0c91476cfee
