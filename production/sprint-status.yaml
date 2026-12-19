@@ -14,18 +14,18 @@ goal: "把第 2 段「变质 + 压价」做进游戏：速生菜隔天变蔫，�
 start: "2026-12-17"
 end: "2026-12-23"
 generated: "2026-12-17"
-updated: "2026-12-18"
+updated: "2026-12-19"
 
 stories:
   - id: "003"
     name: "库存会变：背篓上限与速生菜变蔫"
     file: "production/epics/duishancun/story-003-basket.md"
     priority: must-have
-    status: in-progress
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
-    completed: ""
+    completed: "2026-12-19"
   - id: "004"
     name: "市场会压价：卖多了跌价、隔天回涨"
     file: "production/epics/duishancun/story-004-price-board.md"
