@@ -1,0 +1,269 @@
+ready=true engine=4.7.2 current_scene=Main
+PASS current_scene is Main with draw_plots
+PASS farm map ready
+viewport (1280.0, 720.0) window (1280, 720)
+PASS viewport is 1280x720
+PASS window is 1280x720
+PASS PlotOverlay exists
+PASS stage1 house sprite exists
+look stage1 stage=1 tex=res://src/world/maps/Props/Houses/Sprites/house_01.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -24.0)
+PASS stage1 modulate is white
+PASS stage1 uses house_01.png
+PASS stage1 house_stage is 1
+PASS opening plots empty
+spawn hint='' nearest=-1 dist_plot4=81.584 zone=
+PASS spawn nearest plot is none
+PASS spawn has no farm hint
+spawn player=(120.0, 120.0) cam_pos=(0.0, 33.0) zoom=(3.0, 3.0)
+spawn south plot 6 crop=-1 days=0 watered=false fert=3 tile_screen=[P: (288.0, 572.9999), S: (48.0, 48.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 7 crop=-1 days=0 watered=false fert=3 tile_screen=[P: (384.0, 572.9999), S: (48.0, 48.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 8 crop=-1 days=0 watered=false fert=3 tile_screen=[P: (480.0, 572.9999), S: (47.99997, 48.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 13 crop=-1 days=0 watered=false fert=3 tile_screen=[P: (95.99999, 572.9999), S: (47.99999, 48.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 14 crop=-1 days=0 watered=false fert=3 tile_screen=[P: (192.0, 572.9999), S: (48.0, 48.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+PASS spawn south row fully above HUD
+overlay sample spawn plot=7 dark=1437 cropish=0 total=1764 rect=[P: (387.0, 575.9999), S: (42.0, 42.0)]
+PASS spawn overlay draws fertility soil
+shot 01-spawn-empty err=0 size=(1280, 720) hash=cd9809a1ee8a scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='WASD移动 | E互动(院内拨米缸/集市挑菜) | [ ]选种 | T回家过夜 | R重开' day=1 jar=4/4
+PASS shot 01-spawn-empty saved
+PASS shot 01-spawn-empty is 1280x720
+spawn E panel=0 empty=true stamina=12 money=50 msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。'
+PASS spawn E does not open panel
+PASS spawn E does not plant
+shot 02-spawn-e err=0 size=(1280, 720) hash=d921520f35ef scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。' day=1 jar=4/4
+PASS shot 02-spawn-e saved
+PASS shot 02-spawn-e is 1280x720
+spawn T day=1 stamina=12 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。'
+PASS spawn T does not overnight
+PASS spawn T stamina unchanged
+shot 03-spawn-t err=0 size=(1280, 720) hash=bfa5c4c1b3ae scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。' day=1 jar=4/4
+PASS shot 03-spawn-t saved
+PASS shot 03-spawn-t is 1280x720
+plot-near player=(104.0, 232.0) dist=0.000 nearest=6 hint='按 E 播种 白菜（3文，-1体力，3天熟｜肥力3）'
+PASS plot-near distance < 32
+PASS plot-near nearest is plot 6
+PASS plot-near shows plant hint
+shot 04-plot-near err=0 size=(1280, 720) hash=5204cc765598 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。' day=1 jar=4/4
+PASS shot 04-plot-near saved
+PASS shot 04-plot-near is 1280x720
+plot-inside-31 player=(104.0, 263.5) dist=31.500 nearest=6 hint='按 E 播种 白菜（3文，-1体力，3天熟｜肥力3）'
+PASS inside 31.5 still < 32
+PASS inside 31.5 still hits plot 6
+shot 05-plot-inside-31 err=0 size=(1280, 720) hash=62101f3a43c4 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。' day=1 jar=4/4
+PASS shot 05-plot-inside-31 saved
+PASS shot 05-plot-inside-31 is 1280x720
+plot-edge-32 player=(104.0, 264.0) dist=32.000 nearest=-1 hint='' zone=
+PASS edge stand is about 32
+PASS distance 32 does not hit plot
+PASS distance 32 has no farm hint
+shot 06-plot-edge-32 err=0 size=(1280, 720) hash=290071ff0880 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。' day=1 jar=4/4
+PASS shot 06-plot-edge-32 saved
+PASS shot 06-plot-edge-32 is 1280x720
+PLOT_INTERACT_RANGE check nearest uses 32; config interact_range left unread by plot path
+plant west crop=2 days=0 watered=false msg='播下白菜（-3文，-1体力）。'
+PASS west south planted sprout
+water west watered=true msg='浇了水（-1体力），长势更好。'
+PASS west south watered
+plant/water east crop=2 days=0 watered=true
+PASS east south planted sprout
+PASS east south watered
+overlay sample planted plot=7 dark=1345 cropish=126 total=1764 rect=[P: (387.0, 285.0), S: (42.0, 42.0)]
+PASS planted overlay draws fertility soil
+shot 07-planted-sprout err=0 size=(1280, 720) hash=29baa9499efa scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='浇了水（-1体力），长势更好。' day=1 jar=4/4
+PASS shot 07-planted-sprout saved
+PASS shot 07-planted-sprout is 1280x720
+PASS overnight stand is house zone
+overnight day=2 msg='第2天到了！体力已回满。' jar=0/4
+after night1 west days=2 east days=2 day=2
+PASS west cabbage growing
+shot 08-growing err=0 size=(1280, 720) hash=53c630b696c8 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='第2天到了！体力已回满。' day=2 jar=0/4
+PASS shot 08-growing saved
+PASS shot 08-growing is 1280x720
+PASS overnight stand is house zone
+overnight day=3 msg='第3天到了！体力已回满。' jar=0/4
+after night2 west days=3 east days=3 day=3
+PASS west cabbage ripe
+west-south player=(136.0, 250.0) cam_pos=(0.0, 0.0) zoom=(3.0, 3.0)
+west-south south plot 6 crop=-1 days=0 watered=false fert=3 tile_screen=[P: (288.0, 282.0), S: (48.0, 48.0)] tile_bottom=330.0 hud_top=624.0 clear=true
+west-south south plot 7 crop=2 days=3 watered=false fert=3 tile_screen=[P: (384.0, 282.0), S: (48.0, 48.0)] tile_bottom=330.0 hud_top=624.0 clear=true
+west-south south plot 8 crop=-1 days=0 watered=false fert=3 tile_screen=[P: (480.0, 282.0), S: (47.99997, 48.0)] tile_bottom=330.0 hud_top=624.0 clear=true
+west-south south plot 13 crop=2 days=3 watered=false fert=3 tile_screen=[P: (95.99999, 282.0), S: (47.99999, 48.0)] tile_bottom=330.0 hud_top=624.0 clear=true
+west-south south plot 14 crop=-1 days=0 watered=false fert=3 tile_screen=[P: (192.0, 282.0), S: (48.0, 48.0)] tile_bottom=330.0 hud_top=624.0 clear=true
+PASS west-south south row fully above HUD
+west-south hint='按 E 收获 白菜（肥力→3，可得2份，进背篓）' player=(136.0, 250.0)
+PASS west south hint shows farm state
+shot 09-ripe-west-south err=0 size=(1280, 720) hash=53e65c3c3415 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='第3天到了！体力已回满。' day=3 jar=0/4
+PASS shot 09-ripe-west-south saved
+PASS shot 09-ripe-west-south is 1280x720
+east-south player=(40.0, 250.0) cam_pos=(0.0, 0.0) zoom=(3.0, 3.0)
+east-south south plot 6 crop=-1 days=0 watered=false fert=3 tile_screen=[P: (288.0, 282.0), S: (48.0, 48.0)] tile_bottom=330.0 hud_top=624.0 clear=true
+east-south south plot 7 crop=2 days=3 watered=false fert=3 tile_screen=[P: (384.0, 282.0), S: (48.0, 48.0)] tile_bottom=330.0 hud_top=624.0 clear=true
+east-south south plot 8 crop=-1 days=0 watered=false fert=3 tile_screen=[P: (480.0, 282.0), S: (47.99997, 48.0)] tile_bottom=330.0 hud_top=624.0 clear=true
+east-south south plot 13 crop=2 days=3 watered=false fert=3 tile_screen=[P: (95.99999, 282.0), S: (47.99999, 48.0)] tile_bottom=330.0 hud_top=624.0 clear=true
+east-south south plot 14 crop=-1 days=0 watered=false fert=3 tile_screen=[P: (192.0, 282.0), S: (48.0, 48.0)] tile_bottom=330.0 hud_top=624.0 clear=true
+PASS east-south south row fully above HUD
+east-south hint='按 E 收获 白菜（肥力→3，可得2份，进背篓）' player=(40.0, 250.0)
+PASS east south hint shows farm state
+shot 10-east-south err=0 size=(1280, 720) hash=bd1eabacfe0c scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='第3天到了！体力已回满。' day=3 jar=0/4
+PASS shot 10-east-south saved
+PASS shot 10-east-south is 1280x720
+harvest west crop=-1 days=0 msg='收获了白菜 × 2，放进背篓！'
+PASS harvested plot empty
+PASS east cabbage still planted after harvest
+shot 11-harvested err=0 size=(1280, 720) hash=2e5c9a66c4ba scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='收获了白菜 × 2，放进背篓！' day=3 jar=0/4
+PASS shot 11-harvested saved
+PASS shot 11-harvested is 1280x720
+farm yellow before market msg='选种：萝卜（口粮｜3天｜种子3文｜卖7文｜口粮2）' left=3.40
+PASS farm yellow present before market
+shot 13-farm-yellow-before-market err=0 size=(1280, 720) hash=2173a86a1ec7 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='选种：萝卜（口粮｜3天｜种子3文｜卖7文｜口粮2）' day=3 jar=0/4
+PASS shot 13-farm-yellow-before-market saved
+PASS shot 13-farm-yellow-before-market is 1280x720
+PASS portal -> res://src/world/maps/map_market.tscn
+market first frame msg='' left=0.00 scene=res://src/world/maps/map_market.tscn
+PASS entered market
+PASS market first frame cleared farm yellow
+PASS price board sprite exists
+PASS stall vendor sprite exists
+price_board pos=(360.0, 176.0) tex=res://src/world/maps/Props/Signs/Sprites/market_price_board_24x28.png children=0
+PASS price board uses market_price_board_24x28.png
+vendor pos=(368.0, 148.0) tex=res://src/world/maps/Characters/vendor_front_16x20.png children=0
+PASS vendor has no nameplate or bubble children
+shot 14-market-first-frame err=0 size=(1280, 720) hash=c08bb5a658c2 scene=res://src/world/maps/map_market.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 14-market-first-frame saved
+PASS shot 14-market-first-frame is 1280x720
+PASS price board sprite exists
+PASS stall vendor sprite exists
+price_board pos=(360.0, 176.0) tex=res://src/world/maps/Props/Signs/Sprites/market_price_board_24x28.png children=0
+PASS price board uses market_price_board_24x28.png
+vendor pos=(368.0, 148.0) tex=res://src/world/maps/Characters/vendor_front_16x20.png children=0
+PASS vendor has no nameplate or bubble children
+shot 15-market-board-vendor err=0 size=(1280, 720) hash=235abef19b77 scene=res://src/world/maps/map_market.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 15-market-board-vendor saved
+PASS shot 15-market-board-vendor is 1280x720
+near vendor E panel=0 zone= hint='' msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。'
+PASS near vendor E does not open panel
+shot 16-near-vendor-e err=0 size=(1280, 720) hash=dfc09c834039 scene=res://src/world/maps/map_market.tscn panel=0 msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。' day=3 jar=0/4
+PASS shot 16-near-vendor-e saved
+PASS shot 16-near-vendor-e is 1280x720
+sellpoint E panel=2 zone=market
+PASS SellPoint opens market panel
+shot 17-sellpoint-panel err=0 size=(1280, 720) hash=85d0acdbb906 scene=res://src/world/maps/map_market.tscn panel=2 msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。' day=3 jar=0/4
+PASS shot 17-sellpoint-panel saved
+PASS shot 17-sellpoint-panel is 1280x720
+market yellow before return msg='卖出白菜 × 1（单价11文），入账 11 文！（赶集热销！）（下份10文）' left=3.27
+shot 18-market-yellow-before-return err=0 size=(1280, 720) hash=9b4144540bb0 scene=res://src/world/maps/map_market.tscn panel=0 msg='卖出白菜 × 1（单价11文），入账 11 文！（赶集热销！）（下份10文）' day=3 jar=0/4
+PASS shot 18-market-yellow-before-return saved
+PASS shot 18-market-yellow-before-return is 1280x720
+PASS portal -> res://src/world/maps/map_farm_home.tscn
+farm return first frame msg='' left=0.00
+PASS farm return cleared market yellow
+shot 19-farm-return-no-yellow err=0 size=(1280, 720) hash=f7d88eb3c9ad scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 19-farm-return-no-yellow saved
+PASS shot 19-farm-return-no-yellow is 1280x720
+farm yellow before mountain msg='选种：大扁豆（均衡｜4天｜种子4文｜卖11文｜口粮2）' left=3.40
+PASS farm yellow present before mountain
+shot 20-farm-yellow-before-mountain err=0 size=(1280, 720) hash=5ba0ff5ab692 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='选种：大扁豆（均衡｜4天｜种子4文｜卖11文｜口粮2）' day=3 jar=0/4
+PASS shot 20-farm-yellow-before-mountain saved
+PASS shot 20-farm-yellow-before-mountain is 1280x720
+PASS portal -> res://src/world/maps/map_mountain.tscn
+mountain first frame msg='' left=0.00 scene=res://src/world/maps/map_mountain.tscn
+PASS entered mountain
+PASS mountain first frame cleared farm yellow
+PASS Props/forage_bamboo_01 exists
+forage Props/forage_bamboo_01 pos=(232.0, 232.0) tex=res://src/world/maps/Props/Forage/Sprites/forage_hill_goods_24x20.png
+PASS Props/forage_bamboo_02 exists
+forage Props/forage_bamboo_02 pos=(408.0, 248.0) tex=res://src/world/maps/Props/Forage/Sprites/forage_hill_goods_24x20.png
+PASS Props/forage_drywood_01 exists
+forage Props/forage_drywood_01 pos=(136.0, 168.0) tex=res://src/world/maps/Props/Forage/Sprites/forage_hill_goods_24x20.png
+PASS Props/forage_drywood_02 exists
+forage Props/forage_drywood_02 pos=(488.0, 376.0) tex=res://src/world/maps/Props/Forage/Sprites/forage_hill_goods_24x20.png
+PASS four forage points share one texture
+PASS forage texture is forage_hill_goods_24x20.png
+shot 21-mountain-first-frame err=0 size=(1280, 720) hash=265987b563fd scene=res://src/world/maps/map_mountain.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 21-mountain-first-frame saved
+PASS shot 21-mountain-first-frame is 1280x720
+shot 22-mountain-ridge err=0 size=(1280, 720) hash=98ca60df3f05 scene=res://src/world/maps/map_mountain.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 22-mountain-ridge saved
+PASS shot 22-mountain-ridge is 1280x720
+shot 23-forage-bamboo-01 err=0 size=(1280, 720) hash=54333560d70b scene=res://src/world/maps/map_mountain.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 23-forage-bamboo-01 saved
+PASS shot 23-forage-bamboo-01 is 1280x720
+shot 24-forage-bamboo-02 err=0 size=(1280, 720) hash=4fc9e7fffc52 scene=res://src/world/maps/map_mountain.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 24-forage-bamboo-02 saved
+PASS shot 24-forage-bamboo-02 is 1280x720
+shot 25-forage-drywood-01 err=0 size=(1280, 720) hash=3ad0532afdbc scene=res://src/world/maps/map_mountain.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 25-forage-drywood-01 saved
+PASS shot 25-forage-drywood-01 is 1280x720
+shot 26-forage-drywood-02 err=0 size=(1280, 720) hash=3f83e3d3f44c scene=res://src/world/maps/map_mountain.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 26-forage-drywood-02 saved
+PASS shot 26-forage-drywood-02 is 1280x720
+forage first stamina 12->9 wild 0->1 msg='在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！'
+PASS first forage spends 3 stamina
+shot 27-forage-first err=0 size=(1280, 720) hash=1279f598d749 scene=res://src/world/maps/map_mountain.tscn panel=0 msg='在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！' day=3 jar=0/4
+PASS shot 27-forage-first saved
+PASS shot 27-forage-first is 1280x720
+forage second stamina 9->6 wild 1->2 msg='在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！'
+PASS second forage still same forage cost
+shot 28-forage-second-shared err=0 size=(1280, 720) hash=a29af878d9ec scene=res://src/world/maps/map_mountain.tscn panel=0 msg='在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！' day=3 jar=0/4
+PASS shot 28-forage-second-shared saved
+PASS shot 28-forage-second-shared is 1280x720
+mountain yellow before return msg='在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！' left=3.35
+PASS portal -> res://src/world/maps/map_farm_home.tscn
+farm from mountain first frame msg='' left=0.00
+PASS farm return cleared mountain yellow
+shot 29-farm-from-mountain-no-yellow err=0 size=(1280, 720) hash=8c2737fc6e2d scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 29-farm-from-mountain-no-yellow saved
+PASS shot 29-farm-from-mountain-no-yellow is 1280x720
+housedoor stand zone=house hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 145 文）｜按 T 过夜' dist=0.000
+PASS HouseDoor zone is house
+yard open mode=1 cursor=1 rows=3 first_basket=1
+PASS HouseDoor opens yard panel
+PASS yard cursor on first basket>0 row
+shot 30-yard-cursor-stock err=0 size=(1280, 720) hash=17b493be3639 scene=res://src/world/maps/map_farm_home.tscn panel=1 msg='' day=3 jar=2/4
+PASS shot 30-yard-cursor-stock saved
+PASS shot 30-yard-cursor-stock is 1280x720
+jar short jar=0 need=4 family=4
+PASS opening dinner need is 4
+PASS jar short of dinner need
+shot 31-hud-short err=0 size=(1280, 720) hash=9d54733f9e4b scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 31-hud-short saved
+PASS shot 31-hud-short is 1280x720
+yard short jar=0 need=4
+shot 32-yard-short err=0 size=(1280, 720) hash=daa988594c0a scene=res://src/world/maps/map_farm_home.tscn panel=1 msg='' day=3 jar=0/4
+PASS shot 32-yard-short saved
+PASS shot 32-yard-short is 1280x720
+PASS overnight stand is house zone
+overnight day=4 msg='第4天到了！体力已回满。' jar=0/4
+overnight short welfare 41.0 -> 13.0 day=4 msg='第4天到了！体力已回满。'
+PASS HouseDoor T advances day
+shot 33-housedoor-overnight err=0 size=(1280, 720) hash=1ebaf867c31e scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='第4天到了！体力已回满。' day=4 jar=0/4
+PASS shot 33-housedoor-overnight saved
+PASS shot 33-housedoor-overnight is 1280x720
+expected welfare loss 28 if jar stayed short; actual delta 28.0
+upgrade2 stage=2 family=3 need=3 msg='喜事！大娃成婚了，院子修缮一新，家里剩 3 口人，安居+15。'
+PASS house upgraded to yard
+PASS stage2 house sprite exists
+look stage2 stage=2 tex=res://src/world/maps/Props/Houses/Sprites/house_stage2_yard.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -32.0)
+PASS stage2 modulate is white
+PASS stage2 uses house_stage2_yard.png
+shot 34-stage2-yard err=0 size=(1280, 720) hash=0070b553a562 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='喜事！大娃成婚了，院子修缮一新，家里剩 3 口人，安居+15。' day=4 jar=0/3
+PASS shot 34-stage2-yard saved
+PASS shot 34-stage2-yard is 1280x720
+upgrade3 stage=3 family=2 need=2 msg='两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；还差 32 安居才能安居乐业。'
+PASS house upgraded to brick
+PASS stage3 house sprite exists
+look stage3 stage=3 tex=res://src/world/maps/Props/Houses/Sprites/house_stage3_yard.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -40.0)
+PASS stage3 modulate is white
+PASS stage3 uses house_stage3_yard.png
+shot 35-stage3-brick err=0 size=(1280, 720) hash=373afb1dbd8a scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；还差 32 安居才能安居乐业。' day=4 jar=0/2
+PASS shot 35-stage3-brick saved
+PASS shot 35-stage3-brick is 1280x720
+PASS stage3 HouseDoor still opens panel
+shot 36-stage3-housedoor-panel err=0 size=(1280, 720) hash=dca22c24750f scene=res://src/world/maps/map_farm_home.tscn panel=1 msg='两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；还差 32 安居才能安居乐业。' day=4 jar=0/2
+PASS shot 36-stage3-housedoor-panel saved
+PASS shot 36-stage3-housedoor-panel is 1280x720
+PASS stage3 Spawn E still does not open panel
+PASS stage3 Spawn T still does not overnight
+shot 37-stage3-spawn-e err=0 size=(1280, 720) hash=e225aae269b4 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。' day=4 jar=0/2
+PASS shot 37-stage3-spawn-e saved
+PASS shot 37-stage3-spawn-e is 1280x720
+unique_shots=36 failed=false
