@@ -1,0 +1,75 @@
+launch: godot-nofocus --path . --windowed --resolution 1280x720 -s /tmp/rain_anim_merge_boot.gd
+engine=4.7.2-stable (official) current_scene=Main:<Node2D#31876711883>
+PASS map ready with 15 plots
+viewport (1280.0, 720.0) window (1280, 720)
+PASS viewport is 1280x720
+PASS window is 1280x720
+PASS current_scene is Main
+PASS runtime rain_chance starts at 0.28
+day=1 rainy=false opening=true empty=15 ridges=15 near=-1
+PASS starts on day 1
+PASS day 1 is clear
+PASS spawn still shows opening action
+PASS spawn has 15 empty plots
+PASS spawn 15 empty plots have shallow ridges
+PASS spawn has no near plot
+shot 01-clear-day1 err=0 size=(1280, 720) hash=e764767e8259
+PASS shot 01-clear-day1 saved
+PASS shot 01-clear-day1 is 1280x720
+runtime rain_chance set to 1.0; config.json untouched
+PASS standing at house door
+after overnight day=2 rainy=true msg=第2天到了！体力已回满。 rain_chance=0.28
+PASS overnight advanced to day 2
+PASS day 2 is rainy
+PASS runtime rain_chance restored to 0.28
+rain-before far=57 near=31 on=88 min_top=54.8 max_bottom=617.9
+PASS far rain layer visible
+PASS near rain layer visible
+PASS rain stays below top HUD
+PASS rain stays above bottom HUD
+shot 02-rain-layers err=0 size=(1280, 720) hash=036988627ef4
+PASS shot 02-rain-layers saved
+PASS shot 02-rain-layers is 1280x720
+rain-after far=57 near=32 on=89 min_top=57.4 max_bottom=623.4
+rain moved=true before_sig=-17.08,215.88|1427.44,218.76|88 after_sig=-32.20,256.20|1397.19,299.40|89
+PASS rain drops moved
+PASS both layers still visible after motion
+PASS moved rain stays below top HUD
+PASS moved rain stays above bottom HUD
+shot 03-rain-moved err=0 size=(1280, 720) hash=eb94bc259671
+PASS shot 03-rain-moved saved
+PASS shot 03-rain-moved is 1280x720
+stocked baicai=4
+PASS arrived at market
+market far=55 near=31 on=86 min_top=54.3 max_bottom=623.7
+PASS market still rainy
+PASS market far rain layer visible
+PASS market near rain layer visible
+PASS market rain stays below top HUD
+PASS market rain stays above bottom HUD
+shot 04-rain-market err=0 size=(1280, 720) hash=d9664b1c9b9d
+PASS shot 04-rain-market saved
+PASS shot 04-rain-market is 1280x720
+PASS standing on sell point
+market mode=2 qty=1 cursor=0 rows=2
+PASS market panel opened
+PASS open qty is 1
+shot 05-market-open-qty-1 err=0 size=(1280, 720) hash=805016132a86
+PASS shot 05-market-open-qty-1 saved
+PASS shot 05-market-open-qty-1 is 1280x720
+PASS tap D -> 2
+PASS tap D did not sell
+shot 06-tap-d-qty-2 err=0 size=(1280, 720) hash=4c877b718ace
+PASS shot 06-tap-d-qty-2 saved
+PASS shot 06-tap-d-qty-2 is 1280x720
+PASS tap A back to 1 before hold
+PASS hold D press -> 2
+PASS hold D pause stays 2
+hold D qty=4 saw3=true saw4=true
+PASS hold D kept increasing
+PASS hold D did not sell
+shot 07-hold-d-qty-up err=0 size=(1280, 720) hash=c8e80b7c0bba
+PASS shot 07-hold-d-qty-up saved
+PASS shot 07-hold-d-qty-up is 1280x720
+unique_shots=7 failed=false
+failed=0
