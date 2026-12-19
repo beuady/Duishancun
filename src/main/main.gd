@@ -41,6 +41,9 @@ const SOIL_FERTILITY_3 := Color(0.42, 0.28, 0.17)
 const SOIL_FERTILITY_2 := Color(0.54, 0.40, 0.27)
 const SOIL_FERTILITY_1 := Color(0.66, 0.56, 0.43)
 const SOIL_EDGE := Color(0.24, 0.17, 0.10)
+const DRY_SOIL_DOT := Color("#8a7358")
+const SOIL_RIDGE_DARKEN := 0.12
+const SOIL_CRACK_DARKEN := 0.20
 const FERTILITY_TEXT := Color(1.0, 0.96, 0.85)
 const FERTILITY_LOW_TEXT := Color(1.0, 0.72, 0.42)
 const EMPTY_PLOT_TEXT := Color(0.82, 0.76, 0.66)
@@ -587,14 +590,11 @@ func draw_plots(canvas: CanvasItem) -> void:
 func _draw_plot(index: int) -> void:
 	var rect := _world.plot_rect(index)
 	var plot := _world.plots[index]
-	var soil_color := SOIL_FERTILITY_3
-	if plot.fertility == 2:
-		soil_color = SOIL_FERTILITY_2
-	elif plot.fertility <= 1:
-		soil_color = SOIL_FERTILITY_1
+	var soil_color := _soil_color_for(plot.fertility)
 	if plot.watered:
 		soil_color = soil_color.darkened(0.22)
 	_canvas.draw_rect(rect, soil_color)
+	_draw_plot_soil_texture(rect, plot, soil_color)
 	if plot.crop_index >= 0:
 		var crop: CropType = _config.crops[plot.crop_index]
 		_draw_plot_crop(rect, crop, plot.days, soil_color)
@@ -605,6 +605,59 @@ func _draw_plot(index: int) -> void:
 	_canvas.draw_string(_font, rect.position + Vector2(1, rect.size.y - 2), fert_label,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 6, fert_color)
 	_canvas.draw_rect(rect, SOIL_EDGE, false, 1.0)
+
+
+func _soil_color_for(fertility: int) -> Color:
+	if fertility == 2:
+		return SOIL_FERTILITY_2
+	if fertility <= 1:
+		return SOIL_FERTILITY_1
+	return SOIL_FERTILITY_3
+
+
+## Opening empty plots keep three shallow ridges. Planted and post-harvest
+## plots skip them; cracks still follow fertility on every plot.
+func _is_opening_empty(plot: FarmWorld.Plot) -> bool:
+	return plot.crop_index < 0 and plot.last_crop < 0 and not plot.harvested_today
+
+
+func _draw_plot_soil_texture(rect: Rect2, plot: FarmWorld.Plot, soil_color: Color) -> void:
+	if _is_opening_empty(plot):
+		_draw_empty_ridges(rect, soil_color)
+	if plot.fertility == 2:
+		_draw_fertility_cracks(rect, soil_color, false)
+	elif plot.fertility <= 1:
+		_draw_fertility_cracks(rect, soil_color, true)
+
+
+func _draw_empty_ridges(rect: Rect2, soil_color: Color) -> void:
+	var ridge := soil_color.darkened(SOIL_RIDGE_DARKEN)
+	for y in [3, 6, 9]:
+		for x in range(2, 12):
+			_plot_pixel(rect, x, y, ridge)
+
+
+## Cracks sit in the lower-middle right, clear of the fertility label
+## `(0, 10)`–`(3, 13)` and the watered dot at the top-left.
+func _draw_fertility_cracks(rect: Rect2, soil_color: Color, heavy: bool) -> void:
+	var crack := soil_color.darkened(SOIL_CRACK_DARKEN)
+	var cells: Array[Vector2i] = []
+	if heavy:
+		cells = [
+			Vector2i(6, 5), Vector2i(7, 6), Vector2i(8, 7), Vector2i(9, 8), Vector2i(10, 9),
+			Vector2i(8, 4), Vector2i(9, 5), Vector2i(10, 6), Vector2i(11, 7),
+			Vector2i(7, 8), Vector2i(8, 9), Vector2i(9, 10), Vector2i(10, 11),
+			Vector2i(11, 4), Vector2i(12, 5), Vector2i(12, 6), Vector2i(11, 8), Vector2i(12, 9),
+		]
+	else:
+		cells = [
+			Vector2i(7, 6), Vector2i(8, 7), Vector2i(9, 8),
+			Vector2i(9, 5), Vector2i(10, 6), Vector2i(11, 7), Vector2i(12, 8),
+		]
+	_stamp_pixels(rect, cells, crack)
+	if heavy:
+		var dots: Array[Vector2i] = [Vector2i(6, 7), Vector2i(11, 10), Vector2i(8, 11)]
+		_stamp_pixels(rect, dots, DRY_SOIL_DOT)
 
 
 ## Pixel crop on a planted plot. Empty plots never call this.

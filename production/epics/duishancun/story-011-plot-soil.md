@@ -1,7 +1,7 @@
 # Story 011: 先补地：空地浅垄与地累留在地上
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Presentation
 > **Type**: Visual/Feel
 > **Estimate**: M
@@ -69,8 +69,8 @@
 ## Files
 
 - `src/main/main.gd`
-- `src/world/farm_world.gd`（只读 `Plot` 字段，预期不改规则）
-- `production/qa/evidence/plot-feel/`（实现后新拍，不在本故事创建时提交）
+- `production/qa/evidence/plot-feel/`
+- `production/qa/evidence/plot-feel-evidence.md`
 
 （`qa.level: minimal` — 不写测试文件）
 
@@ -89,7 +89,7 @@
 - Visual/Feel: a retained screenshot in `production/qa/evidence/plot-feel/` + sign-off in `production/qa/evidence/plot-feel-evidence.md`
 - `qa.level: minimal` 测试豁免；1280×720 截图不豁免
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created — `production/qa/evidence/plot-feel/` + `production/qa/evidence/plot-feel-evidence.md`
 
 ---
 
