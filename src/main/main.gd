@@ -324,8 +324,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif _active_panel == PanelMode.YARD or _active_panel == PanelMode.MARKET:
 			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 				_move_panel_cursor(-1)
+				if _active_panel == PanelMode.MARKET:
+					_reset_market_qty_on_row_change()
 			elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 				_move_panel_cursor(1)
+				if _active_panel == PanelMode.MARKET:
+					_reset_market_qty_on_row_change()
 	if event is InputEventKey:
 		## Global echo gate stays. MARKET qty never treats echo as a step.
 		if event.echo:
@@ -605,6 +609,19 @@ func _clear_market_qty_hold() -> void:
 	_market_qty_repeating = false
 
 
+## Sell, sell-out, row change, wheel, and close: stop the still-held qty key.
+## A new hold starts only after that key is released and pressed again.
+func _stop_market_qty_hold() -> void:
+	_clear_market_qty_hold()
+
+
+## Keyboard or wheel row change: qty back to 1, then clamp, and stop hold.
+func _reset_market_qty_on_row_change() -> void:
+	_stop_market_qty_hold()
+	_market_sell_count = 1
+	_sync_market_sell_count()
+
+
 ## One tap or one hold repeat. Clamped to [1, available]. Never sells.
 func _nudge_market_sell_count(step: int) -> void:
 	var rows := _market_rows()
@@ -673,15 +690,14 @@ func _handle_market_input(keycode: Key) -> void:
 	var rows := _market_rows()
 	match keycode:
 		KEY_ESCAPE, KEY_Q:
+			_stop_market_qty_hold()
 			_active_panel = PanelMode.NONE
 		KEY_W, KEY_UP:
 			_move_panel_cursor(-1)
-			_market_sell_count = 1
-			_sync_market_sell_count()
+			_reset_market_qty_on_row_change()
 		KEY_S, KEY_DOWN:
 			_move_panel_cursor(1)
-			_market_sell_count = 1
-			_sync_market_sell_count()
+			_reset_market_qty_on_row_change()
 		KEY_E, KEY_SPACE, KEY_ENTER:
 			if rows.size() > 0:
 				var row: Dictionary = rows[_panel_cursor]
@@ -694,6 +710,7 @@ func _handle_market_input(keycode: Key) -> void:
 				else:
 					_show_message(_world.sell_crop(crop_index, _market_sell_count, row["wilted"]))
 				_sync_market_sell_count()
+				_stop_market_qty_hold()
 		KEY_F:
 			if rows.size() > 0:
 				var row: Dictionary = rows[_panel_cursor]
@@ -706,6 +723,7 @@ func _handle_market_input(keycode: Key) -> void:
 				else:
 					_show_message(_world.sell_crop_all(crop_index, row["wilted"]))
 				_sync_market_sell_count()
+				_stop_market_qty_hold()
 
 
 func _move_panel_cursor(step: int) -> void:

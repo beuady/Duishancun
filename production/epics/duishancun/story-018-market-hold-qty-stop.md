@@ -1,7 +1,7 @@
 # Story 018: 市场长按停调、换行复位与卖出键回归
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: S
