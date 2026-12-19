@@ -46,6 +46,20 @@ var harvest_yield: int
 var growth_watered_days: int
 var growth_dry_days: int
 
+# --- Basket ----------------------------------------------------------------
+## Maximum units the basket holds.
+var basket_capacity: int
+## Nights a `wilts` crop stays fresh in the basket. Other crops have no timer.
+var wilt_shelf_nights: int
+## Multiplier applied to the day's market price when the portion is wilted.
+var wilt_price_ratio: float
+## Lowest wilted sale price, in 文.
+var wilt_price_min: int
+## Food points removed from a wilted portion.
+var wilt_food_penalty: int
+## Lowest food value of a wilted portion.
+var wilt_food_min: int
+
 # --- House upgrades --------------------------------------------------------
 var house_stage2_cost: int
 var house_stage2_family: int
@@ -134,6 +148,17 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	config.growth_watered_days = int(harvest_data["growth_watered_days"])
 	config.growth_dry_days = int(harvest_data["growth_dry_days"])
 
+	assert(data.has("basket"), "GameConfig: data/config.json is missing basket")
+	var basket_data: Dictionary = data["basket"]
+	config.basket_capacity = int(basket_data["capacity"])
+	config.wilt_shelf_nights = int(basket_data["wilt_shelf_nights"])
+	config.wilt_price_ratio = float(basket_data["wilt_price_ratio"])
+	config.wilt_price_min = int(basket_data["wilt_price_min"])
+	config.wilt_food_penalty = int(basket_data["wilt_food_penalty"])
+	config.wilt_food_min = int(basket_data["wilt_food_min"])
+	assert(config.basket_capacity > 0, "GameConfig: basket.capacity must be > 0")
+	assert(config.wilt_shelf_nights > 0, "GameConfig: basket.wilt_shelf_nights must be > 0")
+
 	var house_data: Dictionary = data["house"]
 	config.house_stage2_cost = int(house_data["stage2_cost"])
 	config.house_stage2_family = int(house_data["stage2_family"])
@@ -171,6 +196,7 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	var plot_data: Dictionary = world_data["plot"]
 	config.plot_cols = int(plot_data["cols"])
 	config.plot_rows = int(plot_data["rows"])
+	assert(config.plot_cols * config.plot_rows == 15, "GameConfig: plot cols*rows must be 15")
 	config.plot_size = _vector2_from(plot_data["size"])
 	config.plot_origin = _vector2_from(plot_data["origin"])
 	config.plot_inset = float(plot_data["inset"])

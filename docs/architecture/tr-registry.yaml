@@ -1,0 +1,195 @@
+# TR registry — 堆山村
+# LAYOUT: requirements is a column-0 key; each entry starts "- id:" at column 0;
+# fields sit at column 2. status is active, deprecated, or a quoted superseded-by value.
+# IDs are permanent. Append only.
+
+last_updated: 2026-12-17
+version: 1
+
+requirements:
+- id: TR-crop-item-data-001
+  system: crop-item-data
+  requirement: "统一物品记录含 kind（crop、wild_goods、processed）、tier、days、seed、price、food、wilts、color；crop 的 days 与 seed 至少为 1，另外两种都为 0。"
+  gdd: design/gdd/crop-item-data.md
+  status: active
+  revised: 2026-12-17
+- id: TR-crop-item-data-002
+  system: crop-item-data
+  requirement: "运行时只读。从 data/config.json 启动时加载一次。R 重开不重新读盘。运行中改文件不热加载。"
+  gdd: design/gdd/crop-item-data.md
+  status: active
+  revised: 2026-12-17
+- id: TR-crop-item-data-003
+  system: crop-item-data
+  requirement: "启动逐条校验，任一失败即中止，不静默回退。未知 id 返回空并在开发态 assert，不退回第 0 条。"
+  gdd: design/gdd/crop-item-data.md
+  status: active
+  revised: 2026-12-17
+- id: TR-world-map-001
+  system: world-map
+  requirement: "三张像素底图以农田为中心星型连通。Portal 对齐行或列，落点偏移 24 px，触发半径 18 px。Marker 挂在 Zones 下且不被碰撞挡住。"
+  gdd: design/gdd/world-map.md
+  status: active
+  revised: 2026-12-17
+- id: TR-world-map-002
+  system: world-map
+  requirement: "切图不重置天数、体力、背篓、米缸、田块和金钱。可种地维持 15 块，西田东田只是这 15 块的分区。"
+  gdd: design/gdd/world-map.md
+  status: active
+  revised: 2026-12-17
+- id: TR-world-map-003
+  system: world-map
+  requirement: "TRANSITIONING 用切换锁丢掉同帧的第二次切换。落地后 0.35 s 冷却。缺少 Marker 时落在 Spawn，不崩溃。"
+  gdd: design/gdd/world-map.md
+  status: active
+  revised: 2026-12-17
+- id: TR-calendar-weather-001
+  system: calendar-weather
+  requirement: "没有日内时钟。只有过夜把 day 加 1。开局为 start.day。"
+  gdd: design/gdd/calendar-weather.md
+  status: active
+  revised: 2026-12-17
+- id: TR-calendar-weather-002
+  system: calendar-weather
+  requirement: "day 小于 rain_from_day 时强制晴天。其后按 rain_chance 独立抽取。雨天只把未成熟的已种地标为浇过，并让当天新播的地直接浇过。"
+  gdd: design/gdd/calendar-weather.md
+  status: active
+  revised: 2026-12-17
+- id: TR-calendar-weather-003
+  system: calendar-weather
+  requirement: "day 能被 period_days 整除时为赶集日，无放回抽取 hot_crop_count 种作物。山货不进池。非赶集日热销列表为空。"
+  gdd: design/gdd/calendar-weather.md
+  status: active
+  revised: 2026-12-17
+- id: TR-calendar-weather-004
+  system: calendar-weather
+  requirement: "天气和热销使用独立的 RandomNumberGenerator，不依赖全局随机状态。概率和周期来自 config.json。"
+  gdd: design/gdd/calendar-weather.md
+  status: active
+  revised: 2026-12-17
+- id: TR-movement-interaction-001
+  system: movement-interaction
+  requirement: "只有 NONE 能走路。对角线先归一化。色块原型速度 250，像素底图 zoom 3 时速度 80。面板或终局时停止移动。"
+  gdd: design/gdd/movement-interaction.md
+  status: active
+  revised: 2026-12-17
+- id: TR-movement-interaction-002
+  system: movement-interaction
+  requirement: "E 与提示同一优先级：市场、堆山、院子、水井、最近地块。四个采集点同一次 forage。水井浇全田。院子开面板，腌菜缸不加工。"
+  gdd: design/gdd/movement-interaction.md
+  status: active
+  revised: 2026-12-17
+- id: TR-movement-interaction-003
+  system: movement-interaction
+  requirement: "YARD 用拨菜键、F 凑晚饭、U 修房、P 加工。MARKET 调份数、E 卖、F 卖光。面板打开时滚轮移动光标，WASD 不移动角色。"
+  gdd: design/gdd/movement-interaction.md
+  status: active
+  revised: 2026-12-17
+- id: TR-movement-interaction-004
+  system: movement-interaction
+  requirement: "T 在 NONE 或 YARD 调用 try_end_day，MARKET 不响应。YARD 中 T 先关面板。R 任何时候重开。忽略按键 echo。"
+  gdd: design/gdd/movement-interaction.md
+  status: active
+  revised: 2026-12-17
+- id: TR-movement-interaction-005
+  system: movement-interaction
+  requirement: "失败后禁止移动、E 和 T，只响应 R。结局面板同样只响应 R。"
+  gdd: design/gdd/movement-interaction.md
+  status: active
+  revised: 2026-12-17
+- id: TR-stamina-day-cycle-001
+  system: stamina-day-cycle
+  requirement: "每日体力上限默认 12，不结余。动作消耗来自 action_costs。改变状态前先 can_afford 或 try_spend。前置条件不足则体力、钱、物品、地块都不变。"
+  gdd: design/gdd/stamina-day-cycle.md
+  status: active
+  revised: 2026-12-17
+- id: TR-stamina-day-cycle-002
+  system: stamina-day-cycle
+  requirement: "T 只在自家院内且未终局时过夜。田间、水井、堆山、市场拒绝，天数和体力不变。"
+  gdd: design/gdd/stamina-day-cycle.md
+  status: active
+  revised: 2026-12-17
+- id: TR-stamina-day-cycle-003
+  system: stamina-day-cycle
+  requirement: "过夜 7 步为翻天回满、生长休耕、晚饭安居、背篓变质、市场回涨、天气赶集、胜负。步骤 3 安居归零则停止后续步骤。结算在一帧内同步完成。"
+  gdd: design/gdd/stamina-day-cycle.md
+  status: active
+  revised: 2026-12-17
+- id: TR-farming-soil-001
+  system: farming-soil
+  requirement: "可种地固定为 cols 乘 rows 等于 15。每块保存作物、生长、浇水、肥力 1 到 3、上一作物、当天已收获、是否歇过。"
+  gdd: design/gdd/farming-soil.md
+  status: active
+  revised: 2026-12-17
+- id: TR-farming-soil-002
+  system: farming-soil
+  requirement: "过夜步骤 2 浇过加 2、未浇加 1，然后清除浇水。空地且不是当天刚收的，肥力加 1 并记歇过。当天收过的空地当晚不休耕。"
+  gdd: design/gdd/farming-soil.md
+  status: active
+  revised: 2026-12-17
+- id: TR-farming-soil-003
+  system: farming-soil
+  requirement: "播种同时检查体力和种子钱。浇水和收获按状态拒绝且不扣不该扣的资源。收获前背篓放不下则整次拒绝。水井浇全田保留。"
+  gdd: design/gdd/farming-soil.md
+  status: active
+  revised: 2026-12-17
+- id: TR-basket-inventory-001
+  system: basket-inventory
+  requirement: "背篓与米缸分开。收获、山货和加工进背篓。卖菜只扣背篓。容量默认 24，放不下则整次拒绝，拨回时按剩余空位钳位。"
+  gdd: design/gdd/basket-inventory.md
+  status: active
+  revised: 2026-12-17
+- id: TR-basket-inventory-002
+  system: basket-inventory
+  requirement: "只有 wilts 为真的背篓作物在过夜步骤 4 变蔫。米缸不腐。从米缸拨回的易蔫作物立即记为蔫。"
+  gdd: design/gdd/basket-inventory.md
+  status: active
+  revised: 2026-12-17
+- id: TR-rice-jar-wellbeing-001
+  system: rice-jar-wellbeing
+  requirement: "晚饭只消耗米缸。吃饱安居加 4，每缺 1 份减 7，夹在 0 到 100。降到 0 则失败并终止后续过夜步骤。背篓里的粮不会自动当晚饭。"
+  gdd: design/gdd/rice-jar-wellbeing.md
+  status: active
+  revised: 2026-12-17
+- id: TR-market-pricing-001
+  system: market-pricing
+  requirement: "每种作物有 ratio_milli，开局 1000，每卖 1 份减 80，下限 400。单价逐份取整，变蔫再减半。一笔 N 份是 N 次单价之和。"
+  gdd: design/gdd/market-pricing.md
+  status: active
+  revised: 2026-12-17
+- id: TR-market-pricing-002
+  system: market-pricing
+  requirement: "过夜步骤 5 把 ratio_milli 加 200，上限 1000，并清卖出计数。这一步在新一天抽热销之前。市场自己不抽签。失败之夜不回涨。"
+  gdd: design/gdd/market-pricing.md
+  status: active
+  revised: 2026-12-17
+- id: TR-market-pricing-003
+  system: market-pricing
+  requirement: "只从背篓卖。山货用 14 或赶集 18，不参与压价。加工品用写死单价，不增加作物卖出计数。"
+  gdd: design/gdd/market-pricing.md
+  status: active
+  revised: 2026-12-17
+- id: TR-food-processing-001
+  system: food-processing
+  requirement: "唯一入口是院内面板 P。2 份同种作物加 2 点体力换成 1 份加工品。单价在产出时按原料基础价写死，不读压价，不乘赶集 1.6。腌菜缸按 E 不加工。"
+  gdd: design/gdd/food-processing.md
+  status: active
+  revised: 2026-12-17
+- id: TR-homestead-progression-001
+  system: homestead-progression
+  requirement: "只在院内 U 升级，先 200 再 500，同时改人口和安居。胜利只在过夜步骤 7，条件是红砖楼且安居至少 80。付清 500 的当时不判胜利。结局和失败都只接受 R。"
+  gdd: design/gdd/homestead-progression.md
+  status: active
+  revised: 2026-12-17
+- id: TR-hud-feedback-001
+  system: hud-feedback
+  requirement: "HUD 只读。作物一笔预览必须调用市场的逐份计价，禁止用单价乘份数。山货和加工品的预览才是单价乘份数。"
+  gdd: design/gdd/hud-feedback.md
+  status: active
+  revised: 2026-12-17
+- id: TR-hud-feedback-002
+  system: hud-feedback
+  requirement: "画面跟随输入模式。失败面板标题为一家挨饿散伙，胜利面板标题为安居乐业，都只提示按 R。雨天用雨色并画斜雨丝。"
+  gdd: design/gdd/hud-feedback.md
+  status: active
+  revised: 2026-12-17

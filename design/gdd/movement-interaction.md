@@ -33,9 +33,9 @@
 3. **`E` / `Space` 上下文互动分发优先级**：
    - 在 `NONE` 状态下按下 `E` 或 `Space`，按固定区域优先级分发（防止多区域重叠时行为飘忽）：
      1. **大平镇菜市场（`market_zone` / `SellPoint`）** → 打开 `MARKET` 面板（仅展示背篓可售物品）。
-     2. **堆山（`mountain_zone` / 采集点）** → 执行 `forage()`（`-3` 体力 → `+1` 山货进背篓）。
-     3. **自家院内（`house_zone` / `RiceJar` / `HouseDoor`）** → 打开 `YARD` 面板（米缸拨菜、修房 `U`、以及后续 `story-006` 加工入口）。
-     4. **村口水井（`well_zone`）** → 执行 `water_field()`（`-2` 体力浇透全田；若合拢像素底图后取消打水，则跳过本条）。
+     2. **堆山（`mountain_zone` / 任一采集点）** → 执行同一次 `forage()`（`-3` 体力 → `+1` 山货进背篓）。`Forage_Bamboo_01/02` 与 `Forage_DryWood_01/02` 不分开计数，也不是每点每天各采一次。
+     3. **自家院内（`house_zone` / `RiceJar` / `HouseDoor`）** → 打开 `YARD` 面板（米缸拨菜、修房 `U`、加工 `P`）。腌菜缸不是按 `E` 的加工入口。
+     4. **村口水井（`well_zone`）** → 执行 `water_field()`（`-2` 体力浇透全田）。合拢像素底图后仍保留，不改成纯装饰。
      5. **最近农田地块（距地块中心 `< interact_range`，默认 `76.0 px`）** → 空田播种、成熟收获、未浇水则单块浇水、已浇水提示等待成熟。
      6. **其余位置** → 返回提示「走近农田、堆山、水井、我家或大平镇菜市场再按 E。」
 4. **模态面板键位契约（对齐 `src/main/main.gd` 现行实现）**：
@@ -44,8 +44,8 @@
      - `D` / `→`：拨 `1` 份进米缸；`E` / `Space`：成组拨 `transfer_batch_size`（默认 `4`）份进米缸
      - `A` / `←`：从米缸拨 `1` 份回背篓；`X` / `Backspace`：成组拨 `4` 份回背篓
      - `F`：一键凑够今晚晚饭所需口粮（`fill_jar_for_dinner`）
-     - `U`：触发修院 / 盖两层红砖楼升级（`upgrade_house`）
-     - `P`（预留给 `story-006` 余粮加工，或在像素底图由 `PickleJar` Marker 独立触发）：对当前所选作物执行腌/晒加工（`-2` 体力 + `2` 份同种原料 → `1` 份加工品）
+     - `U`：触发修院 / 盖两层红砖楼升级（`upgrade_house`）。此键永久保留，不改回 `E`。
+     - `P`：对当前所选作物执行腌/晒加工（`-2` 体力 + `2` 份同种原料 → `1` 份加工品）。这是唯一加工入口。
      - `T`：关闭面板并立即在院内过夜；`Esc` / `Q`：关闭面板
    - **`MARKET`（大平镇卖菜面板）**：
      - `W/S`、`↑/↓`、滚轮：上下选背篓内可售物品（切换行时拟卖份数复位为 `1`）
@@ -75,7 +75,7 @@
 - **农耕与地力（`farming-soil.md`，下游）**：将田块 `E` 键转发至播种/收获/浇水。
 - **米缸与安居度（`rice-jar-wellbeing.md`，下游）**：将 `YARD` 面板的 `D/E/F/A/X` 转发至米缸存取方法。
 - **市场与动态定价（`market-pricing.md`，下游）**：将 `MARKET` 面板的 `E/F` 转发至卖菜接口。
-- **余粮加工（`food-processing.md`，下游）**：将院内加工输入（`P` 键或 `PickleJar` 按 `E`）转发至加工接口。
+- **余粮加工（`food-processing.md`，下游）**：只把院内面板的 `P` 转发到加工接口。`hint_text` 与 `interact` 使用同一优先级：`market > mountain > house > well > nearest_plot`。现行 `farm_world.gd` 若把水井提示排在院子前面，实现时改成这一顺序。
 - **家园升级与胜负（`homestead-progression.md`，下游）**：将 `YARD` 面板的 `U` 键转发至修房升级。
 
 ## Edge Cases
@@ -135,5 +135,4 @@
 
 ## Open Questions
 
-- **【待主人拍板】修房键位改为 `U` 与院内加工键位**：`story-002` 实现中已将院内修房从 `E` 移到 `YARD` 面板内 `U` 键；请主人确认是否永久保留 `U` 键修房，以及 `story-006` 腌菜加工在合拢像素底图后是通过 `PickleJar` Marker 按 `E` 触发还是在 `YARD` 面板内按 `P` 键触发。
-- **【待主人拍板】`hint_text` 与 `interact` 优先级对齐**：现行 `farm_world.gd` 中 `interact` 优先级为 `market > mountain > house > well`，而 `hint_text` 中 `well` 排在 `house` 之前；代码实现时应统一两者顺序（建议统一以 `market > mountain > house > well > nearest_plot` 为准）。
+无未决问题。2026-12-17 已确认：修房永久用 `U`；加工只在院内面板按 `P`；`hint_text` 与 `interact` 都按 `market > mountain > house > well > nearest_plot`。水井保留浇全田，山上四个采集点共用一次 `forage`。

@@ -39,7 +39,7 @@ brief 的 6 条 Features：
 | 4 | 5 体力与过夜结算 | 001 一天有预算：体力 12 与只在家过夜 | Core | Logic | Complete | N/A |
 | 5 | 7 背篓与库存变质 | 003 库存会变：背篓上限与速生菜变蔫 | Core | Logic | Ready | N/A |
 | 6 | 4 移动与互动 | 无独立 story（E / U 键与拨菜面板并入 002） | Core | — | — | N/A |
-| 7 | 8 米缸与安居度 | 002 米缸与背篓分开 | Core | Integration | In Progress | N/A |
+| 7 | 8 米缸与安居度 | 002 米缸与背篓分开 | Core | Integration | Complete | N/A |
 | 8 | 9 市场与动态定价 | 004 市场会压价：卖多了跌价、隔天回涨 | Feature | Logic | Ready | N/A |
 | 9 | 6 农耕与地力 | 005 地会累：连作减产、轮作休耕恢复 | Feature | Logic | Ready | N/A |
 | 10 | 10 余粮加工 | 006 余粮加工：腌菜 / 干菜 | Feature | Integration | Ready | N/A |

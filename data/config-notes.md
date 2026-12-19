@@ -14,25 +14,26 @@ where it is read. Tune the JSON, not the scripts.
 | `day.action_costs.water_field` | 2 | Stamina carrying well water over the whole field costs (`FarmWorld.water_field`). |
 | `day.action_costs.forage` | 3 | Stamina one trip up the mountain costs (`FarmWorld.forage`). |
 
-## `crops` (one row per crop: all six per-crop values)
+## `crops` (one row per crop)
 
-| id | name | days | seed | price | food | tier | color |
-|----|------|------|------|-------|------|------|-------|
-| `hong_taicai` | 红苔菜 | 2 | 2 | 5 | 1 | 速生 | `#d14059` |
-| `suanmiao` | 蒜苗 | 2 | 2 | 5 | 1 | 速生 | `#73d173` |
-| `baicai` | 白菜 | 3 | 3 | 7 | 2 | 口粮 | `#ccf0b8` |
-| `luobo` | 萝卜 | 3 | 3 | 7 | 2 | 口粮 | `#f2e6e6` |
-| `dabiandou` | 大扁豆 | 4 | 4 | 11 | 2 | 均衡 | `#947542` |
-| `xihulu` | 西葫芦 | 4 | 4 | 11 | 2 | 均衡 | `#4db852` |
-| `sijidou` | 四季豆 | 4 | 5 | 13 | 2 | 均衡 | `#5cc770` |
-| `piaogua` | 瓢瓜 | 5 | 6 | 16 | 2 | 均衡 | `#9edb6b` |
-| `caomi` | 糙米 | 5 | 6 | 17 | 3 | 主粮 | `#e0c257` |
-| `dasuan` | 大蒜 | 6 | 8 | 23 | 1 | 高价 | `#f5f0d1` |
-| `nangua` | 南瓜 | 6 | 9 | 26 | 3 | 高价 | `#f58a24` |
+| id | name | days | seed | price | food | tier | wilts | color |
+|----|------|------|------|-------|------|------|-------|-------|
+| `hong_taicai` | 红苔菜 | 2 | 2 | 5 | 1 | 速生 | true | `#d14059` |
+| `suanmiao` | 蒜苗 | 2 | 2 | 5 | 1 | 速生 | true | `#73d173` |
+| `baicai` | 白菜 | 3 | 3 | 7 | 2 | 口粮 | false | `#ccf0b8` |
+| `luobo` | 萝卜 | 3 | 3 | 7 | 2 | 口粮 | false | `#f2e6e6` |
+| `dabiandou` | 大扁豆 | 4 | 4 | 11 | 2 | 均衡 | false | `#947542` |
+| `xihulu` | 西葫芦 | 4 | 4 | 11 | 2 | 均衡 | false | `#4db852` |
+| `sijidou` | 四季豆 | 4 | 5 | 13 | 2 | 均衡 | false | `#5cc770` |
+| `piaogua` | 瓢瓜 | 5 | 6 | 16 | 2 | 均衡 | false | `#9edb6b` |
+| `caomi` | 糙米 | 5 | 6 | 17 | 3 | 主粮 | false | `#e0c257` |
+| `dasuan` | 大蒜 | 6 | 8 | 23 | 1 | 高价 | false | `#f5f0d1` |
+| `nangua` | 南瓜 | 6 | 9 | 26 | 3 | 高价 | false | `#f58a24` |
 
 `days` = days of growth to ripen, `seed` = seed price in 文, `price` = base
 market price in 文, `food` = portions one harvested unit feeds, `tier` = the
-label shown when selecting seed, `color` = the plot marker colour.
+label shown when selecting seed, `wilts` = the basket ages this crop overnight
+(`CropType`; missing or non-bool aborts load), `color` = the plot marker colour.
 
 ## `start`
 
@@ -60,6 +61,17 @@ label shown when selecting seed, `color` = the plot marker colour.
 | `harvest.yield` | 2 | Portions picked per harvest. |
 | `harvest.growth_watered_days` | 2 | Growth days a watered crop gains overnight. |
 | `harvest.growth_dry_days` | 1 | Growth days an unwatered crop gains overnight. |
+
+## `basket`
+
+| Key | Value | What it does |
+|-----|-------|--------------|
+| `basket.capacity` | 24 | Maximum units in the basket. A harvest or forage that does not fit is refused whole (`Basket.can_accept`). |
+| `basket.wilt_shelf_nights` | 1 | Nights a `wilts` crop stays fresh in the basket. Other crops have no timer (`Basket.advance_spoilage`). |
+| `basket.wilt_price_ratio` | 0.5 | Multiplier on the day's market price for a wilted portion (`MarketStall.quote_crop_sale`). |
+| `basket.wilt_price_min` | 1 | Lowest wilted sale price, in 文. |
+| `basket.wilt_food_penalty` | 1 | Food points removed from one wilted portion (`RiceJar.unit_food`). |
+| `basket.wilt_food_min` | 1 | Lowest food value of a wilted portion. 红苔菜 and 蒜苗 stay at 1. |
 
 ## `house`
 
@@ -103,7 +115,7 @@ label shown when selecting seed, `color` = the plot marker colour.
 
 | Key | Value | What it does |
 |-----|-------|--------------|
-| `player.speed` | 250 | Walking speed in pixels per second — the real cost of the trip to 大平镇. |
+| `player.speed` | 80 | Pixel-map walking speed at Camera2D zoom 3. The one-screen block prototype used 250 and is no longer the play path. |
 | `player.interact_range` | 76 | How close a plot must be to count as "the plot under the player". |
 | `player.spawn` | `[250, 440]` | Where the player stands at day 1: in front of the old tile house's right side, inside `world.zones.house` and clear of the house caption, so pressing T the first time works. |
 

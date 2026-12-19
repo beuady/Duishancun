@@ -1,12 +1,12 @@
 # Story 002: 米缸与背篓分开：晚饭吃你留的、卖菜卖你挑的
 
 > **Epic**: 堆山村
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: L
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: 2026-12-16
+> **Last Updated**: 2026-12-18
 
 ## Context
 
@@ -85,7 +85,7 @@
 **Story Type**: Integration
 **Required evidence**: `qa.level: minimal` — 测试豁免（advisory）；若要留证据，一份记录「留 N 份 vs 全卖」两次结算的 playtest 笔记即可。
 
-**Status**: [ ] Not yet created
+**Status**: [x] `production/qa/evidence/story-002-rice-jar/`（01–10 截图、evidence.md、stamp.txt）
 
 ---
 
@@ -93,3 +93,17 @@
 
 - Depends on: `production/epics/duishancun/story-001-day-budget.md`
 - Unlocks: `production/epics/duishancun/story-003-basket.md`, `production/epics/duishancun/story-004-price-board.md`, `production/epics/duishancun/story-006-preserves.md`
+
+## Completion Notes
+**Completed**: 2026-12-18
+**Criteria**: 9/9 passing
+**Deviations**: 故事头写 Manifest Version N/A，现行 control manifest 是 2026-12-17
+**Test Evidence**: `production/qa/evidence/story-002-rice-jar/`（Integration 测试在 qa.level minimal 豁免；验收用实机截图）
+**Reviewed by**: self, no independent review
+**Same-seed run**: 无 grow 回放记录
+
+## Calls beyond the design
+- 成组拨菜一次 4 份（`data/config.json` 的 `food.transfer_batch_size`） · kept 2026-12-18
+- 院内面板用 D/E 拨进、A/X 拨回、F 一键凑够晚饭（`src/main/main.gd`） · kept 2026-12-18
+- 晚饭按作物表顺序扣米缸（`src/food/rice_jar.gd`） · kept 2026-12-18
+- 山货可以拨进米缸顶口粮（`src/world/farm_world.gd`） · kept 2026-12-18

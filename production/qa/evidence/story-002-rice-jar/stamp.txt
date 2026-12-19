@@ -1,0 +1,7 @@
+Reviewed-Content-Hash: src/food/rice_jar.gd 2379a264ab9073bd9ba74eeb2c22fc4eeb1cd6a7
+Reviewed-Content-Hash: src/market/market_stall.gd 0404a7ec7b206b96cd78ffe79592d38eee5217c1
+Reviewed-Content-Hash: src/config/game_config.gd 595e05e7e4a5dab39c2c4edc957e8d932338a586
+Reviewed-Content-Hash: src/world/farm_world.gd 696acf96eeca4ed9dbf9b43890837cc516ca7c17
+Reviewed-Content-Hash: src/main/main.gd 4d1d74d6e3faee6f4bd3d492eb4e0a74d594b623
+Reviewed-Content-Hash: data/config.json 219025e3c3ade62e044664586fd4cfb41f86bbe7
+Reviewed-Content-Hash: data/config-notes.md d6b94cca97e1d624fa5ca67ea4cf8ca062f6d37b

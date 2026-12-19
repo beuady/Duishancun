@@ -30,15 +30,13 @@ var config: GameConfig
 var budget: DayBudget
 ## Family food jar stored at home; dinner consumes ONLY from here.
 var rice_jar: RiceJar
+## What the player is carrying. Selling and spoilage both go through it.
+var basket: Basket
 ## Selling counter at 大平镇菜市场; sells ONLY from the basket.
 var market_stall: MarketStall
 
 var day: int
 var plots: Array[Plot] = []
-## Units carried in the basket (背篓), indexed like [member GameConfig.crops].
-var basket: Array[int] = []
-## Bundles of mountain wild goods carried in the basket.
-var basket_wild_goods := 0
 var money: int
 var total_earned := 0
 var family: int
@@ -56,6 +54,10 @@ var ending_shown := false
 var is_game_over := false
 
 var _rng := RandomNumberGenerator.new()
+## True while an overnight is running, so a second call cannot re-enter it.
+var _settling := false
+## World positions of the 15 plot anchors on the farm map. Empty until bound.
+var plot_centers: Array[Vector2] = []
 
 
 ## `config_data` is the parsed `data/config.json`; it is shared, not copied.
@@ -63,6 +65,7 @@ func _init(config_data: GameConfig) -> void:
 	config = config_data
 	budget = DayBudget.new(config.stamina_max, config.action_costs)
 	rice_jar = RiceJar.new(config.crops.size())
+	basket = Basket.new()
 	market_stall = MarketStall.new(config)
 	_rng.randomize()
 	reset()
@@ -79,12 +82,12 @@ func reset() -> void:
 	plots.clear()
 	for _cell in range(config.plot_cols * config.plot_rows):
 		plots.append(Plot.new())
-	basket.clear()
-	for _crop in range(config.crops.size()):
-		basket.append(0)
+	basket.reset(config.crops.size(), config.basket_capacity)
 	for crop_id in config.start_basket:
-		basket[config.crop_index_by_id[crop_id]] = int(config.start_basket[crop_id])
-	basket_wild_goods = 0
+		var crop_index: int = config.crop_index_by_id[crop_id]
+		var count := int(config.start_basket[crop_id])
+		var nights := config.wilt_shelf_nights if config.crops[crop_index].wilts else 0
+		basket.add_fresh(crop_index, count, nights)
 	rice_jar.reset(config.crops.size())
 	for crop_id in config.start_rice_jar:
 		rice_jar.deposit_crop(config.crop_index_by_id[crop_id], int(config.start_rice_jar[crop_id]))
@@ -105,13 +108,22 @@ func plot_count() -> int:
 	return plots.size()
 
 
-## The rect of one plot, inset from its grid cell so beds read as separate.
+## Stores the farm map's FieldWest then FieldEast anchors. Length must be 15.
+func bind_plot_centers(centers: Array[Vector2]) -> void:
+	var expected := config.plot_cols * config.plot_rows
+	if expected != 15 or centers.size() != 15:
+		push_error("FarmWorld: plot anchors must be 15 (cols*rows=%d, anchors=%d)" % [expected, centers.size()])
+		assert(false)
+		return
+	plot_centers = centers
+
+
+## A small bed centered on the pixel-map anchor.
 func plot_rect(index: int) -> Rect2:
-	var column := index % config.plot_cols
-	var row := floori(float(index) / float(config.plot_cols))
-	var cell := config.plot_origin + Vector2(column * config.plot_size.x, row * config.plot_size.y)
-	var inset := Vector2(config.plot_inset, config.plot_inset)
-	return Rect2(cell + inset, config.plot_size - inset * 2.0)
+	var size := Vector2(14, 14)
+	if index < 0 or index >= plot_centers.size():
+		return Rect2()
+	return Rect2(plot_centers[index] - size * 0.5, size)
 
 
 ## The plot closest to `position` within interaction range, or -1 when none is.
@@ -119,7 +131,9 @@ func nearest_plot_index(position: Vector2) -> int:
 	var best := -1
 	var best_distance := config.interact_range
 	for index in range(plots.size()):
-		var distance := position.distance_to(plot_rect(index).get_center())
+		if index >= plot_centers.size():
+			break
+		var distance := position.distance_to(plot_centers[index])
 		if distance < best_distance:
 			best_distance = distance
 			best = index
@@ -141,7 +155,9 @@ func dinner_need() -> int:
 
 ## Total dinner food portions currently stored in the rice jar.
 func rice_jar_food_value() -> int:
-	return rice_jar.total_food_value(config.crops, config.wild_goods_food)
+	return rice_jar.total_food_value(
+		config.crops, config.wild_goods_food, config.wilt_food_penalty, config.wilt_food_min
+	)
 
 
 ## True when `position` stands inside 自家院内 (yard, rice jar and house).
@@ -156,19 +172,19 @@ func is_in_market_zone(position: Vector2) -> bool:
 
 # --- Interaction -----------------------------------------------------------
 
-## Runs the one interaction (E) for wherever the player stands. `crop_index` is
-## the seed currently selected, used only when the interaction is a planting.
-## Yard (rice jar) and market stall open dedicated selection panels in the view.
-func interact(position: Vector2, crop_index: int) -> String:
+## Runs the one interaction (E) for the zone Main resolved from map markers.
+## `zone` is market, mountain, house, well, or "" for the nearest plot.
+## Yard and market panels are opened by Main before this is called.
+func interact(zone: String, position: Vector2, crop_index: int) -> String:
 	if is_game_over:
 		return _game_over_message()
-	if config.market_zone.has_point(position):
+	if zone == "market":
 		return "大平镇菜市场：请挑选背篓里的作物与份数出售（米缸口粮不会被卖）。"
-	if config.mountain_zone.has_point(position):
+	if zone == "mountain":
 		return forage()
-	if config.house_zone.has_point(position):
+	if zone == "house":
 		return "自家院内：可把菜在背篓与米缸间拨进拨出，或攒钱修缮房屋。"
-	if config.well_zone.has_point(position):
+	if zone == "well":
 		return water_field()
 	var plot_index := nearest_plot_index(position)
 	if plot_index < 0:
@@ -178,30 +194,32 @@ func interact(position: Vector2, crop_index: int) -> String:
 
 ## Ends the day, but only inside 自家院内. Pressed anywhere else it explains why
 ## and changes nothing: no day advance, no stamina refill.
-func try_end_day(position: Vector2) -> String:
+func try_end_day(in_yard: bool) -> String:
 	if is_game_over:
 		return _game_over_message()
-	if not config.house_zone.has_point(position):
+	if not in_yard:
 		return "只有回到自家院内才能按 T 过夜；田间、堆山、集市都过不了夜。"
-	_advance_day()
+	var spoiled := _advance_day()
 	if is_game_over:
 		return "安居归零，一家挨饿散伙！本局结束，按 R 重开。"
-	return "第%d天到了！体力已回满。" % day
+	var wilt_note := ""
+	if spoiled > 0:
+		wilt_note = "背篓里 %d 份速生菜变蔫了。" % spoiled
+	return "第%d天到了！体力已回满。%s" % [day, wilt_note]
 
 
-## The one-line prompt for what E does where the player stands, or "" for none.
-func hint_text(position: Vector2, crop_index: int) -> String:
+## The one-line prompt for what E does in `zone`, or "" for none.
+## Priority matches interact: market, mountain, house, well, then nearest plot.
+func hint_text(zone: String, position: Vector2, crop_index: int) -> String:
 	if is_game_over:
 		return "一家挨饿散伙，本局已结束（按 R 重开）"
-	if config.market_zone.has_point(position):
+	if zone == "market":
 		if is_market_day:
 			return "按 E 在大平镇菜市场挑菜出售（今日赶集 %s 倍价！只卖背篓）" % config.hot_multiplier
 		return "按 E 在大平镇菜市场挑菜出售（只卖背篓，米缸不动）"
-	if config.mountain_zone.has_point(position):
+	if zone == "mountain":
 		return "按 E 上堆山采山货（-%d体力，进背篓，可卖或拨进米缸）" % budget.cost_of(DayBudget.ACTION_FORAGE)
-	if config.well_zone.has_point(position):
-		return "按 E 挑井水浇透全田（-%d体力）" % budget.cost_of(DayBudget.ACTION_WATER_FIELD)
-	if config.house_zone.has_point(position):
+	if zone == "house":
 		match house_stage:
 			1:
 				return "按 E 拨菜进出米缸 / 修院（需 %d 文）｜按 T 过夜" % config.house_stage2_cost
@@ -209,6 +227,8 @@ func hint_text(position: Vector2, crop_index: int) -> String:
 				return "按 E 拨菜进出米缸 / 盖红砖楼（需 %d 文）｜按 T 过夜" % config.house_stage3_cost
 			_:
 				return "按 E 拨菜进出米缸（红砖两层楼已建成）｜按 T 过夜"
+	if zone == "well":
+		return "按 E 挑井水浇透全田（-%d体力）" % budget.cost_of(DayBudget.ACTION_WATER_FIELD)
 	var plot_index := nearest_plot_index(position)
 	if plot_index < 0:
 		return ""
@@ -248,16 +268,21 @@ func plant_at(plot_index: int, crop_index: int) -> String:
 
 
 ## Harvests a ripe plot into the basket (背篓). Harvesting costs no stamina.
+## Refuses the whole yield when the basket cannot hold it: the plot stays ripe.
 func harvest_at(plot_index: int) -> String:
 	if is_game_over:
 		return _game_over_message()
 	var plot: Plot = plots[plot_index]
 	var crop: CropType = config.crops[plot.crop_index]
-	basket[plot.crop_index] += config.harvest_yield
+	if not basket.can_accept(config.harvest_yield):
+		return _basket_short_message(config.harvest_yield)
+	var nights := config.wilt_shelf_nights if crop.wilts else 0
+	basket.add_fresh(plot.crop_index, config.harvest_yield, nights)
 	plot.crop_index = -1
 	plot.days = 0
 	plot.watered = false
-	return "收获了%s × %d，放进背篓！" % [crop.display_name, config.harvest_yield]
+	var soon := "（隔夜会变蔫）" if crop.wilts else ""
+	return "收获了%s × %d，放进背篓%s！" % [crop.display_name, config.harvest_yield, soon]
 
 
 ## Waters one plot. Refuses without spending anything when stamina is short.
@@ -302,10 +327,12 @@ func water_field() -> String:
 func forage() -> String:
 	if is_game_over:
 		return _game_over_message()
+	if not basket.can_accept(1):
+		return _basket_short_message(1)
 	if not budget.can_afford(DayBudget.ACTION_FORAGE):
 		return _short_of_stamina(DayBudget.ACTION_FORAGE, "上堆山砍柴挖笋")
 	budget.try_spend(DayBudget.ACTION_FORAGE)
-	basket_wild_goods += 1
+	basket.add_wild_goods(1)
 	return "在堆山采了 1 捆山货放进背篓（可拨进米缸顶 %d 份口粮，或去大平镇卖 %d 文）！" % [
 		config.wild_goods_food, config.wild_goods_price]
 
@@ -320,46 +347,71 @@ func get_wild_goods_price() -> int:
 	return market_stall.get_wild_goods_price(is_market_day)
 
 
-## Sells `count` units of `crop_index` from the basket. Never touches the rice jar.
-func sell_crop(crop_index: int, count: int) -> String:
+## Quoted sale for `count` units of one basket row. The revenue is the figure
+## the HUD shows; it does not remove anything.
+func quote_basket_sale(crop_index: int, count: int, wilted: bool) -> Dictionary:
+	var available := basket.wilted_count(crop_index) if wilted else basket.fresh_count(crop_index)
+	return market_stall.quote_crop_sale(
+		crop_index, count, available, is_market_day, hot_crop_indices, wilted
+	)
+
+
+## Dinner portions one unit feeds. Wilted units use the reduced config value.
+func food_per_unit(crop_index: int, wilted: bool) -> int:
+	return _food_per_unit(crop_index, wilted)
+
+
+## Sells `count` fresh or wilted units of `crop_index` from the basket.
+## Never touches the rice jar.
+func sell_crop(crop_index: int, count: int, wilted: bool = false) -> String:
 	if is_game_over:
 		return _game_over_message()
-	if crop_index < 0 or crop_index >= basket.size():
+	if crop_index < 0 or crop_index >= config.crops.size():
 		return "无效的作物选择。"
 	var crop: CropType = config.crops[crop_index]
-	if basket[crop_index] <= 0:
-		return "背篓里没有%s可卖（米缸里的口粮不会出售）。" % crop.display_name
-	var result := market_stall.sell_crop(basket, crop_index, count, is_market_day, hot_crop_indices)
+	var available := basket.wilted_count(crop_index) if wilted else basket.fresh_count(crop_index)
+	var label := _crop_label(crop, wilted)
+	if available <= 0:
+		return "背篓里没有%s可卖（米缸里的口粮不会出售）。" % label
+	var result := market_stall.quote_crop_sale(
+		crop_index, count, available, is_market_day, hot_crop_indices, wilted
+	)
 	var sold: int = result["sold"]
 	if sold <= 0:
-		return "请至少选择 1 份%s出售。" % crop.display_name
+		return "请至少选择 1 份%s出售。" % label
+	if wilted:
+		basket.take_wilted(crop_index, sold)
+	else:
+		basket.take_fresh(crop_index, sold)
 	var revenue: int = result["revenue"]
 	var unit_price: int = result["unit_price"]
 	money += revenue
 	total_earned += revenue
 	var tag := "（赶集热销！）" if is_market_day and hot_crop_indices.has(crop_index) else ""
-	return "卖出%s × %d（单价%d文），入账 %d 文！%s" % [
-		crop.display_name, sold, unit_price, revenue, tag]
+	var wilt_tag := "（变蔫半价）" if wilted else ""
+	return "卖出%s × %d（单价%d文），入账 %d 文！%s%s" % [
+		label, sold, unit_price, revenue, wilt_tag, tag]
 
 
-## Shortcut: sells all units of `crop_index` currently in the basket.
-func sell_crop_all(crop_index: int) -> String:
-	if crop_index < 0 or crop_index >= basket.size():
+## Shortcut: sells every fresh or wilted unit of `crop_index` in the basket.
+func sell_crop_all(crop_index: int, wilted: bool = false) -> String:
+	if crop_index < 0 or crop_index >= config.crops.size():
 		return "无效的作物选择。"
-	return sell_crop(crop_index, basket[crop_index])
+	var available := basket.wilted_count(crop_index) if wilted else basket.fresh_count(crop_index)
+	return sell_crop(crop_index, available, wilted)
 
 
 ## Sells `count` bundles of wild goods from the basket. Never touches the rice jar.
 func sell_wild_goods(count: int) -> String:
 	if is_game_over:
 		return _game_over_message()
-	if basket_wild_goods <= 0:
+	if basket.wild_goods <= 0:
 		return "背篓里没有山货可卖（米缸里的存粮不会出售）。"
-	var result := market_stall.sell_wild_goods(basket_wild_goods, count, is_market_day)
+	var result := market_stall.sell_wild_goods(basket.wild_goods, count, is_market_day)
 	var sold: int = result["sold"]
 	if sold <= 0:
 		return "请至少选择 1 捆山货出售。"
-	basket_wild_goods -= sold
+	basket.take_wild_goods(sold)
 	var revenue: int = result["revenue"]
 	var unit_price: int = result["unit_price"]
 	money += revenue
@@ -370,65 +422,105 @@ func sell_wild_goods(count: int) -> String:
 
 ## Shortcut: sells all bundles of wild goods currently in the basket.
 func sell_wild_goods_all() -> String:
-	return sell_wild_goods(basket_wild_goods)
+	return sell_wild_goods(basket.wild_goods)
 
 
 # --- Home: rice jar transfers & house upgrade ------------------------------
 
-## Moves up to `count` units of `crop_index` from the basket into the rice jar.
-func transfer_crop_to_jar(crop_index: int, count: int) -> String:
+## Moves up to `count` fresh or wilted units from the basket into the rice jar.
+## The jar does not spoil them further. A wilting crop keeps its mark: pulling
+## it back out makes that portion wilted immediately.
+func transfer_crop_to_jar(crop_index: int, count: int, wilted: bool = false) -> String:
 	if is_game_over:
 		return _game_over_message()
-	if crop_index < 0 or crop_index >= basket.size():
+	if crop_index < 0 or crop_index >= config.crops.size():
 		return "无效的作物。"
 	var crop: CropType = config.crops[crop_index]
-	var moved := mini(maxi(0, count), basket[crop_index])
+	var label := _crop_label(crop, wilted)
+	var available := basket.wilted_count(crop_index) if wilted else basket.fresh_count(crop_index)
+	var moved := mini(maxi(0, count), available)
 	if moved <= 0:
-		return "背篓里没有%s可拨进米缸。" % crop.display_name
-	basket[crop_index] -= moved
-	rice_jar.deposit_crop(crop_index, moved)
+		return "背篓里没有%s可拨进米缸。" % label
+	if wilted:
+		basket.take_wilted(crop_index, moved)
+		rice_jar.deposit_wilted_crop(crop_index, moved)
+	else:
+		basket.take_fresh(crop_index, moved)
+		rice_jar.deposit_crop(crop_index, moved)
 	return "把%s × %d 拨进米缸（米缸现有 %d 份口粮，今晚需 %d 份）。" % [
-		crop.display_name, moved, rice_jar_food_value(), dinner_need()]
+		label, moved, rice_jar_food_value(), dinner_need()]
 
 
-## Moves up to `count` units of `crop_index` from the rice jar back to the basket.
-func transfer_crop_to_basket(crop_index: int, count: int) -> String:
+## Moves up to `count` units from the rice jar back into the basket.
+## `from_wilted` chooses the jar pile. A `wilts` crop, and anything already
+## wilted, lands in the basket as wilted. Other crops and the count that does
+## not fit stay put.
+func transfer_crop_to_basket(crop_index: int, count: int, from_wilted: bool = false) -> String:
 	if is_game_over:
 		return _game_over_message()
-	if crop_index < 0 or crop_index >= basket.size():
+	if crop_index < 0 or crop_index >= config.crops.size():
 		return "无效的作物。"
 	var crop: CropType = config.crops[crop_index]
-	var moved := rice_jar.withdraw_crop(crop_index, maxi(0, count))
-	if moved <= 0:
-		return "米缸里没有%s可拨回背篓。" % crop.display_name
-	basket[crop_index] += moved
-	return "把%s × %d 从米缸拨回背篓（米缸现有 %d 份口粮，今晚需 %d 份）。" % [
-		crop.display_name, moved, rice_jar_food_value(), dinner_need()]
+	var jar_label := _crop_label(crop, from_wilted)
+	var available := rice_jar.wilted_crops[crop_index] if from_wilted else rice_jar.crops[crop_index]
+	if available <= 0:
+		return "米缸里没有%s可拨回背篓。" % jar_label
+	if basket.free_slots() <= 0:
+		return _basket_short_message(1)
+	var moved := mini(mini(maxi(0, count), available), basket.free_slots())
+	var lands_wilted := from_wilted or crop.wilts
+	if from_wilted:
+		rice_jar.withdraw_wilted_crop(crop_index, moved)
+	else:
+		rice_jar.withdraw_crop(crop_index, moved)
+	if lands_wilted:
+		basket.add_wilted(crop_index, moved)
+	else:
+		basket.add_fresh(crop_index, moved, 0)
+	var clamp_note := ""
+	if moved < mini(maxi(0, count), available):
+		clamp_note = "背篓空位不够，其余仍留在米缸。"
+	var wilt_note := ""
+	if lands_wilted and crop.wilts and not from_wilted:
+		wilt_note = "拨回后立即变蔫，卖价按半价。"
+	elif lands_wilted:
+		wilt_note = "拨回仍是蔫的。"
+	return "把%s × %d 从米缸拨回背篓（米缸现有 %d 份口粮，今晚需 %d 份）。%s%s" % [
+		_crop_label(crop, lands_wilted), moved, rice_jar_food_value(), dinner_need(),
+		wilt_note, clamp_note]
 
 
 ## Moves up to `count` bundles of wild goods from the basket into the rice jar.
 func transfer_wild_to_jar(count: int) -> String:
 	if is_game_over:
 		return _game_over_message()
-	var moved := mini(maxi(0, count), basket_wild_goods)
+	var moved := mini(maxi(0, count), basket.wild_goods)
 	if moved <= 0:
 		return "背篓里没有山货可拨进米缸。"
-	basket_wild_goods -= moved
+	basket.take_wild_goods(moved)
 	rice_jar.deposit_wild_goods(moved)
 	return "把山货 × %d 拨进米缸（米缸现有 %d 份口粮，今晚需 %d 份）。" % [
 		moved, rice_jar_food_value(), dinner_need()]
 
 
 ## Moves up to `count` bundles of wild goods from the rice jar back to the basket.
+## Wild goods do not wilt on the way back. Extra units stay in the jar.
 func transfer_wild_to_basket(count: int) -> String:
 	if is_game_over:
 		return _game_over_message()
-	var moved := rice_jar.withdraw_wild_goods(maxi(0, count))
-	if moved <= 0:
+	if rice_jar.wild_goods <= 0:
 		return "米缸里没有山货可拨回背篓。"
-	basket_wild_goods += moved
-	return "把山货 × %d 从米缸拨回背篓（米缸现有 %d 份口粮，今晚需 %d 份）。" % [
-		moved, rice_jar_food_value(), dinner_need()]
+	if basket.free_slots() <= 0:
+		return _basket_short_message(1)
+	var requested := mini(maxi(0, count), rice_jar.wild_goods)
+	var moved := mini(requested, basket.free_slots())
+	rice_jar.withdraw_wild_goods(moved)
+	basket.add_wild_goods(moved)
+	var clamp_note := ""
+	if moved < requested:
+		clamp_note = "背篓空位不够，其余仍留在米缸。"
+	return "把山货 × %d 从米缸拨回背篓（米缸现有 %d 份口粮，今晚需 %d 份）。%s" % [
+		moved, rice_jar_food_value(), dinner_need(), clamp_note]
 
 
 ## One-action group transfer: moves crops (and wild goods if needed) from the
@@ -442,14 +534,21 @@ func fill_jar_for_dinner() -> String:
 	if deficit <= 0:
 		return "米缸已有 %d 份口粮，够今晚一家%d口吃饱。" % [rice_jar_food_value(), family]
 	var moved_units := 0
-	for crop_index in range(basket.size()):
-		while deficit > 0 and basket[crop_index] > 0:
-			basket[crop_index] -= 1
-			rice_jar.deposit_crop(crop_index, 1)
-			deficit -= config.crops[crop_index].food
+	for crop_index in range(config.crops.size()):
+		var wilted_food := _food_per_unit(crop_index, true)
+		while deficit > 0 and basket.wilted_count(crop_index) > 0:
+			basket.take_wilted(crop_index, 1)
+			rice_jar.deposit_wilted_crop(crop_index, 1)
+			deficit -= wilted_food
 			moved_units += 1
-	while deficit > 0 and basket_wild_goods > 0:
-		basket_wild_goods -= 1
+		var fresh_food := _food_per_unit(crop_index, false)
+		while deficit > 0 and basket.fresh_count(crop_index) > 0:
+			basket.take_fresh(crop_index, 1)
+			rice_jar.deposit_crop(crop_index, 1)
+			deficit -= fresh_food
+			moved_units += 1
+	while deficit > 0 and basket.wild_goods > 0:
+		basket.take_wild_goods(1)
 		rice_jar.deposit_wild_goods(1)
 		deficit -= config.wild_goods_food
 		moved_units += 1
@@ -520,11 +619,41 @@ func _game_over_message() -> String:
 	return "一家已经挨饿散伙，本局结束。按 R 重开。"
 
 
+## Dinner portions one basket or jar unit is worth. Wilted units use the
+## reduced value from config; the view should call this instead of subtracting.
+func _food_per_unit(crop_index: int, wilted: bool) -> int:
+	return RiceJar.unit_food(
+		config.crops[crop_index], wilted, config.wilt_food_penalty, config.wilt_food_min
+	)
+
+
+## Player-facing name. Wilted portions carry the （蔫） suffix.
+func _crop_label(crop: CropType, wilted: bool) -> String:
+	if wilted:
+		return "%s(蔫)" % crop.display_name
+	return crop.display_name
+
+
+## Refusal used when a harvest, a forage or a transfer would exceed the basket.
+## Nothing is spent and nothing is discarded.
+func _basket_short_message(incoming: int) -> String:
+	if incoming > 1:
+		return "背篓空间不足（%d/%d，本次需要 %d 格），请先卖、先吃或先加工。" % [
+			basket.total_units(), basket.capacity, incoming]
+	return "背篓空间不足（%d/%d），请先卖、先吃或先加工。" % [
+		basket.total_units(), basket.capacity]
+
+
 # --- The overnight ---------------------------------------------------------
 
-## One overnight, in the fixed order the story pins: growth, dinner, mood,
-## weather and market, milestones. The day counter and the refill are part of it.
-func _advance_day() -> void:
+## One overnight. Order: new day and stamina, growth, dinner, then basket
+## spoilage, then weather. A dinner that ends the game returns before spoilage
+## and before the new weather. Price recovery is not this story.
+## Returns how many basket portions wilted, or 0 when the night stopped early.
+func _advance_day() -> int:
+	if _settling:
+		return 0
+	_settling = true
 	var closed_day := day
 	day += 1
 	budget.start_new_day()
@@ -532,7 +661,9 @@ func _advance_day() -> void:
 	var food_note := _settle_food(closed_day)
 	if is_game_over:
 		daily_report = "第%d天结算：%s" % [closed_day, food_note]
-		return
+		_settling = false
+		return 0
+	var spoiled := basket.advance_spoilage(config.crops)
 	_roll_day_conditions()
 	var weather_note := "今日下雨（全田自动浇水）" if is_rainy else "今日晴朗"
 	var market_note := ""
@@ -541,9 +672,14 @@ func _advance_day() -> void:
 		for crop_index in hot_crop_indices:
 			names.append(config.crops[crop_index].display_name)
 		market_note = "｜大平镇赶集日！热销(%sx)：" % config.hot_multiplier + "、".join(names)
-	daily_report = "第%d天结算：%s；熟了%d块地。%s%s" % [
-		closed_day, food_note, matured, weather_note, market_note]
+	var spoil_note := ""
+	if spoiled > 0:
+		spoil_note = "；背篓 %d 份速生菜变蔫" % spoiled
+	daily_report = "第%d天结算：%s；熟了%d块地%s。%s%s" % [
+		closed_day, food_note, matured, spoil_note, weather_note, market_note]
 	_check_ending()
+	_settling = false
+	return spoiled
 
 
 ## Grows every planted crop by the watered or dry amount and clears the watering
@@ -566,7 +702,10 @@ func _grow_crops() -> int:
 ## Feeds the family ONLY from the rice jar and moves 安居; returns the dinner
 ## line for the daily report (specifying exact meal and shortfall when short).
 func _settle_food(closed_day: int) -> String:
-	var result := rice_jar.consume_dinner(dinner_need(), config.crops, config.wild_goods_food)
+	var result := rice_jar.consume_dinner(
+		dinner_need(), config.crops, config.wild_goods_food,
+		config.wilt_food_penalty, config.wilt_food_min
+	)
 	var shortfall: int = result["shortfall"]
 	var fed: int = result["fed"]
 	var remaining_food: int = result["remaining_food"]

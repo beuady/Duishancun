@@ -10,17 +10,17 @@
     }
   },
   "crops": [
-    { "id": "hong_taicai", "name": "红苔菜", "days": 2, "seed": 2, "price": 5,  "food": 1, "tier": "速生", "color": "#d14059" },
-    { "id": "suanmiao",    "name": "蒜苗",   "days": 2, "seed": 2, "price": 5,  "food": 1, "tier": "速生", "color": "#73d173" },
-    { "id": "baicai",      "name": "白菜",   "days": 3, "seed": 3, "price": 7,  "food": 2, "tier": "口粮", "color": "#ccf0b8" },
-    { "id": "luobo",       "name": "萝卜",   "days": 3, "seed": 3, "price": 7,  "food": 2, "tier": "口粮", "color": "#f2e6e6" },
-    { "id": "dabiandou",   "name": "大扁豆", "days": 4, "seed": 4, "price": 11, "food": 2, "tier": "均衡", "color": "#947542" },
-    { "id": "xihulu",      "name": "西葫芦", "days": 4, "seed": 4, "price": 11, "food": 2, "tier": "均衡", "color": "#4db852" },
-    { "id": "sijidou",     "name": "四季豆", "days": 4, "seed": 5, "price": 13, "food": 2, "tier": "均衡", "color": "#5cc770" },
-    { "id": "piaogua",     "name": "瓢瓜",   "days": 5, "seed": 6, "price": 16, "food": 2, "tier": "均衡", "color": "#9edb6b" },
-    { "id": "caomi",       "name": "糙米",   "days": 5, "seed": 6, "price": 17, "food": 3, "tier": "主粮", "color": "#e0c257" },
-    { "id": "dasuan",      "name": "大蒜",   "days": 6, "seed": 8, "price": 23, "food": 1, "tier": "高价", "color": "#f5f0d1" },
-    { "id": "nangua",      "name": "南瓜",   "days": 6, "seed": 9, "price": 26, "food": 3, "tier": "高价", "color": "#f58a24" }
+    { "id": "hong_taicai", "name": "红苔菜", "days": 2, "seed": 2, "price": 5,  "food": 1, "tier": "速生", "wilts": true,  "color": "#d14059" },
+    { "id": "suanmiao",    "name": "蒜苗",   "days": 2, "seed": 2, "price": 5,  "food": 1, "tier": "速生", "wilts": true,  "color": "#73d173" },
+    { "id": "baicai",      "name": "白菜",   "days": 3, "seed": 3, "price": 7,  "food": 2, "tier": "口粮", "wilts": false, "color": "#ccf0b8" },
+    { "id": "luobo",       "name": "萝卜",   "days": 3, "seed": 3, "price": 7,  "food": 2, "tier": "口粮", "wilts": false, "color": "#f2e6e6" },
+    { "id": "dabiandou",   "name": "大扁豆", "days": 4, "seed": 4, "price": 11, "food": 2, "tier": "均衡", "wilts": false, "color": "#947542" },
+    { "id": "xihulu",      "name": "西葫芦", "days": 4, "seed": 4, "price": 11, "food": 2, "tier": "均衡", "wilts": false, "color": "#4db852" },
+    { "id": "sijidou",     "name": "四季豆", "days": 4, "seed": 5, "price": 13, "food": 2, "tier": "均衡", "wilts": false, "color": "#5cc770" },
+    { "id": "piaogua",     "name": "瓢瓜",   "days": 5, "seed": 6, "price": 16, "food": 2, "tier": "均衡", "wilts": false, "color": "#9edb6b" },
+    { "id": "caomi",       "name": "糙米",   "days": 5, "seed": 6, "price": 17, "food": 3, "tier": "主粮", "wilts": false, "color": "#e0c257" },
+    { "id": "dasuan",      "name": "大蒜",   "days": 6, "seed": 8, "price": 23, "food": 1, "tier": "高价", "wilts": false, "color": "#f5f0d1" },
+    { "id": "nangua",      "name": "南瓜",   "days": 6, "seed": 9, "price": 26, "food": 3, "tier": "高价", "wilts": false, "color": "#f58a24" }
   ],
   "start": {
     "money": 50,
@@ -39,6 +39,14 @@
     "yield": 2,
     "growth_watered_days": 2,
     "growth_dry_days": 1
+  },
+  "basket": {
+    "capacity": 24,
+    "wilt_shelf_nights": 1,
+    "wilt_price_ratio": 0.5,
+    "wilt_price_min": 1,
+    "wilt_food_penalty": 1,
+    "wilt_food_min": 1
   },
   "house": {
     "stage2_cost": 200,
@@ -67,7 +75,7 @@
     "wild_goods_market_price": 18
   },
   "player": {
-    "speed": 250.0,
+    "speed": 80.0,
     "interact_range": 76.0,
     "spawn": [250, 440]
   },

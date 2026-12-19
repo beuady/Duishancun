@@ -19,6 +19,9 @@ var seed_cost := 0
 var sell_price := 0
 ## Portions one harvested unit feeds at dinner.
 var food := 0
+## True when a portion left in the basket wilts after its shelf nights.
+## 红苔菜 and 蒜苗 are true; every other crop is false. Never inferred.
+var wilts := false
 ## Short label shown while selecting seed (速生, 口粮, 均衡, 主粮, 高价).
 var tier := ""
 ## Colour of the plot marker while this crop grows.
@@ -32,6 +35,11 @@ static func from_dictionary(data: Dictionary) -> CropType:
 	crop.seed_cost = int(data["seed"])
 	crop.sell_price = int(data["price"])
 	crop.food = int(data["food"])
+	assert(
+		data.has("wilts") and data["wilts"] is bool,
+		"CropType %s: wilts must be a bool in data/config.json" % crop.id
+	)
+	crop.wilts = data["wilts"]
 	crop.tier = data["tier"]
 	crop.color = Color.html(data["color"])
 	return crop

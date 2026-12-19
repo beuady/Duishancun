@@ -1,0 +1,69 @@
+map ready: true
+shot 01-spawn err=0
+camera spawn view=[P: (0.000015, 0.0), S: (426.6667, 240.0)] inside=true zoom=(3.0, 3.0)
+farm markers 12 Spawn HouseDoor RiceJar PickleJar HouseUpgradeOrigin FieldWest FieldEast Pond VillageGate Well ExitToMarket ExitToMountain
+anchors 15
+reach Spawn drift=0.0
+reach HouseDoor drift=0.0
+reach RiceJar drift=0.0
+reach PickleJar drift=0.0
+reach HouseUpgradeOrigin drift=0.0
+reach FieldWest drift=0.0
+reach FieldEast drift=0.0
+reach Pond drift=0.0
+reach VillageGate drift=0.0
+reach Well drift=0.0
+reach ExitToMarket drift=0.0
+reach ExitToMountain drift=0.0
+house block y=100.0
+left bound x=5.0
+shot 02-collision err=0
+camera after collision view=[P: (0.000015, 144.0), S: (426.6667, 240.0)] inside=true zoom=(3.0, 3.0)
+plant msg=播下红苔菜（-2文，-1体力）。 crop=0
+yard mode=1
+shot 03-yard-panel err=0
+to jar=把红苔菜 × 1 拨进米缸（米缸现有 5 份口粮，今晚需 4 份）。
+back basket=把红苔菜(蔫) × 1 从米缸拨回背篓（米缸现有 4 份口粮，今晚需 4 份）。拨回后立即变蔫，卖价按半价。 wilted=1
+shot 05-wilt-return err=0
+market scene=res://src/world/maps/map_market.tscn markers=5 Spawn SellPoint StallNorth StallSouth ExitToFarm
+market land (32.0, 264.0) expected (32.0, 264.0) dist 0.0 cooldown=0.350
+camera market view=[P: (0.000015, 144.0), S: (426.6667, 240.0)] inside=true zoom=(3.0, 3.0)
+shot 04-market-entrance err=0
+cooldown hold scene=res://src/world/maps/map_market.tscn cooldown=0.119
+reach market Spawn drift=0.0
+reach market SellPoint drift=0.0
+reach market StallNorth drift=0.0
+reach market StallSouth drift=0.0
+reach market ExitToFarm drift=0.0
+after market portal kept=true before={ "day": 1, "money": 48, "stamina": 11, "basket": 3, "jar": 4, "welfare": 65.0, "plot0": -1 } now={ "day": 1, "money": 48, "stamina": 11, "basket": 3, "jar": 4, "welfare": 65.0, "plot0": -1 }
+shot 04-market-entrance err=0
+sell scene=res://src/world/maps/map_market.tscn zone=market
+market mode=2
+sold msg=卖出红苔菜(蔫) × 1（单价3文），入账 3 文！（变蔫半价） money 48 -> 51
+shot 06-market-sell err=0
+discarded delta=1 children_during=1
+return land (608.0, 264.0) expected (608.0, 264.0) dist 0.0 scene=res://src/world/maps/map_farm_home.tscn children=1
+after locked return kept=true before={ "day": 1, "money": 51, "stamina": 11, "basket": 2, "jar": 4, "welfare": 65.0, "plot0": -1 } now={ "day": 1, "money": 51, "stamina": 11, "basket": 2, "jar": 4, "welfare": 65.0, "plot0": -1 }
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+mountain markers 7 Spawn Summit Forage_Bamboo_01 Forage_Bamboo_02 Forage_DryWood_01 Forage_DryWood_02 ExitToFarm
+mountain land (248.0, 368.0) expected (248.0, 368.0) dist 0.0
+camera mountain view=[P: (34.66667, 160.0), S: (426.6667, 240.0)] inside=true zoom=(3.0, 3.0)
+shot 07-mountain-entrance err=0
+reach mountain Spawn drift=0.0
+reach mountain Summit drift=0.0
+reach mountain Forage_Bamboo_01 drift=0.0
+reach mountain Forage_Bamboo_02 drift=0.0
+reach mountain Forage_DryWood_01 drift=0.0
+reach mountain Forage_DryWood_02 drift=0.0
+reach mountain ExitToFarm drift=0.0
+forage msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！ stamina 11 -> 8 wild 0 -> 1
+shot 08-forage err=0
+portal from res://src/world/maps/map_mountain.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+after mountain return kept=true before={ "day": 1, "money": 51, "stamina": 8, "basket": 3, "jar": 4, "welfare": 65.0, "plot0": -1 } now={ "day": 1, "money": 51, "stamina": 8, "basket": 3, "jar": 4, "welfare": 65.0, "plot0": -1 }
+well msg=从水井挑水，一口气浇透了 1 块田！（-2体力） stamina 8 -> 6 watered=true
+full basket msg=背篓空间不足（24/24），请先卖、先吃或先加工。 units=24/24
+shot 11-basket-full err=0
+overnight msg=第2天到了！体力已回满。背篓里 1 份速生菜变蔫了。 wilted 0 -> 1 day=2
+shot 10-overnight err=0
+missing marker land (312.0, 360.0) spawn (312.0, 360.0) dist 0.0
+shot 09-after-actions err=0

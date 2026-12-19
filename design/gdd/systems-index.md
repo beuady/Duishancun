@@ -12,7 +12,7 @@
 堆山村是一款 2D 田园经营游戏，核心是「一天只有这么多力气」的取舍：种什么、留几份口粮给一家四口、卖哪筐菜，都由玩家决定。机制范围覆盖六个方面：
 
 - **时间与空间**：日程天气（第 3 天起赶集日）、世界地图（农田家园、大平镇菜市场、山上）、移动与互动（WASD + E 键上下文操作）。
-- **体力与过夜**：体力 12 是每日全部预算，T 键只能在自家过夜，过夜时依次结算吃饭、变质、市场回涨、地力变化。这是全作的瓶颈系统。
+- **体力与过夜**：体力 12 是每日全部预算，T 键只能在自家过夜。过夜的最终顺序是：翻天回满 → 生长/休耕 → 晚饭/安居 → 变质 → 回涨 → 天气/赶集 → 胜负。这是全作的瓶颈系统。
 - **农耕与库存**：11 种作物的种植、浇水、收获，连作减产与轮作恢复；背篓有容量上限，速生菜隔天变质；米缸与背篓分开，由玩家分配口粮与卖出的菜。
 - **经济与加工**：大平镇菜市场同一作物卖多会压价、隔天回涨；余粮加工成不易腐烂的腌菜、干菜。
 - **目标与反馈**：攒钱依次升级老瓦房 → 修院（200 文，大娃成婚）→ 两层红砖楼（500 文，二娃成婚）；盖成两层红砖楼且安居 ≥ 80 时达成安居乐业；安居归零则失败重开。HUD 需让压价、米缸、地力状态清晰可见。
@@ -25,18 +25,18 @@
 
 | # | System Name | Category | Priority | Status | Design Doc | Depends On |
 |---|-------------|----------|----------|--------|------------|------------|
-| 1 | 作物与物品数据表 (inferred) | Economy | MVP | Designed | design/gdd/crop-item-data.md | — |
-| 2 | 世界地图与场景切换 (inferred) | Core | MVP | Not Started | — | — |
-| 3 | 日程与天气 (inferred) | Core | MVP | Not Started | — | — |
-| 4 | 移动与互动 | Core | MVP | Not Started | — | 1, 2, 5 |
-| 5 | 体力与过夜结算 | Core | MVP | Implemented | — | 3 |
-| 6 | 农耕与地力 | Gameplay | MVP | Not Started | — | 4, 1, 2, 3, 5 |
-| 7 | 背篓与库存变质 | Economy | MVP | Not Started | — | 1, 3 |
-| 8 | 米缸与安居度 | Economy | MVP | Not Started | — | 7, 5, 3, 1 |
-| 9 | 市场与动态定价 | Economy | MVP | Not Started | — | 7, 4, 2, 3, 1 |
-| 10 | 余粮加工 | Economy | MVP | Not Started | — | 7, 4, 5, 1 |
-| 11 | 家园升级与胜负 | Progression | MVP | Not Started | — | 8, 9 |
-| 12 | HUD 与可读性反馈 (inferred) | UI | MVP | Not Started | — | 3, 5, 6, 7, 8, 9 |
+| 1 | 作物与物品数据表 (inferred) | Economy | MVP | Approved | design/gdd/crop-item-data.md | — |
+| 2 | 世界地图与场景切换 (inferred) | Core | MVP | Approved | design/gdd/world-map.md | — |
+| 3 | 日程与天气 (inferred) | Core | MVP | Approved | design/gdd/calendar-weather.md | — |
+| 4 | 移动与互动 | Core | MVP | Approved | design/gdd/movement-interaction.md | 1, 2, 5 |
+| 5 | 体力与过夜结算 | Core | MVP | Approved | design/gdd/stamina-day-cycle.md | 3 |
+| 6 | 农耕与地力 | Gameplay | MVP | Approved | design/gdd/farming-soil.md | 4, 1, 2, 3, 5 |
+| 7 | 背篓与库存变质 | Economy | MVP | Approved | design/gdd/basket-inventory.md | 1, 3 |
+| 8 | 米缸与安居度 | Economy | MVP | Approved | design/gdd/rice-jar-wellbeing.md | 7, 5, 3, 1 |
+| 9 | 市场与动态定价 | Economy | MVP | Approved | design/gdd/market-pricing.md | 7, 4, 2, 3, 1 |
+| 10 | 余粮加工 | Economy | MVP | Approved | design/gdd/food-processing.md | 7, 4, 5, 1 |
+| 11 | 家园升级与胜负 | Progression | MVP | Approved | design/gdd/homestead-progression.md | 8, 9 |
+| 12 | HUD 与可读性反馈 (inferred) | UI | MVP | Approved | design/gdd/hud-feedback.md | 3, 5, 6, 7, 8, 9 |
 
 ---
 
@@ -132,7 +132,7 @@ Effort 估计：S = 1 次设计会话，M = 2–3 次，L = 4 次及以上。
 
 - **体力与过夜结算 ↔ 农耕与地力 / 米缸与安居度 / 市场与动态定价 / 余粮加工**：过夜结算需要触发这些系统的结算，而这些系统又依赖体力池。
   - **解法**：5 只拥有体力池并发出「过夜」事件，6、7、8、9、11 订阅该事件，依赖方向保持单向。
-  - **待定契约（与已实现代码不一致）**：本索引原拟的过夜顺序为 吃饭（8）→ 变质（7）→ 回涨（9）→ 地力（6）。`story-001` 已记录并实现的顺序为 生长 → 吃饭 → 心情 → 天气/赶集 → 里程碑检查。两者需统一，统一前以 `story-001` 为准。
+  - **已确认契约（2026-12-17）**：顺序为翻天回满 → 生长与休耕（6）→ 晚饭与安居（8）→ 背篓变质（7）→ 市场回涨（9）→ 天气与赶集（3）→ 胜负检查（11）。这是最终顺序，不再回退到旧稿的「吃饭 → 变质 → 回涨 → 地力」。
 
 ---
 
@@ -140,7 +140,7 @@ Effort 估计：S = 1 次设计会话，M = 2–3 次，L = 4 次及以上。
 
 | System | Risk Type | Risk Description | Mitigation |
 |--------|-----------|-----------------|------------|
-| 5 体力与过夜结算 | Design / Technical | 瓶颈系统，被 6 个系统依赖；结算顺序错误会导致玩家感知混乱 | 先定结算顺序契约；原型验证过夜流程 |
+| 5 体力与过夜结算 | Design / Technical | 瓶颈系统，被 6 个系统依赖；结算顺序错误会导致玩家感知混乱 | 7 步顺序已于 2026-12-17 确认；实现时按该契约验证过夜流程 |
 | 8 米缸与安居度 | Design | 拨粮操作过繁（例如每顿饭要点六下）会触发 Brief 的 Kill condition | 设计成组拨粮与一键凑够晚饭的快捷方式；原型测手感 |
 | 9 市场与动态定价 | Design | 压价数值与回涨节奏决定「算计得有意思」还是「烦」 | 早期用无头脚本与试玩验证；保留赶集日 1.6x 作为爽点 |
 | 6 农耕与地力 | Design | 连作减产的强度可能让玩家被迫频繁轮作，失去选择感 | 数值分段调参；用地力可视化降低理解成本 |
@@ -152,10 +152,10 @@ Effort 估计：S = 1 次设计会话，M = 2–3 次，L = 4 次及以上。
 | Metric | Count |
 |--------|-------|
 | Total systems identified | 12 |
-| Design docs started | 1 |
-| Design docs reviewed | 0 |
-| Design docs approved | 0 |
-| MVP systems designed | 1/12 |
+| Design docs started | 12 |
+| Design docs reviewed | 12 |
+| Design docs approved | 12 |
+| MVP systems designed | 12/12 |
 | Vertical Slice systems designed | 0/0 |
 
 ---
@@ -163,7 +163,8 @@ Effort 估计：S = 1 次设计会话，M = 2–3 次，L = 4 次及以上。
 ## Next Steps
 
 - [x] 审阅并确认本系统清单
-- [ ] 按 `production/epics/duishancun/EPIC.md` 的顺序推进 story（即本索引的 Recommended Design Order）
-- [ ] 统一过夜结算顺序（见 Circular Dependencies），并在 `story-001` 中确认
-- [ ] 完成 `story-002`（米缸）后，再推进 `story-003`、`story-004`
+- [x] 12 个 MVP 系统的 GDD 均已写完并通过 solo / minimal 设计审查（2026-12-17）
+- [ ] 按 `production/epics/duishancun/EPIC.md` 的顺序推进尚未实现的 story
+- [x] 主人确认过夜 7 步为最终顺序（2026-12-17，见 `stamina-day-cycle.md`）
+- [x] 主人确认加工品保持基础价 1.5 倍，赶集日不要求高于当日原料价（2026-12-17，见 `food-processing.md`）
 - [ ] 验证高风险系统（5、8、9、6）的数值与手感，再进入后续阶段

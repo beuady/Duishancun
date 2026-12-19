@@ -1,0 +1,122 @@
+# Architecture registry — 堆山村
+# LAYOUT: section key at column 0; entries start "  - <name-key>:" (dash at column 2);
+# fields sit at column 4. status is active, or a quoted superseded_by value.
+# Values containing ": " are quoted.
+
+state_ownership:
+  - state: item_catalog
+    owner: game-config
+    interface: "GameConfig.load_default(); item lookup by id is read-only after load"
+    adr: docs/architecture/adr-0002-state-ownership.md
+    status: active
+  - state: stamina
+    owner: day-budget
+    interface: "DayBudget.try_spend / start_new_day"
+    adr: docs/architecture/adr-0002-state-ownership.md
+    status: active
+  - state: calendar_roll
+    owner: calendar
+    interface: "Calendar.roll_new_day owns day, rain, market day, hot crops, and the RNG"
+    adr: docs/architecture/adr-0005-random-source.md
+    status: active
+  - state: plots
+    owner: farm-field
+    interface: "FarmField holds exactly 15 plots"
+    adr: docs/architecture/adr-0002-state-ownership.md
+    status: active
+  - state: basket
+    owner: basket
+    interface: "Basket is the only container sales and spoilage mutate"
+    adr: docs/architecture/adr-0002-state-ownership.md
+    status: active
+  - state: rice_jar
+    owner: rice-jar
+    interface: "RiceJar.consume_dinner returns the shortfall and does not write welfare"
+    adr: docs/architecture/adr-0002-state-ownership.md
+    status: active
+  - state: household
+    owner: household
+    interface: "Household writes money, family, welfare, house stage, game over, and ending"
+    adr: docs/architecture/adr-0002-state-ownership.md
+    status: active
+  - state: price_ratio
+    owner: market-stall
+    interface: "MarketStall owns ratio_milli and does not draw hot crops"
+    adr: docs/architecture/adr-0002-state-ownership.md
+    status: active
+  - state: panel_mode
+    owner: main
+    interface: "Main.panel_mode is the only input mode"
+    adr: docs/architecture/adr-0004-input-state-machine.md
+    status: active
+  - state: daily_report
+    owner: day-cycle
+    interface: "DayCycle.settle_overnight writes the report string"
+    adr: docs/architecture/adr-0001-overnight-scheduler.md
+    status: active
+
+interfaces:
+  - contract: settle_overnight
+    signature: "DayCycle.settle_overnight() -> String"
+    adr: docs/architecture/adr-0001-overnight-scheduler.md
+    status: active
+  - contract: try_end_day
+    signature: "try_end_day(position) guards the house zone, then calls settle_overnight"
+    adr: docs/architecture/adr-0001-overnight-scheduler.md
+    status: active
+  - contract: map_child_swap
+    signature: "MapRouter.transition_to replaces the map child under Main"
+    adr: docs/architecture/adr-0003-map-merge.md
+    status: active
+  - contract: quote_sale
+    signature: "MarketStall.quote_sale is the only crop-bundle price preview"
+    adr: docs/architecture/adr-0002-state-ownership.md
+    status: active
+
+performance_budgets:
+  - system: day-cycle
+    target_fps: 60
+    budget_ms: 16.6
+    note: "settle_overnight returns inside the calling frame"
+    adr: docs/architecture/adr-0001-overnight-scheduler.md
+    status: active
+
+api_decisions:
+  - purpose: overnight_order
+    choice: "one function calls seven step methods; no overnight signal"
+    adr: docs/architecture/adr-0001-overnight-scheduler.md
+    status: active
+  - purpose: scene_swap
+    choice: "replace the map child; do not change_scene_to_file the main scene"
+    adr: docs/architecture/adr-0003-map-merge.md
+    status: active
+  - purpose: random_source
+    choice: "one RandomNumberGenerator on Calendar; default play calls randomize once"
+    adr: docs/architecture/adr-0005-random-source.md
+    status: active
+
+forbidden_patterns:
+  - pattern: autoload_game_state
+    reason: "A GameState autoload would collapse every writer into one global"
+    adr: docs/architecture/adr-0002-state-ownership.md
+    status: active
+  - pattern: overnight_signal_order
+    reason: "Signal connection order is unverified and cannot encode the 7-step abort"
+    adr: docs/architecture/adr-0001-overnight-scheduler.md
+    status: active
+  - pattern: root_change_scene
+    reason: "Replacing the main scene drops gameplay objects that are not autoloads"
+    adr: docs/architecture/adr-0003-map-merge.md
+    status: active
+  - pattern: plot_count_from_tiles
+    reason: "West and east fields only place the fixed 15 plots"
+    adr: docs/architecture/adr-0003-map-merge.md
+    status: active
+  - pattern: global_rand_for_weather
+    reason: "Rain and hot crops must use Calendar's generator"
+    adr: docs/architecture/adr-0005-random-source.md
+    status: active
+  - pattern: device_id_zero
+    reason: "Godot 4.7 no longer reports mouse and keyboard as device 0"
+    adr: docs/architecture/adr-0004-input-state-machine.md
+    status: active

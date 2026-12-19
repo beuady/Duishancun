@@ -1,12 +1,12 @@
 # Story 003: 库存会变：背篓上限与速生菜变蔫
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Logic
 > **Estimate**: M
-> **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: [set by /dev-story when implementation begins]
+> **Manifest Version**: 2026-12-17
+> **Last Updated**: 2026-12-18
 
 ## Context
 
@@ -34,6 +34,7 @@
 - [ ] 每种作物有保鲜期；速生菜（红苔菜、蒜苗）收获后隔一天变蔫，卖价减半。
 - [ ] 变蔫的菜仍可食用，但食物值按 −1 计（最低 1）。
 - [ ] 米缸里的存粮不腐坏，但也不能卖——这是「留着吃」要付的代价。
+- [ ] `wilts == true` 的作物（红苔菜、蒜苗）拨入米缸时保留到期标记。留在米缸里的那一份不过夜也不腐坏、不能卖。无论是否过了夜，拨回背篓的那一份立即记为 `WILTED`，卖价按变蔫半价。已经是蔫的，拨回仍是蔫。`wilts == false` 的作物、山货和加工品拨回时不变蔫。
 - [ ] 变蔫状态在背篓与 HUD 上可辨认（名称或颜色变化）。
 - [ ] 保鲜计时只在过夜时推进；重开新局时全部清零。
 
@@ -62,17 +63,31 @@
 
 ## Files
 
-*计划中的文件；`/dev-story` 会用实际改动的文件替换本表。*
-
 - `src/inventory/basket.gd`
-
-（`qa.level: minimal` — 不写测试文件）
-
----
+- `src/inventory/basket.gd.uid`
+- `src/world/crop_type.gd`
+- `src/config/game_config.gd`
+- `src/food/rice_jar.gd`
+- `src/market/market_stall.gd`
+- `src/world/farm_world.gd`
+- `src/main/main.gd`
+- `data/config.json`
+- `data/config-notes.md`
 
 ## QA Test Cases
 
-*N/A — no qa-lead specs at this tier; implement against the Acceptance Criteria above*
+来源：`production/qa/qa-plan-sprint-001-2026-12-17.md`。`qa.level: minimal`，不要求自动化测试。手测：
+
+- [ ] 背篓默认上限 24 份。已有 24 份时再收获，动作被拒绝，并提示先卖、先吃或先加工；背篓份数不变。
+- [ ] 速生菜是红苔菜和蒜苗。当天收获后仍是新鲜；过一夜后变蔫，卖价为变蔫前价格的一半。
+- [ ] 保鲜计时挂在这一份库存上，只在过夜时推进。同一天里干等，不变蔫。
+- [ ] 变蔫的菜仍可以吃。食物值按 −1 计，最低为 1。红苔菜和蒜苗基础食物值是 1，变蔫后仍是 1。
+- [ ] 米缸里的存粮过夜后不变蔫，也不能在大平镇卖掉。
+- [ ] 把新鲜红苔菜拨进米缸，当天再拨回背篓：拨回的那一份立即是蔫的，卖价按变蔫半价；还留在米缸里的不过夜也不变坏，也不能卖。已经蔫的拨回仍是蔫。白菜（`wilts == false`）、山货和加工品拨回时不变蔫。
+- [ ] 变蔫状态在背篓和 HUD 上认得出，名称或颜色至少有一处和新鲜菜不同。
+- [ ] 按重开新局后，变蔫状态和保鲜计时全部清零。
+
+其他作物的保鲜天数不要另编。验收标准只规定了速生菜隔一天。
 
 ---
 

@@ -16,7 +16,7 @@ items:
     wilts: true
     tier: 速生
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/farming-soil.md, design/gdd/market-pricing.md, design/gdd/food-processing.md, design/gdd/hud-feedback.md]
   - name: 蒜苗
     id: suanmiao
     seed: 2
@@ -26,7 +26,7 @@ items:
     wilts: true
     tier: 速生
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/farming-soil.md, design/gdd/market-pricing.md, design/gdd/food-processing.md, design/gdd/hud-feedback.md]
   - name: 白菜
     id: baicai
     seed: 3
@@ -36,7 +36,7 @@ items:
     wilts: false
     tier: 口粮
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/farming-soil.md, design/gdd/market-pricing.md, design/gdd/food-processing.md, design/gdd/hud-feedback.md]
   - name: 萝卜
     id: luobo
     seed: 3
@@ -46,7 +46,7 @@ items:
     wilts: false
     tier: 口粮
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/farming-soil.md, design/gdd/market-pricing.md, design/gdd/food-processing.md, design/gdd/hud-feedback.md]
   - name: 大扁豆
     id: dabiandou
     seed: 4
@@ -56,7 +56,7 @@ items:
     wilts: false
     tier: 均衡
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/farming-soil.md, design/gdd/market-pricing.md, design/gdd/food-processing.md, design/gdd/hud-feedback.md]
   - name: 西葫芦
     id: xihulu
     seed: 4
@@ -66,7 +66,7 @@ items:
     wilts: false
     tier: 均衡
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/farming-soil.md, design/gdd/market-pricing.md, design/gdd/food-processing.md, design/gdd/hud-feedback.md]
   - name: 四季豆
     id: sijidou
     seed: 5
@@ -76,7 +76,7 @@ items:
     wilts: false
     tier: 均衡
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/farming-soil.md, design/gdd/market-pricing.md, design/gdd/food-processing.md, design/gdd/hud-feedback.md]
   - name: 瓢瓜
     id: piaogua
     seed: 6
@@ -86,7 +86,7 @@ items:
     wilts: false
     tier: 均衡
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/farming-soil.md, design/gdd/market-pricing.md, design/gdd/food-processing.md, design/gdd/hud-feedback.md]
   - name: 糙米
     id: caomi
     seed: 6
@@ -96,7 +96,7 @@ items:
     wilts: false
     tier: 主粮
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/farming-soil.md, design/gdd/market-pricing.md, design/gdd/food-processing.md, design/gdd/hud-feedback.md]
   - name: 大蒜
     id: dasuan
     seed: 8
@@ -106,7 +106,7 @@ items:
     wilts: false
     tier: 高价
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/farming-soil.md, design/gdd/market-pricing.md, design/gdd/food-processing.md, design/gdd/hud-feedback.md]
   - name: 南瓜
     id: nangua
     seed: 9
@@ -116,7 +116,7 @@ items:
     wilts: false
     tier: 高价
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/farming-soil.md, design/gdd/market-pricing.md, design/gdd/food-processing.md, design/gdd/hud-feedback.md]
   - name: 山货
     id: wild_goods
     seed: 0
@@ -127,7 +127,97 @@ items:
     wilts: false
     tier: 山货
     source: design/gdd/crop-item-data.md
-    referenced_by: []
+    referenced_by: [design/gdd/market-pricing.md, design/gdd/hud-feedback.md]
 
-formulas: []
-constants: []
+formulas:
+  - name: 作物当日单价
+    variables: "base, ratio_milli, hot"
+    expression: "max(1, round(base * ratio_milli / 1000 * (1.6 if hot else 1)))"
+    output: "整数文，最小 1"
+    source: design/gdd/market-pricing.md
+    referenced_by: [design/gdd/basket-inventory.md, design/gdd/hud-feedback.md]
+  - name: 变蔫实付
+    variables: "quoted"
+    expression: "max(1, round(quoted * 0.5))"
+    output: "整数文，最小 1"
+    source: design/gdd/market-pricing.md
+    referenced_by: [design/gdd/basket-inventory.md]
+  - name: 地力产量
+    variables: "fertility, last_crop, crop, rested"
+    expression: "未恢复则肥力先减 1；换种则肥力先加 1；产量在肥力 3 时为 2，否则为 1"
+    output: "1 或 2 份"
+    source: design/gdd/farming-soil.md
+    referenced_by: [design/gdd/hud-feedback.md]
+  - name: 加工品单价
+    variables: "fresh_price, wilted_price"
+    expression: "max(1, round(1.5 * (计价1 + 计价2)))"
+    output: "整数文，最小 1；产出时写死"
+    source: design/gdd/food-processing.md
+    referenced_by: [design/gdd/market-pricing.md, design/gdd/hud-feedback.md]
+  - name: 房屋升级
+    variables: "house_stage, money, welfare, family"
+    expression: "阶段 1 花 200，人口改为 3，安居加 15；阶段 2 花 500，人口改为 2，安居加 20；安居不超过 100"
+    output: "金钱减少，阶段加 1"
+    source: design/gdd/homestead-progression.md
+    referenced_by: [design/gdd/rice-jar-wellbeing.md, design/gdd/hud-feedback.md]
+constants:
+  - name: 压价千分点
+    value: 80
+    source: design/gdd/market-pricing.md
+    referenced_by: [design/gdd/hud-feedback.md]
+  - name: 收购价下限千分点
+    value: 400
+    source: design/gdd/market-pricing.md
+    referenced_by: []
+  - name: 隔夜回涨千分点
+    value: 200
+    source: design/gdd/market-pricing.md
+    referenced_by: []
+  - name: 地力上限
+    value: 3
+    source: design/gdd/farming-soil.md
+    referenced_by: [design/gdd/hud-feedback.md]
+  - name: 地力下限
+    value: 1
+    source: design/gdd/farming-soil.md
+    referenced_by: [design/gdd/hud-feedback.md]
+  - name: 肥力3产量
+    value: 2
+    source: design/gdd/farming-soil.md
+    referenced_by: []
+  - name: 肥力2产量
+    value: 1
+    source: design/gdd/farming-soil.md
+    referenced_by: []
+  - name: 肥力1产量
+    value: 1
+    source: design/gdd/farming-soil.md
+    referenced_by: []
+  - name: 加工体力
+    value: 2
+    source: design/gdd/food-processing.md
+    referenced_by: [design/gdd/stamina-day-cycle.md]
+  - name: 加工原料份数
+    value: 2
+    source: design/gdd/food-processing.md
+    referenced_by: [design/gdd/basket-inventory.md]
+  - name: 加工食物值
+    value: 2
+    source: design/gdd/food-processing.md
+    referenced_by: [design/gdd/rice-jar-wellbeing.md, design/gdd/crop-item-data.md]
+  - name: 加工售价倍率
+    value: 1.5
+    source: design/gdd/food-processing.md
+    referenced_by: [design/gdd/crop-item-data.md]
+  - name: 修院花费
+    value: 200
+    source: design/gdd/homestead-progression.md
+    referenced_by: [design/gdd/hud-feedback.md]
+  - name: 红砖楼花费
+    value: 500
+    source: design/gdd/homestead-progression.md
+    referenced_by: [design/gdd/hud-feedback.md]
+  - name: 安居结局门槛
+    value: 80
+    source: design/gdd/homestead-progression.md
+    referenced_by: [design/gdd/rice-jar-wellbeing.md, design/gdd/hud-feedback.md]
