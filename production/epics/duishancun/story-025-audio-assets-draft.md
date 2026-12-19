@@ -1,7 +1,7 @@
 # Story 025: 声音资产初稿：6 条新作 BGM、共用雨声、底噪与必做短音
 
 > **Epic**: 堆山村
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Polish
 > **Type**: Config/Data
 > **Estimate**: L
@@ -186,3 +186,17 @@
 
 - Depends on: None
 - Unlocks: `production/epics/duishancun/story-026-audio-playback-hooks.md`
+
+## Completion Notes
+**Completed**: 2026-12-19
+**Criteria**: 8/8 passing
+**Deviations**: ADVISORY — 故事 Manifest Version 为 N/A，现行 control-manifest 为 2026-12-17。OGG 文件本身是 Vorbis，16 bit 指 44.1 kHz 母带与解码；短音为 WAV PCM 16 bit。
+**Test Evidence**: production/qa/evidence/audio-bgm/（qa.level minimal 下 Config/Data 测试豁免；资产清单与听文件记录仍在）
+**Reviewed by**: self, no independent review
+**Run result**: N/A — 本故事只交资产文件，播放挂钩留给 story-026；听文件记录在 production/qa/evidence/audio-bgm/listen-log.md。进游戏换曲与 1280×720 听辨留给 story-026 / story-027，本故事不宣称已在游戏里听到。
+
+## Calls beyond the design
+- BGM 用拨弦、箫、暗铺底与轻木鱼新合成（`assets/audio/bgm_*.ogg`） · kept 2026-12-19
+- 雨声循环 16 秒、三张地图底噪循环 18 秒（`assets/audio/amb_*.ogg`） · kept 2026-12-19
+- 复用短音按圣经改名：coin→卖菜、open→开面板、settle→过夜、goal→胜利、tick→关面板 · kept 2026-12-19
+- Godot 导入把 10 条循环的 loop 打开（`assets/audio/*.ogg.import`） · kept 2026-12-19
