@@ -58,4 +58,4 @@ brief 的 6 条 Features：
 | 23 | 12 HUD 与可读性反馈 | 021 没体力时按动作键前就能看见拒绝原因 | Presentation | UI | Complete | N/A |
 | 24 | 2 世界地图与场景切换 | 022 家园北口去堆山只切一次且落地必须是堆山 | Foundation | Integration | Complete | N/A |
 | 25 | 4 移动与互动 | 023 按 R 先出确认弹窗，Enter 重开，Esc 取消 | Core | UI | Complete | N/A |
-| 26 | 4 移动与互动 | 024 确认弹窗打开期间冻结面板键、拨菜、滚轮与卖菜 Enter | Core | Integration | Ready | N/A |
+| 26 | 4 移动与互动 | 024 确认弹窗打开期间冻结面板键、拨菜、滚轮与卖菜 Enter | Core | Integration | Complete | N/A |
