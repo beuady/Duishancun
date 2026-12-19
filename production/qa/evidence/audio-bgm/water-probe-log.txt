@@ -1,0 +1,15 @@
+stream res://assets/audio/sfx_farm_water_01.wav length=0.420 class=AudioStreamWAV
+stream res://assets/audio/sfx_farm_water_02.wav length=0.480 class=AudioStreamWAV
+map ready: true
+opening rainy=false day=1
+plant plot=0 crop=2 watered=false cue=1 last_sfx=plant path=res://assets/audio/sfx_farm_plant_01.wav
+shot water-01-planted-dry err=0 size=1280x720
+mix water-0 music_max=-31.54 sfx_max=-7.09 amb_max=-38.95 master_max=-7.03 sfx_over_music=true sfx_over_amb=true
+record save /Users/lespark/项目/Duishancun/production/qa/evidence/audio-bgm/water-mix-01.wav err=0
+water plot=0 watered=true cue=2 last_sfx=water path=res://assets/audio/sfx_farm_water_01.wav log=["water"]
+shot water-02-success-01 err=0 size=1280x720
+plant plot=1 crop=2 watered=false cue=1 last_sfx=plant path=res://assets/audio/sfx_farm_plant_02.wav
+mix water-1 music_max=-26.48 sfx_max=-6.34 amb_max=-45.76 master_max=-6.37 sfx_over_music=true sfx_over_amb=true
+record save /Users/lespark/项目/Duishancun/production/qa/evidence/audio-bgm/water-mix-02.wav err=0
+water plot=1 watered=true cue=2 last_sfx=water path=res://assets/audio/sfx_farm_water_02.wav log=["water"]
+shot water-03-success-02 err=0 size=1280x720
