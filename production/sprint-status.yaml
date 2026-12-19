@@ -44,3 +44,12 @@ stories:
     estimate_days: 1
     blocker: ""
     completed: "2026-12-19"
+  - id: "021"
+    name: "没体力时按动作键前就能看见拒绝原因"
+    file: "production/epics/duishancun/story-021-stamina-hint-before-action.md"
+    priority: must-have
+    status: done
+    owner: "gameplay-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: "2026-12-19"
