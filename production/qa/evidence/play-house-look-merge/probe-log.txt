@@ -1,0 +1,67 @@
+map ready: true
+viewport (1280.0, 720.0) window (1280, 720)
+PASS viewport is 1280x720
+PASS window is 1280x720
+stand Spawn pos=(120.0, 120.0)
+PASS stage1 house sprite exists
+look stage1 stage=1 tex=res://src/world/maps/Props/Houses/Sprites/house_01.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -24.0)
+PASS stage1 house_stage is 1
+PASS stage1 uses house_01.png
+PASS stage1 modulate is white, not tinted
+PASS stage1 offset is (0.0, -24.0)
+shot 01-stage1-old-tile err=0 size=(1280, 720)
+PASS shot 01-stage1-old-tile is 1280x720
+open yard for upgrade mode=1
+PASS HouseDoor opens yard before stage2
+upgrade2 msg=喜事！大娃成婚了，院子修缮一新，家里剩 3 口人，安居+15。 stage=2 money=800
+PASS upgrade reaches stage 2
+PASS stage2 house sprite exists
+look stage2 stage=2 tex=res://src/world/maps/Props/Houses/Sprites/house_stage2_yard.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -32.0)
+PASS stage2 house_stage is 2
+PASS stage2 uses house_stage2_yard.png
+PASS stage2 modulate is white, not tinted
+PASS stage2 offset is (0.0, -32.0)
+shot 02-stage2-yard err=0 size=(1280, 720)
+PASS shot 02-stage2-yard is 1280x720
+upgrade3 msg=两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；今晚过夜时结算结局。 stage=3 money=300
+PASS upgrade reaches stage 3
+PASS stage3 house sprite exists
+look stage3 stage=3 tex=res://src/world/maps/Props/Houses/Sprites/house_stage3_yard.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -40.0)
+PASS stage3 house_stage is 3
+PASS stage3 uses house_stage3_yard.png
+PASS stage3 modulate is white, not tinted
+PASS stage3 offset is (0.0, -40.0)
+shot 03-stage3-brick err=0 size=(1280, 720)
+PASS shot 03-stage3-brick is 1280x720
+reach HouseDoor drift=0.000 pos=(104.0, 104.0)
+PASS HouseDoor still reachable
+shot 04-brick-housedoor err=0 size=(1280, 720)
+PASS shot 04-brick-housedoor is 1280x720
+reach RiceJar drift=2.041 pos=(72.0, 117.9589)
+PASS RiceJar still reachable
+shot 05-brick-ricejar err=0 size=(1280, 720)
+PASS shot 05-brick-ricejar is 1280x720
+reach PickleJar drift=2.041 pos=(88.0, 117.9589)
+PASS PickleJar still reachable
+shot 06-brick-picklejar err=0 size=(1280, 720)
+PASS shot 06-brick-picklejar is 1280x720
+reach Spawn drift=0.000 pos=(120.0, 120.0)
+PASS Spawn still reachable
+spawn stand covered by 03-stage3-brick, not shot again
+spawn E panel=0 msg=走近农田、堆山、水井、我家或大平镇菜市场再按 E。
+PASS Spawn E does not open yard
+shot 07-spawn-e err=0 size=(1280, 720)
+PASS shot 07-spawn-e is 1280x720
+spawn T day 1 -> 1 msg=只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。
+PASS Spawn T does not overnight
+shot 08-spawn-t err=0 size=(1280, 720)
+PASS shot 08-spawn-t is 1280x720
+HouseDoor E panel=1 zone=house
+PASS HouseDoor E opens yard
+shot 09-housedoor-panel err=0 size=(1280, 720)
+PASS shot 09-housedoor-panel is 1280x720
+HouseDoor T day 1 -> 2 msg=达成「安居乐业」！本局结束，按 R 重开。
+PASS HouseDoor T overnights
+shot 10-housedoor-overnight err=0 size=(1280, 720)
+PASS shot 10-housedoor-overnight is 1280x720
+failed=0
