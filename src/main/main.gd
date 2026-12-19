@@ -47,6 +47,13 @@ const EMPTY_PLOT_TEXT := Color(0.82, 0.76, 0.66)
 const PLAYER_BODY := Color(0.16, 0.30, 0.66)
 const PLAYER_HEAD := Color(0.95, 0.80, 0.65)
 const WATER_DOT := Color(0.35, 0.70, 1.0)
+const CROP_OUTLINE := Color(0.122, 0.094, 0.071)
+const RIPE_MARK := Color(1.0, 0.910, 0.353)
+const JAR_WARN_BAR := Color(0.45, 0.10, 0.08, 0.85)
+const JAR_WARN_STRIPE := Color(1.0, 0.38, 0.25, 1.0)
+const JAR_WARN_EDGE := Color(0.95, 0.42, 0.30, 0.9)
+const JAR_WARN_BADGE := Color(0.910, 0.282, 0.188)
+const JAR_WARN_TEXT := Color(1.0, 0.93, 0.82)
 const HINT_TEXT := Color(0.60, 1.0, 0.65)
 const REPORT_TEXT := Color(0.95, 0.92, 0.72)
 const CONTROLS_TEXT := Color(0.88, 0.88, 0.84)
@@ -69,6 +76,8 @@ var _active_panel := PanelMode.NONE
 var _panel_cursor := 0
 var _market_sell_count := 1
 var _show_opening_hints := false
+## Reset reloads the farm through MapRouter; keep the opening yellow line.
+var _keep_message_on_transition := false
 
 
 func _ready() -> void:
@@ -115,6 +124,7 @@ func _reset() -> void:
 	_panel_cursor = 0
 	_market_sell_count = 1
 	_show_opening_hints = true
+	_keep_message_on_transition = true
 	_show_message("WASD移动 | E互动(院内拨米缸/集市挑菜) | [ ]选种 | T回家过夜 | R重开")
 	if _router != null:
 		_router.force_farm()
@@ -155,11 +165,16 @@ func begin_transition() -> void:
 	if _active_panel == PanelMode.GAME_OVER or _active_panel == PanelMode.ENDING:
 		return
 	_active_panel = PanelMode.TRANSITIONING
+	if not _keep_message_on_transition:
+		_clear_yellow_message()
 
 
 func end_transition() -> void:
 	if _active_panel == PanelMode.TRANSITIONING:
 		_active_panel = PanelMode.NONE
+	if not _keep_message_on_transition:
+		_clear_yellow_message()
+	_keep_message_on_transition = false
 	_sync_outcome_mode()
 	if _router.current_scene_path() == MapRouterScript.SCENE_FARM:
 		_router._apply_house_look(_router.current_map())
@@ -247,7 +262,7 @@ func _trigger_interact() -> void:
 	var zone := _zone_at(position)
 	if zone == "house":
 		_active_panel = PanelMode.YARD
-		_panel_cursor = 0
+		_panel_cursor = _yard_open_cursor()
 		return
 	if zone == "market":
 		_active_panel = PanelMode.MARKET
@@ -310,6 +325,29 @@ func _yard_rows() -> Array[Dictionary]:
 	for prow in processed_rows:
 		rows.append(prow)
 	return rows
+
+
+func _yard_row_basket_count(row: Dictionary) -> int:
+	var kind: String = row["kind"]
+	var crop_index := int(row["crop_index"])
+	if kind == "wild":
+		return _world.basket.wild_goods
+	if kind == "processed":
+		return _world.basket.processed_count(crop_index, int(row["unit_price"]))
+	if row["wilted"]:
+		return _world.basket.wilted_count(crop_index)
+	return _world.basket.fresh_count(crop_index)
+
+
+## First yard row whose basket count is > 0. Empty basket falls back to row 0.
+func _yard_open_cursor() -> int:
+	var rows := _yard_rows()
+	if rows.is_empty():
+		return 0
+	for index in range(rows.size()):
+		if _yard_row_basket_count(rows[index]) > 0:
+			return index
+	return 0
 
 
 func _handle_yard_input(keycode: Key) -> void:
@@ -503,6 +541,11 @@ func _show_message(text: String) -> void:
 	_message_left = MESSAGE_SECONDS
 
 
+func _clear_yellow_message() -> void:
+	_message = ""
+	_message_left = 0.0
+
+
 # --- Drawing ---------------------------------------------------------------
 
 func draw_overlay(canvas: CanvasItem) -> void:
@@ -554,12 +597,7 @@ func _draw_plot(index: int) -> void:
 	_canvas.draw_rect(rect, soil_color)
 	if plot.crop_index >= 0:
 		var crop: CropType = _config.crops[plot.crop_index]
-		var ratio := clampf(float(plot.days) / float(maxi(crop.days, 1)), 0.0, 1.0)
-		_canvas.draw_circle(rect.get_center(), 2.0 + 3.0 * ratio, crop.color)
-		var label := "★" if ratio >= 1.0 else "%d/%d" % [plot.days, crop.days]
-		_canvas.draw_string(_font, rect.position + Vector2(-2, -2), label,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 6,
-			Color.YELLOW if ratio >= 1.0 else Color.WHITE)
+		_draw_plot_crop(rect, crop, plot.days, soil_color)
 		if plot.watered:
 			_canvas.draw_circle(rect.position + Vector2(2, 2), 1.5, WATER_DOT)
 	var fert_label := "1休" if plot.fertility <= 1 else str(plot.fertility)
@@ -567,6 +605,110 @@ func _draw_plot(index: int) -> void:
 	_canvas.draw_string(_font, rect.position + Vector2(1, rect.size.y - 2), fert_label,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 6, fert_color)
 	_canvas.draw_rect(rect, SOIL_EDGE, false, 1.0)
+
+
+## Pixel crop on a planted plot. Empty plots never call this.
+## Stages: days == 0 sprout, 0 < days < crop.days leaves, days >= crop.days ripe.
+func _draw_plot_crop(rect: Rect2, crop: CropType, days: int, soil_color: Color) -> void:
+	if days <= 0:
+		_draw_crop_sprout(rect, crop.color, soil_color)
+	elif days < crop.days:
+		_draw_crop_growing(rect, crop.color)
+	else:
+		_draw_crop_ripe(rect, crop.color)
+
+
+func _plot_pixel(rect: Rect2, x: int, y: int, color: Color) -> void:
+	_canvas.draw_rect(Rect2(rect.position + Vector2(x, y), Vector2.ONE), color)
+
+
+func _stamp_pixels(rect: Rect2, cells: Array[Vector2i], color: Color) -> void:
+	for cell in cells:
+		_plot_pixel(rect, cell.x, cell.y, color)
+
+
+func _outline_pixels(rect: Rect2, cells: Array[Vector2i]) -> void:
+	var filled: Dictionary = {}
+	for cell in cells:
+		filled[cell] = true
+	var seen: Dictionary = {}
+	for cell in cells:
+		for offset in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+			var edge: Vector2i = cell + offset
+			if filled.has(edge) or seen.has(edge):
+				continue
+			seen[edge] = true
+			_plot_pixel(rect, edge.x, edge.y, CROP_OUTLINE)
+
+
+func _draw_crop_sprout(rect: Rect2, crop_color: Color, soil_color: Color) -> void:
+	var ridge := soil_color.darkened(0.15)
+	var sprout := crop_color.lightened(0.10)
+	var ridges: Array[Vector2i] = [
+		Vector2i(4, 8), Vector2i(5, 8), Vector2i(8, 8), Vector2i(9, 8),
+		Vector2i(5, 9), Vector2i(6, 9), Vector2i(7, 9), Vector2i(8, 9),
+	]
+	var buds: Array[Vector2i] = [
+		Vector2i(4, 5), Vector2i(5, 5), Vector2i(8, 5), Vector2i(9, 5),
+		Vector2i(4, 6), Vector2i(5, 6), Vector2i(6, 6), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 6),
+		Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7), Vector2i(8, 7),
+	]
+	var shadow: Array[Vector2i] = [
+		Vector2i(5, 10), Vector2i(6, 10), Vector2i(7, 10), Vector2i(8, 10),
+	]
+	_stamp_pixels(rect, ridges, ridge)
+	_outline_pixels(rect, buds)
+	_stamp_pixels(rect, buds, sprout)
+	_stamp_pixels(rect, shadow, soil_color.darkened(0.35))
+
+
+func _draw_crop_growing(rect: Rect2, crop_color: Color) -> void:
+	var leaf := crop_color
+	var shade := crop_color.darkened(0.28)
+	var leaves: Array[Vector2i] = [
+		Vector2i(5, 2), Vector2i(6, 2), Vector2i(8, 2),
+		Vector2i(4, 3), Vector2i(5, 3), Vector2i(6, 3), Vector2i(7, 3), Vector2i(8, 3), Vector2i(9, 3),
+		Vector2i(3, 4), Vector2i(4, 4), Vector2i(5, 4), Vector2i(6, 4), Vector2i(7, 4), Vector2i(8, 4), Vector2i(9, 4), Vector2i(10, 4),
+		Vector2i(3, 5), Vector2i(4, 5), Vector2i(5, 5), Vector2i(6, 5), Vector2i(7, 5), Vector2i(8, 5), Vector2i(9, 5), Vector2i(10, 5),
+		Vector2i(4, 6), Vector2i(5, 6), Vector2i(6, 6), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 6),
+		Vector2i(4, 7), Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7), Vector2i(8, 7),
+		Vector2i(5, 8), Vector2i(6, 8), Vector2i(7, 8),
+		Vector2i(6, 9),
+	]
+	var darks: Array[Vector2i] = [
+		Vector2i(5, 6), Vector2i(6, 7), Vector2i(7, 6), Vector2i(6, 8),
+	]
+	_outline_pixels(rect, leaves)
+	_stamp_pixels(rect, leaves, leaf)
+	_stamp_pixels(rect, darks, shade)
+
+
+func _draw_crop_ripe(rect: Rect2, crop_color: Color) -> void:
+	var fruit := crop_color
+	var highlight := crop_color.lightened(0.35)
+	var crown: Array[Vector2i] = [
+		Vector2i(5, -1), Vector2i(6, -1), Vector2i(7, -1), Vector2i(8, -1),
+		Vector2i(4, 0), Vector2i(5, 0), Vector2i(6, 0), Vector2i(7, 0), Vector2i(8, 0), Vector2i(9, 0),
+		Vector2i(3, 1), Vector2i(4, 1), Vector2i(5, 1), Vector2i(6, 1), Vector2i(7, 1), Vector2i(8, 1), Vector2i(9, 1), Vector2i(10, 1),
+		Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2), Vector2i(5, 2), Vector2i(6, 2), Vector2i(7, 2), Vector2i(8, 2), Vector2i(9, 2), Vector2i(10, 2), Vector2i(11, 2),
+		Vector2i(2, 3), Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3), Vector2i(6, 3), Vector2i(7, 3), Vector2i(8, 3), Vector2i(9, 3), Vector2i(10, 3), Vector2i(11, 3),
+		Vector2i(2, 4), Vector2i(3, 4), Vector2i(4, 4), Vector2i(5, 4), Vector2i(6, 4), Vector2i(7, 4), Vector2i(8, 4), Vector2i(9, 4), Vector2i(10, 4), Vector2i(11, 4),
+		Vector2i(2, 5), Vector2i(3, 5), Vector2i(4, 5), Vector2i(5, 5), Vector2i(6, 5), Vector2i(7, 5), Vector2i(8, 5), Vector2i(9, 5), Vector2i(10, 5), Vector2i(11, 5),
+		Vector2i(3, 6), Vector2i(4, 6), Vector2i(5, 6), Vector2i(6, 6), Vector2i(7, 6), Vector2i(8, 6), Vector2i(9, 6), Vector2i(10, 6),
+		Vector2i(3, 7), Vector2i(4, 7), Vector2i(5, 7), Vector2i(6, 7), Vector2i(7, 7), Vector2i(8, 7), Vector2i(9, 7), Vector2i(10, 7),
+		Vector2i(4, 8), Vector2i(5, 8), Vector2i(6, 8), Vector2i(7, 8), Vector2i(8, 8), Vector2i(9, 8),
+		Vector2i(5, 9), Vector2i(6, 9), Vector2i(7, 9), Vector2i(8, 9),
+	]
+	var shine: Array[Vector2i] = [
+		Vector2i(6, 3), Vector2i(7, 3), Vector2i(6, 4), Vector2i(7, 4),
+	]
+	_outline_pixels(rect, crown)
+	_stamp_pixels(rect, crown, fruit)
+	_stamp_pixels(rect, shine, highlight)
+	_plot_pixel(rect, 1, 0, RIPE_MARK)
+	_plot_pixel(rect, 12, 0, RIPE_MARK)
+	_plot_pixel(rect, 11, 1, RIPE_MARK)
+	_plot_pixel(rect, 12, 1, RIPE_MARK)
 
 
 func _draw_rain() -> void:
@@ -636,13 +778,13 @@ func _draw_hud() -> void:
 
 	var need := _world.dinner_need()
 	var jar_food := _world.rice_jar_food_value()
-	var jar_status := "够吃" if jar_food >= need else "差%d份！" % (need - jar_food)
-	var jar_text := "米缸（晚饭 %d/%d份 · %s）：%s" % [
-		jar_food, need, jar_status,
-		_format_jar_items()]
-	_canvas.draw_string(_font, Vector2(14, height - 44), jar_text,
-		HORIZONTAL_ALIGNMENT_LEFT, width - 28, 15,
-		JAR_OK_TEXT if jar_food >= need else JAR_SHORT_TEXT)
+	if jar_food >= need:
+		var jar_text := "米缸（晚饭 %d/%d份 · 够吃）：%s" % [
+			jar_food, need, _format_jar_items()]
+		_canvas.draw_string(_font, Vector2(14, height - 44), jar_text,
+			HORIZONTAL_ALIGNMENT_LEFT, width - 28, 15, JAR_OK_TEXT)
+	else:
+		_draw_jar_short_bar(width, height, jar_food, need)
 
 	_canvas.draw_string(_font, Vector2(14, height - 16), CONTROLS_HINT,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, CONTROLS_TEXT)
@@ -657,6 +799,33 @@ func _draw_hud() -> void:
 	if _message_left > 0.0 and _active_panel != PanelMode.GAME_OVER and _active_panel != PanelMode.ENDING:
 		_canvas.draw_string(_font, Vector2(340, height - MESSAGE_BASELINE), _message,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, MESSAGE_FONT_SIZE, Color.YELLOW)
+
+
+## Short-dinner warning stays inside the 96 px bottom HUD. Need comes from dinner_need().
+func _draw_jar_short_bar(width: float, height: float, jar_food: int, need: int) -> void:
+	var shortfall := need - jar_food
+	var loss := int(_config.food_welfare_loss_per_portion) * shortfall
+	var bar := Rect2(10, height - 59, width - 20, 24)
+	_canvas.draw_rect(bar, JAR_WARN_BAR)
+	_canvas.draw_rect(Rect2(bar.position, Vector2(4, bar.size.y)), JAR_WARN_STRIPE)
+	_canvas.draw_rect(bar, JAR_WARN_EDGE, false, 1.0)
+	var badge := "晚饭不够"
+	var badge_size := _font.get_string_size(badge, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
+	var badge_rect := Rect2(18, height - 56, badge_size.x + 8.0, 18)
+	_canvas.draw_rect(badge_rect, JAR_WARN_BADGE)
+	_canvas.draw_string(_font, Vector2(badge_rect.position.x + 4.0, height - 43), badge,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(1.0, 0.96, 0.72))
+	var gap := "差%d份！" % shortfall
+	var detail := "米缸（晚饭 %d/%d份 · %s 今晚会掉%d安居）：%s" % [
+		jar_food, need, gap, loss, _format_jar_items()]
+	var text_x := badge_rect.end.x + 8.0
+	var max_width := width - 14.0 - text_x
+	if _font.get_string_size(detail, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x > max_width:
+		detail = "米缸（晚饭 %d/%d份 · %s 今晚会掉%d安居）" % [jar_food, need, gap, loss]
+	if _font.get_string_size(detail, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x > max_width:
+		detail = "米缸（晚饭 %d/%d份 · %s）" % [jar_food, need, gap]
+	_canvas.draw_string(_font, Vector2(text_x, height - 44), detail,
+		HORIZONTAL_ALIGNMENT_LEFT, max_width, 15, JAR_WARN_TEXT)
 
 
 func _opening_purpose_lines() -> PackedStringArray:
@@ -691,10 +860,13 @@ func _draw_yard_panel() -> void:
 
 	var need := _world.dinner_need()
 	var jar_food := _world.rice_jar_food_value()
-	var status := "已够今晚吃饱" if jar_food >= need else "还差 %d 份口粮（缺1份安居-%d）" % [
-		need - jar_food, int(_config.food_welfare_loss_per_portion)]
-	_canvas.draw_string(_font, Vector2(220, 168),
-		"今晚晚饭需 %d 份口粮 ｜ 米缸现有 %d 份（%s）" % [need, jar_food, status],
+	var jar_line := "今晚晚饭需 %d 份口粮 ｜ 米缸现有 %d 份（已够今晚吃饱）" % [need, jar_food]
+	if jar_food < need:
+		var shortfall := need - jar_food
+		var loss := int(_config.food_welfare_loss_per_portion) * shortfall
+		jar_line = "今晚晚饭需 %d 份口粮 ｜ 米缸现有 %d 份（还差 %d 份，今晚会掉 %d 安居）" % [
+			need, jar_food, shortfall, loss]
+	_canvas.draw_string(_font, Vector2(220, 168), jar_line,
 		HORIZONTAL_ALIGNMENT_LEFT, 840, 16,
 		JAR_OK_TEXT if jar_food >= need else JAR_SHORT_TEXT)
 
