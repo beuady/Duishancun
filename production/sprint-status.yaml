@@ -62,3 +62,12 @@ stories:
     estimate_days: 0.5
     blocker: ""
     completed: "2026-12-19"
+  - id: "023"
+    name: "按 R 先出确认弹窗，Enter 重开，Esc 取消"
+    file: "production/epics/duishancun/story-023-restart-confirm-dialog.md"
+    priority: must-have
+    status: done
+    owner: "gameplay-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: "2026-12-19"

@@ -1,7 +1,7 @@
 # Story 023: 按 R 先出确认弹窗，Enter 重开，Esc 取消
 
 > **Epic**: 堆山村
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Core
 > **Type**: UI
 > **Estimate**: M
@@ -31,15 +31,15 @@
 
 *对着短规格 §3。验收窗口固定 1280×720。确认键写死 `Enter`，取消键写死 `Esc`。弹窗打开期间的 `Q`、拨菜、滚轮、卖菜 `Enter` 冻结由 story-024 收口；本故事须先让确认状态存在，且自由行走时 `E`、`T`、`WASD` 不生效。跑游戏用 `godot-nofocus --path . --windowed --resolution 1280x720`。*
 
-- [ ] **自由行走先确认。** 自由行走时按 `R`，先出现确认弹窗，天数和位置不变。弹窗正文必须能读出两件事：确认会重开本局；取消则继续当前局。必须同时写出 `Enter` 和 `Esc`。建议句：「要重开本局吗？Enter 确认，Esc 取消。」
-- [ ] **Enter 确认重开。** 弹窗打开时按 `Enter`，回到第 1 天家园 `Spawn`。确认后的重开结果与现行 `_reset()` 相同。开局引导按现行再出现。
-- [ ] **Esc 取消。** 弹窗打开时按 `Esc`，弹窗关闭，天数、体力、位置、面板与打开前相同。
-- [ ] **自由行走时玩法键不生效。** 弹窗打开时按 `E`、`T`、`WASD`，不播种、不过夜、不走路、不重开。
-- [ ] **再按 R 不重开。** 弹窗打开时再按 `R`，弹窗保持打开，不重开。
-- [ ] **切图中先确认。** 切图过程中按 `R`，先出确认弹窗，不立刻重开；天数、体力、背篓与按 `R` 前相同。确认后才重开；取消后不重开，本局进度不变。
-- [ ] **失败画面先确认。** 失败画面按 `R` 先出确认；`Esc` 后仍是失败画面；`Enter` 后才重开。
-- [ ] **结局画面先确认。** 结局「安居乐业」画面同样：`R` 打开确认，`Enter` 重开，`Esc` 回到结局画面。
-- [ ] **No regression。** 确认重开后的第 1 天规则、开局引导、晴雨与现行重开一致。`E` 仍是互动键。第一次按 `R` 只出确认，开局行动句不因此再出现。
+- [x] **自由行走先确认。** 自由行走时按 `R`，先出现确认弹窗，天数和位置不变。弹窗正文必须能读出两件事：确认会重开本局；取消则继续当前局。必须同时写出 `Enter` 和 `Esc`。建议句：「要重开本局吗？Enter 确认，Esc 取消。」
+- [x] **Enter 确认重开。** 弹窗打开时按 `Enter`，回到第 1 天家园 `Spawn`。确认后的重开结果与现行 `_reset()` 相同。开局引导按现行再出现。
+- [x] **Esc 取消。** 弹窗打开时按 `Esc`，弹窗关闭，天数、体力、位置、面板与打开前相同。
+- [x] **自由行走时玩法键不生效。** 弹窗打开时按 `E`、`T`、`WASD`，不播种、不过夜、不走路、不重开。
+- [x] **再按 R 不重开。** 弹窗打开时再按 `R`，弹窗保持打开，不重开。
+- [x] **切图中先确认。** 切图过程中按 `R`，先出确认弹窗，不立刻重开；天数、体力、背篓与按 `R` 前相同。确认后才重开；取消后不重开，本局进度不变。
+- [x] **失败画面先确认。** 失败画面按 `R` 先出确认；`Esc` 后仍是失败画面；`Enter` 后才重开。
+- [x] **结局画面先确认。** 结局「安居乐业」画面同样：`R` 打开确认，`Enter` 重开，`Esc` 回到结局画面。
+- [x] **No regression。** 确认重开后的第 1 天规则、开局引导、晴雨与现行重开一致。`E` 仍是互动键。第一次按 `R` 只出确认，开局行动句不因此再出现。
 
 ---
 
@@ -108,7 +108,7 @@
 - 至少覆盖：自由行走按 `R` 后的确认弹窗（能读出 `Enter` 与 `Esc`）；`Enter` 后第 1 天家园 `Spawn`；`Esc` 后本局不变；切图中按 `R` 先确认；失败画面 `R` / `Esc` / `Enter`；结局画面同样三步。
 - 跑游戏：`godot-nofocus --path . --windowed --resolution 1280x720`。不要改 `/Applications/Godot.app`。
 
-**Status**: [x] Captured — `production/qa/evidence/ux-feel/`（实机 1280×720；`023-evidence.md`、`023-probe-log.txt`、`023-01` 至 `023-06`、`023-08`、`023-09`）。本轮不跑 `/story-done`。
+**Status**: [x] Verified — `production/qa/evidence/ux-feel/`（实机 1280×720；`023-evidence.md`、`023-probe-log.txt`、`023-01` 至 `023-06`、`023-08`、`023-09`）。
 
 ---
 
@@ -116,3 +116,17 @@
 
 - Depends on: None
 - Unlocks: `production/epics/duishancun/story-024-restart-confirm-freeze.md`
+
+## Completion Notes
+**Completed**: 2026-12-19
+**Criteria**: 9/9 passing
+**Deviations**: None
+**Test Evidence**: `production/qa/evidence/ux-feel/` ；探针日志 `production/qa/evidence/ux-feel/023-probe-log.txt`。`qa.level: minimal` 豁免测试文件；1280×720 截图仍保留。8 张 PNG 均为 1280×720。无 stamp，证据是否旧于代码无法从收据判断。失败与结局按 Enter 后的重开画面与 `023-03` 同态，探针已记录，未重复截图。
+**Reviewed by**: self, no independent review
+**Run result**: OBSERVED — 实机 1280×720。自由行走按 `R` 出现确认弹窗，正文「要重开本局吗？Enter 确认，Esc 取消。」`Esc` 后弹窗关闭，人仍在原处，天数体力不变，`E` 仍能写出播种提示。`Enter` 后回到第 1 天家园 `Spawn`，开局行动句再出现。切图后确认仍开着，人在堆山，没有重开。失败和结局画面按 `R` 先出确认，`Esc` 后仍停在原画面。失败与结局按 `Enter` 后回到第 1 天家园 `Spawn`。
+
+## Calls beyond the design
+- 确认弹窗用独立开关记住打开前模式（`src/main/main.gd` `_confirm_restart` / `_confirm_return_mode`） · kept 2026-12-19
+- 失败/胜利面板底句改成「按 R 先确认。Enter 重开本局，Esc 取消。」（`src/main/main.gd`） · kept 2026-12-19
+- 底栏「R重开」改成「R先确认」（`src/main/main.gd` `CONTROLS_HINT`） · kept 2026-12-19
+- 确认弹窗画成屏幕中央深色底、金色描边（`src/main/main.gd` `_draw_restart_confirm`） · kept 2026-12-19
