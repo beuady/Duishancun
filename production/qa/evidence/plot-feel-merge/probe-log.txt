@@ -1,0 +1,62 @@
+launch: godot-nofocus --path . --windowed --resolution 1280x720 -- --plot-feel-merge-probe
+engine=4.7.2-stable (official) current_scene=Main:<Node2D#31557944778>
+PASS map ready with 15 plots
+viewport (1280.0, 720.0) window (1280, 720) zoom (3.0, 3.0)
+PASS viewport is 1280x720
+PASS window is 1280x720
+PASS zoom is 3
+PASS current_scene is Main
+spawn pos=(120.0, 120.0) near=-1 opening=true first_plant=false empty=15 ridges=15 hint='' msg=''
+PASS spawn has no near plot
+PASS spawn still shows opening action
+PASS spawn has 15 empty plots
+PASS spawn 15 empty plots have shallow ridges
+PASS spawn has no plant hint
+PASS spawn has no T overnight line
+spawn plots on screen=15
+PASS spawn shows all 15 plots
+shot 01-spawn err=0 size=(1280, 720) hash=2fe86268e0eb
+PASS shot 01-spawn saved
+PASS shot 01-spawn is 1280x720
+near pos=(104.0, 168.0) plot=(104.0, 168.0) dist=0.000 near=0 opening=false hint='按 E 播种 白菜（3文，-1体力，3天熟｜肥力3）'
+PASS stood on an empty plot
+PASS near distance under 32
+PASS near plot hides opening action
+PASS near plot shows plant hint
+shot 02-near-plot err=0 size=(1280, 720) hash=46155afac230
+PASS shot 02-near-plot saved
+PASS shot 02-near-plot is 1280x720
+plant plot=0 crop=2 days=0 watered=false msg='播下白菜（-3文，-1体力）。'
+PASS watched plot planted
+water plot=0 crop=2 days=0 watered=true msg='浇了水（-1体力），长势更好。' opening=false first_plant=true hint='白菜 生长中（已浇水 0/3天｜肥力3）'
+PASS watched plot watered
+PASS watched plot still just planted
+PASS opening stays hidden after plant
+PASS still beside planted plot
+PASS planted plot shows water dot
+shot 03-after-plant-water err=0 size=(1280, 720) hash=31aab78c3886
+PASS shot 03-after-plant-water saved
+PASS shot 03-after-plant-water is 1280x720
+after plant walk spawn opening=false first_plant=true near=-1
+PASS opening does not return after walking away
+PASS first plant latched
+overnight 1 -> 2 zone=house msg='第2天到了！体力已回满。' jar=0
+PASS overnight advanced day
+day2 plot=0 days=2 watered=true
+overnight 2 -> 3 zone=house msg='第3天到了！体力已回满。' jar=0
+PASS overnight advanced day
+day3 plot=0 days=3 crop=2
+ripe=true days=3/3 marks=8 hint='按 E 收获 白菜（肥力→3，可得2份，进背篓）' opening=false
+PASS watched plot is ripe
+PASS ripe plot shows top-corner harvest marks
+PASS ripe plot shows harvest hint
+PASS opening stays hidden on ripe day
+shot 04-ripe-marks err=0 size=(1280, 720) hash=ef9440d82b8c
+PASS shot 04-ripe-marks saved
+PASS shot 04-ripe-marks is 1280x720
+south stand pos=(168.0, 232.0) near=8 hud_top=624.0 6:bottom=384.0 clear=true 7:bottom=384.0 clear=true 8:bottom=384.0 clear=true 13:bottom=384.0 clear=true 14:bottom=384.0 clear=true
+PASS south row tiles sit above bottom HUD
+shot 05-south-row err=0 size=(1280, 720) hash=23f251428be4
+PASS shot 05-south-row saved
+PASS shot 05-south-row is 1280x720
+unique_shots=5 failed=false
