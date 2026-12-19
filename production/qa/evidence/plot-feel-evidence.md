@@ -30,6 +30,26 @@
 | 玩法 AC-13 / 视觉 AC-P14 / AC-P16 | 每块可见地左下肥力数字完整；`1休` 不被盖住；已浇未成熟地仍有蓝点；湿土不得被判成地累或休耕 | PASS | 各图可见地数字完整；`04` 的 `1休` 完整；`02` 浇水地左上有蓝点，土略深但仍是肥力 3 深褐，没有裂纹 |
 | 视觉 AC-P21 | 新的地累截图不得再像 `story-005-soil/02`、`03` 那样，收完后主要只靠地角数字区分累不累 | PASS | `03`、`04` 上地累地靠浅土和裂纹即可与肥力 3 分开，不再只靠数字 |
 
+## 独立实机核对
+
+实现代理截图与 PASS 结论未直接采用。独立核对在 Godot 4.7.2、视口 1280×720、zoom 3 下重跑开局、浇水、连作到肥力 2 / 1、换种回到 3，并打开上表五张图与旧对照图 `story-005-soil/02`、`03`。开局实机帧与 `01-opening-empty-ridges.png` 一致；其余状态与现有合格截图同态，故复用原图，未重拍。
+
+| AC | 独立核对 | 用图 |
+|---|---|---|
+| 玩法 AC-1 | 通过 | `01-opening-empty-ridges.png` |
+| 视觉 AC-P1 | 通过 | `01-opening-empty-ridges.png` |
+| 玩法 AC-8 | 通过 | `03-monocrop-fertility-2.png`、`04-monocrop-fertility-1.png` |
+| 视觉 AC-P7 / AC-P12 | 通过 | `03-monocrop-fertility-2.png`、`04-monocrop-fertility-1.png` |
+| 玩法 AC-12 | 通过 | `05-rotation-back-to-3.png` |
+| 玩法 AC-13 / 视觉 AC-P14 / AC-P16 | 通过 | `01`–`05`，浇水见 `02-watered-sprout-blue-dot.png`，`1休` 见 `04` |
+| 视觉 AC-P21 | 通过 | `03`、`04` 对照 `story-005-soil/02`、`03` |
+
+## 签核
+
+- [x] Approved — 玩法 AC-1 / AC-8 / AC-12 / AC-13 与视觉 AC-P1 / AC-P7 / AC-P12 / AC-P14 / AC-P16 / AC-P21
+
+签核人：独立实机核对　日期：2026-12-19
+
 ## 未纳入本故事判定
 
 - 刚收完残茬、还没歇成淡茬、休耕草芽：story 012

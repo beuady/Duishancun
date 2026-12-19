@@ -1,7 +1,7 @@
 # Story 011: 先补地：空地浅垄与地累留在地上
 
 > **Epic**: 堆山村
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Presentation
 > **Type**: Visual/Feel
 > **Estimate**: M
@@ -31,13 +31,13 @@
 
 *读法对着玩法规格第 4 节；画法对着视觉规格第 4 节。验收分辨率 1280×720，zoom 3。旧图只作对照，不能当通过证据。*
 
-- [ ] 玩法 AC-1：新开一局、能看见西田时，15 块都无作物，地角肥力 `3`，没有刚收完痕迹，也没有「空着、还没歇成」痕迹。
-- [ ] 视觉 AC-P1：开局 15 块空地都是深褐土 + 3 条浅垄 + 左下 `3`，没有嫩芽、残茬、淡茬、草芽、蓝点、黄标。
-- [ ] 玩法 AC-8：同一块地连作白菜，第二次收获后肥力变为 2。黄字消失后截图：不读地角数字也能看出该地累了，并与肥力 3 的地分得开；地角数字为 `2`。再连作到肥力 1 后，地角为 `1` 且有「休」。精确是 2 还是 1 仍读数字。
-- [ ] 视觉 AC-P7 / AC-P12：肥力 2 或 1 的地比肥力 3 更浅，并有裂纹；不读数字也能看出比肥力 3 累。肥力 2 数字为 `2`；肥力 1 数字为 `1休`。肥力 1 可以画得更重，但不替代数字和「休」。
-- [ ] 玩法 AC-12：肥力 2 时改收另一种并成功收获：肥力回到 3，地上地累样子撤掉，地角回到 `3`。
-- [ ] 玩法 AC-13 / 视觉 AC-P14 / AC-P16：每块可见地左下肥力数字完整；`1休` 不被盖住。已浇水的未成熟地仍有蓝点；湿土不得被判成地累或休耕。
-- [ ] 视觉 AC-P21：新的地累截图不得再像 `story-005-soil/02`、`03` 那样，收完后的地主要只靠地角数字区分累不累。
+- [x] 玩法 AC-1：新开一局、能看见西田时，15 块都无作物，地角肥力 `3`，没有刚收完痕迹，也没有「空着、还没歇成」痕迹。
+- [x] 视觉 AC-P1：开局 15 块空地都是深褐土 + 3 条浅垄 + 左下 `3`，没有嫩芽、残茬、淡茬、草芽、蓝点、黄标。
+- [x] 玩法 AC-8：同一块地连作白菜，第二次收获后肥力变为 2。黄字消失后截图：不读地角数字也能看出该地累了，并与肥力 3 的地分得开；地角数字为 `2`。再连作到肥力 1 后，地角为 `1` 且有「休」。精确是 2 还是 1 仍读数字。
+- [x] 视觉 AC-P7 / AC-P12：肥力 2 或 1 的地比肥力 3 更浅，并有裂纹；不读数字也能看出比肥力 3 累。肥力 2 数字为 `2`；肥力 1 数字为 `1休`。肥力 1 可以画得更重，但不替代数字和「休」。
+- [x] 玩法 AC-12：肥力 2 时改收另一种并成功收获：肥力回到 3，地上地累样子撤掉，地角回到 `3`。
+- [x] 玩法 AC-13 / 视觉 AC-P14 / AC-P16：每块可见地左下肥力数字完整；`1休` 不被盖住。已浇水的未成熟地仍有蓝点；湿土不得被判成地累或休耕。
+- [x] 视觉 AC-P21：新的地累截图不得再像 `story-005-soil/02`、`03` 那样，收完后的地主要只靠地角数字区分累不累。
 
 ---
 
@@ -89,7 +89,7 @@
 - Visual/Feel: a retained screenshot in `production/qa/evidence/plot-feel/` + sign-off in `production/qa/evidence/plot-feel-evidence.md`
 - `qa.level: minimal` 测试豁免；1280×720 截图不豁免
 
-**Status**: [x] Created — `production/qa/evidence/plot-feel/` + `production/qa/evidence/plot-feel-evidence.md`
+**Status**: [x] Verified — `production/qa/evidence/plot-feel/` + `production/qa/evidence/plot-feel-evidence.md`
 
 ---
 
@@ -97,3 +97,15 @@
 
 - Depends on: `production/epics/duishancun/story-005-soil.md`, `production/epics/duishancun/story-007-map-farm-home.md`
 - Unlocks: `production/epics/duishancun/story-012-plot-days.md`, `production/epics/duishancun/story-013-plot-overlay.md`
+
+---
+
+## Completion Notes
+**Completed**: 2026-12-19
+**Criteria**: 7/7 passing
+**Deviations**: None
+**Test Evidence**: `production/qa/evidence/plot-feel/` + `production/qa/evidence/plot-feel-evidence.md`（独立实机核对 Godot 4.7.2，1280×720，zoom 3）
+**Reviewed by**: 独立实机核对
+
+## Calls beyond the design
+- none beyond the design
