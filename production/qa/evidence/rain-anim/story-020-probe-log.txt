@@ -1,0 +1,79 @@
+ready=true day=1 rainy=false
+shot 01-clear-day1 err=0 size=1280x720
+clear hud day=1 rainy=false opening=true audio_buses=1
+runtime rain_chance set to 1.0; config.json untouched
+after overnight day=2 rainy=true msg=第2天到了！体力已回满。 opening=true report=第1天结算：第1天晚饭一家4口吃饱（米缸余0份口粮，安居+4）；熟了0块地。今日下雨（全田自动浇水）
+shot 05-rain-layers-opening err=0 size=1280x720
+opening far=72 near=40 on=91 left=0 right=5 min_top=54.1 max_bottom=622.8
+scatter far n=72 same_gap=false same_y=false gap_min=7.45 gap_max=39.38
+scatter near n=40 same_gap=false same_y=false gap_min=17.68 gap_max=63.70
+watch t=0.00 right=5 left_mid=4 right_mid=0 min_top=54.1 max_bottom=622.8
+watch t=0.25 right=3 left_mid=3 right_mid=0 min_top=68.9 max_bottom=616.9
+watch t=0.50 right=3 left_mid=3 right_mid=0 min_top=65.1 max_bottom=623.1
+watch t=0.75 right=2 left_mid=3 right_mid=0 min_top=55.6 max_bottom=617.6
+watch t=1.00 right=3 left_mid=3 right_mid=0 min_top=54.5 max_bottom=610.5
+watch t=1.25 right=2 left_mid=4 right_mid=0 min_top=56.5 max_bottom=623.7
+watch t=1.50 right=1 left_mid=4 right_mid=0 min_top=76.2 max_bottom=616.5
+watch t=1.75 right=0 left_mid=3 right_mid=0 min_top=57.7 max_bottom=623.7
+watch t=2.00 right=0 left_mid=4 right_mid=0 min_top=65.4 max_bottom=615.8
+watch t=2.25 right=0 left_mid=4 right_mid=0 min_top=54.1 max_bottom=620.1
+watch t=2.50 right=0 left_mid=3 right_mid=0 min_top=63.9 max_bottom=620.4
+watch t=2.75 right=1 left_mid=2 right_mid=0 min_top=72.8 max_bottom=622.6
+watch t=3.00 right=4 left_mid=2 right_mid=0 min_top=58.0 max_bottom=620.0
+watch t=3.25 right=5 left_mid=2 right_mid=0 min_top=82.0 max_bottom=609.5
+watch t=3.50 right=4 left_mid=3 right_mid=0 min_top=55.2 max_bottom=619.2
+watch t=3.75 right=3 left_mid=3 right_mid=0 min_top=54.1 max_bottom=619.3
+watch t=4.00 right=3 left_mid=3 right_mid=0 min_top=57.4 max_bottom=621.7
+watch t=4.25 right=2 left_mid=3 right_mid=0 min_top=55.1 max_bottom=622.0
+watch t=4.50 right=1 left_mid=3 right_mid=0 min_top=59.3 max_bottom=609.3
+watch t=4.75 right=2 left_mid=2 right_mid=0 min_top=57.3 max_bottom=613.3
+watch t=5.00 right=1 left_mid=3 right_mid=0 min_top=60.6 max_bottom=622.6
+watch t=5.25 right=1 left_mid=4 right_mid=0 min_top=56.8 max_bottom=618.8
+watch t=5.50 right=0 left_mid=3 right_mid=0 min_top=61.0 max_bottom=613.0
+watch t=5.75 right=1 left_mid=3 right_mid=0 min_top=54.0 max_bottom=622.0
+watch t=6.00 right=3 left_mid=4 right_mid=0 min_top=54.6 max_bottom=623.3
+watch t=6.25 right=7 left_mid=3 right_mid=0 min_top=57.2 max_bottom=605.2
+watch t=6.50 right=7 left_mid=2 right_mid=0 min_top=55.9 max_bottom=623.9
+watch t=6.75 right=5 left_mid=2 right_mid=0 min_top=55.4 max_bottom=619.4
+watch t=7.00 right=3 left_mid=3 right_mid=0 min_top=67.7 max_bottom=611.7
+watch t=7.25 right=2 left_mid=3 right_mid=0 min_top=65.8 max_bottom=621.8
+watch t=7.50 right=2 left_mid=4 right_mid=0 min_top=63.6 max_bottom=603.9
+watch t=7.75 right=1 left_mid=4 right_mid=0 min_top=56.0 max_bottom=621.7
+watch t=8.00 right=3 left_mid=4 right_mid=0 min_top=56.4 max_bottom=622.4
+fill summary min_right=0 max_right_empty_s=1.00 right_mid_hits=0 left_mid_hits=103
+shot 06-rain-burst-00 err=0 size=1280x720
+burst-00 far=72 near=40 on=104 left=7 right=3 min_top=74.0 max_bottom=622.0
+shot 06-rain-burst-01 err=0 size=1280x720
+burst-01 far=72 near=40 on=103 left=8 right=1 min_top=55.4 max_bottom=623.8
+shot 06-rain-burst-02 err=0 size=1280x720
+burst-02 far=72 near=40 on=104 left=7 right=1 min_top=61.4 max_bottom=607.7
+shot 06-rain-burst-03 err=0 size=1280x720
+burst-03 far=72 near=40 on=104 left=7 right=2 min_top=57.1 max_bottom=622.1
+shot 06-rain-burst-04 err=0 size=1280x720
+burst-04 far=72 near=40 on=103 left=8 right=2 min_top=63.7 max_bottom=608.4
+wrap near-bottom count=1
+shot 07-rain-after-wrap err=0 size=1280x720
+after-wrap far=72 near=40 on=103 left=8 right=1 min_top=62.3 max_bottom=621.6
+shot 08-rain-later-fill err=0 size=1280x720
+later-fill far=72 near=40 on=106 left=6 right=1 min_top=54.5 max_bottom=618.5
+rain plant msg=播下白菜（-3文，-1体力）。 crop=2 watered=true keys=true hint_zone=plot
+shot 09-rain-planted-hint err=0 size=1280x720
+planted far=72 near=40 on=106 left=6 right=1 min_top=55.5 max_bottom=605.5
+yard mode=1 rainy=true
+shot 10-rain-yard-panel err=0 size=1280x720
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMarket now res://src/world/maps/map_market.tscn
+shot 11-rain-market err=0 size=1280x720
+market scene=res://src/world/maps/map_market.tscn rainy=true day=2
+market far=72 near=40 on=106 left=6 right=1 min_top=69.5 max_bottom=622.1
+market panel=2 rainy=true
+shot 12-rain-market-panel err=0 size=1280x720
+portal from res://src/world/maps/map_market.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+shot 13-rain-mountain err=0 size=1280x720
+mountain scene=res://src/world/maps/map_mountain.tscn rainy=true day=2
+mountain far=72 near=40 on=105 left=7 right=1 min_top=63.9 max_bottom=613.9
+portal from res://src/world/maps/map_mountain.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+day3 day=3 rainy=true watered4=true crop4=2
+day3 plant watered5=true crop5=2 msg=播下白菜（-3文，-1体力）。
+audio buses=1 players=0
+config rain_chance file check skipped; runtime=1.0

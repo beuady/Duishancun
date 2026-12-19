@@ -1,7 +1,7 @@
 # Story 020: 远近两层、打散可读与三张地图同一套雨
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Presentation
 > **Type**: Visual/Feel
 > **Estimate**: S
@@ -100,7 +100,7 @@
 - `qa.level: minimal` 测试豁免；1280×720 截图不豁免。
 - 验收可临时调高 `weather.rain_chance` 后过夜，验收完改回。
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created — `production/qa/evidence/rain-anim/`（story 020 截图与 `story-020-evidence.md`；未跑 `/story-done`）
 
 ---
 
