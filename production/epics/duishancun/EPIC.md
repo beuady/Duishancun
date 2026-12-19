@@ -55,3 +55,6 @@ brief 的 6 条 Features：
 | 20 | 4 移动与互动 | 018 市场长按停调、换行复位与卖出键回归 | Core | Integration | Complete | N/A |
 | 21 | 12 HUD 与可读性反馈 | 019 雨丝在可玩带内斜向下落并循环接回 | Presentation | Visual/Feel | Complete | N/A |
 | 22 | 12 HUD 与可读性反馈 | 020 远近两层、打散可读与三张地图同一套雨 | Presentation | Visual/Feel | Complete | N/A |
+| 23 | 音效与背景音乐 | 025 声音资产初稿：6 条新作 BGM、共用雨声、底噪与必做短音 | Polish | Config/Data | Ready | N/A |
+| 24 | 音效与背景音乐 | 026 播放挂钩：分地图晴雨 BGM、雨声底噪与必做短音 | Polish | Integration | Ready | N/A |
+| 25 | 音效与背景音乐 | 027 听辨验收：混音让路、画面兜底与规格全文收口 | Polish | Visual/Feel | Ready | N/A |
