@@ -1,11 +1,11 @@
 # Story 016: 引导收起、分步露出与红砖楼短句
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Presentation
 > **Type**: Integration
 > **Estimate**: M
-> **Manifest Version**: N/A (minimal — no control manifest)
+> **Manifest Version**: 2026-12-17
 > **Last Updated**: 2026-12-19
 
 ## Context
@@ -76,15 +76,7 @@
 
 ## Files
 
-*计划改动；`/dev-story` 换成实际列表。`qa.level: minimal` 不写测试文件。*
-
 - `src/main/main.gd`
-- `src/world/player.gd`
-- `src/world/plot_overlay.gd`
-- 可选：`src/main/opening_guidance.gd`
-- `src/world/farm_world.gd`（只读查询地块是否已播种、`nearest_plot_index`；不改判定）
-
----
 
 ## QA Test Cases
 

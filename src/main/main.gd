@@ -23,6 +23,11 @@ const OPENING_ACTION_PAD_X := 8.0
 const OPENING_ACTION_PAD_Y := 4.0
 const OPENING_ACTION_COLOR := Color("#fff6d8")
 const OPENING_ACTION_BORDER := Color("#f0c14a")
+## Long-term goal line. Shown after the first overnight or the first yard panel, whichever comes first.
+const BRICK_GOAL_LINE := "攒钱把老瓦房盖成红砖楼"
+const BRICK_GOAL_FONT := 13
+const BRICK_GOAL_TOP := 58.0
+const BRICK_GOAL_RIGHT := 1264.0
 ## Opening focus: west-north plots (6, 10) and (8, 10) are FieldWest Plot00 / Plot01.
 const OPENING_FOCUS_PLOT_INDICES: Array[int] = [0, 1]
 const OPENING_FOCUS_GOLD := Color("#f0c14a")
@@ -126,6 +131,10 @@ var _active_panel := PanelMode.NONE
 var _panel_cursor := 0
 var _market_sell_count := 1
 var _show_opening_action := false
+## Latched after the first successful plant this run. Harvesting does not clear it.
+var _opening_first_plant_done := false
+## Latched when 「盖成红砖楼」 first appears. Closing the yard panel does not hide it.
+var _brick_goal_shown := false
 ## Reset reloads the farm through MapRouter; keep a live short message if one is up.
 var _keep_message_on_transition := false
 
@@ -174,6 +183,8 @@ func _reset() -> void:
 	_panel_cursor = 0
 	_market_sell_count = 1
 	_show_opening_action = true
+	_opening_first_plant_done = false
+	_brick_goal_shown = false
 	_keep_message_on_transition = false
 	_clear_yellow_message()
 	if _router != null:
@@ -183,6 +194,28 @@ func _reset() -> void:
 ## Ends the opening action line. Walk, seed change, Spawn E and Spawn T do not call this.
 func dismiss_opening_hints() -> void:
 	_show_opening_action = false
+
+
+## Near a plot or the first plant ends opening guidance for this run.
+## Walking away, swapping maps and overnight do not bring it back. R does.
+func _sync_opening_progress() -> void:
+	if _world == null:
+		return
+	if not _opening_first_plant_done:
+		for plot in _world.plots:
+			if plot.crop_index >= 0:
+				_opening_first_plant_done = true
+				break
+	if _opening_first_plant_done:
+		_show_opening_action = false
+		return
+	if _show_opening_action and _world.nearest_plot_index(_player_position()) >= 0:
+		_show_opening_action = false
+
+
+## First overnight or first yard panel, whichever comes first, reveals the brick-house line.
+func _reveal_brick_goal() -> void:
+	_brick_goal_shown = true
 
 
 ## New game and R both start on 白菜, which does not wilt. Days, seed price,
@@ -196,6 +229,7 @@ func _default_crop_index() -> int:
 
 
 func _process(delta: float) -> void:
+	_sync_opening_progress()
 	if _message_left > 0.0:
 		_message_left -= delta
 
@@ -287,8 +321,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_E, KEY_SPACE:
 				_trigger_interact()
 			KEY_T:
-				_show_message(_world.try_end_day(_zone_at(_player_position()) == "house"))
-				_sync_outcome_mode()
+				_try_overnight()
 			KEY_BRACKETLEFT:
 				_cycle_crop(-1)
 			KEY_BRACKETRIGHT:
@@ -312,6 +345,7 @@ func _trigger_interact() -> void:
 	if zone == "house":
 		_active_panel = PanelMode.YARD
 		_panel_cursor = _yard_open_cursor()
+		_reveal_brick_goal()
 		return
 	if zone == "market":
 		_active_panel = PanelMode.MARKET
@@ -444,8 +478,7 @@ func _handle_yard_input(keycode: Key) -> void:
 					_show_message(_world.process_crop(int(row["crop_index"]), bool(row["wilted"])))
 		KEY_T:
 			_active_panel = PanelMode.NONE
-			_show_message(_world.try_end_day(_zone_at(_player_position()) == "house"))
-			_sync_outcome_mode()
+			_try_overnight()
 
 
 func _transfer_yard_item(row: Dictionary, to_jar: bool, count: int) -> void:
@@ -590,6 +623,15 @@ func _show_message(text: String) -> void:
 	_message_left = MESSAGE_SECONDS
 
 
+## Overnight succeeds only in the yard. A day advance is the first-night brick-goal trigger.
+func _try_overnight() -> void:
+	var day_before := _world.day
+	_show_message(_world.try_end_day(_zone_at(_player_position()) == "house"))
+	if _world.day > day_before:
+		_reveal_brick_goal()
+	_sync_outcome_mode()
+
+
 func _clear_yellow_message() -> void:
 	_message = ""
 	_message_left = 0.0
@@ -598,6 +640,7 @@ func _clear_yellow_message() -> void:
 # --- Drawing ---------------------------------------------------------------
 
 func draw_overlay(canvas: CanvasItem) -> void:
+	_sync_opening_progress()
 	_canvas = canvas
 	if _world.is_rainy:
 		_draw_rain()
@@ -610,6 +653,7 @@ func draw_overlay(canvas: CanvasItem) -> void:
 		_draw_game_over_panel()
 	elif _active_panel == PanelMode.ENDING:
 		_draw_ending_panel()
+	_draw_brick_goal()
 
 
 func draw_plots(canvas: CanvasItem) -> void:
@@ -617,6 +661,7 @@ func draw_plots(canvas: CanvasItem) -> void:
 		return
 	var saved := _canvas
 	_canvas = canvas
+	_sync_opening_progress()
 	var near := _world.nearest_plot_index(_player_position())
 	for index in range(_world.plot_count()):
 		_draw_plot(index)
@@ -910,7 +955,7 @@ func _draw_hud() -> void:
 	else:
 		_draw_jar_short_bar(width, height, jar_food, need)
 
-	if not _show_opening_action:
+	if _opening_first_plant_done:
 		_canvas.draw_string(_font, Vector2(14, height - 16), CONTROLS_HINT,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 13, CONTROLS_TEXT)
 
@@ -955,11 +1000,11 @@ func _draw_jar_short_bar(width: float, height: float, jar_food: int, need: int) 
 
 ## Day-1 opening briefing stays off the top bar; overnight settlement still draws.
 func _hide_opening_daily_report() -> bool:
-	return _show_opening_action and _world.daily_report.contains("开局：")
+	return _world.daily_report.contains("开局：")
 
 
 func _should_draw_opening_action() -> bool:
-	if not _show_opening_action:
+	if not _show_opening_action or _opening_first_plant_done:
 		return false
 	if _active_panel != PanelMode.NONE:
 		return false
@@ -1075,6 +1120,20 @@ func _draw_opening_action() -> void:
 	var baseline := box.position.y + OPENING_ACTION_PAD_Y + _font.get_ascent(OPENING_ACTION_FONT)
 	_canvas.draw_string(_font, Vector2(box.position.x + OPENING_ACTION_PAD_X, baseline),
 		OPENING_ACTION_LINE, HORIZONTAL_ALIGNMENT_LEFT, -1, OPENING_ACTION_FONT, OPENING_ACTION_COLOR)
+
+
+## One HUD-white line under the top bar, right side. Drawn after panels so it stays readable.
+func _draw_brick_goal() -> void:
+	if not _brick_goal_shown:
+		return
+	if _world.is_game_over or _world.ending_shown:
+		return
+	var text_size := _font.get_string_size(
+		BRICK_GOAL_LINE, HORIZONTAL_ALIGNMENT_LEFT, -1, BRICK_GOAL_FONT)
+	var x := BRICK_GOAL_RIGHT - text_size.x
+	var baseline := BRICK_GOAL_TOP + _font.get_ascent(BRICK_GOAL_FONT)
+	_canvas.draw_string(_font, Vector2(x, baseline), BRICK_GOAL_LINE,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, BRICK_GOAL_FONT, Color.WHITE)
 
 
 func _draw_yard_panel() -> void:

@@ -1,2 +1,1 @@
-Reviewed-Content-Hash: src/main/main.gd 8068ca13aa715e585515367e0e9d086a6af2fdab
-Reviewed-Content-Hash: src/world/plot_overlay.gd 85141618b1d06ca09a84699e1e1d8099cba49555
+Reviewed-Content-Hash: src/main/main.gd 8a7ee881e15081d09442e5fb0717456eca5c7b11

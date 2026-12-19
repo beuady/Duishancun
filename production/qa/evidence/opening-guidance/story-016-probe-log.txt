@@ -1,0 +1,27 @@
+ready=true viewport=(1280.0, 720.0)
+S0 pos=(120.0, 120.0) min_plot=50.596 near=-1 opening=true plant=false brick=false panel=0 day=1 hint='' crop0=-1
+shot 01-spawn err=0 size=1280x720
+walk_to (104.0, 104.0) -> (106.8007, 106.8007) dist=3.961
+near-house-before-panel pos=(106.8007, 106.8007) min_plot=61.263 near=-1 opening=true plant=false brick=false panel=0 day=1 hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 150 文）｜按 T 过夜' crop0=-1
+S10-yard-open pos=(106.8007, 106.8007) min_plot=61.263 near=-1 opening=true plant=false brick=true panel=1 day=1 hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 150 文）｜按 T 过夜' crop0=-1
+shot 07-yard-panel-open err=0 size=1280x720
+copy 07-yard-panel-open -> 11-first-yard-panel err=0
+S6-yard-closed pos=(106.8007, 106.8007) min_plot=61.263 near=-1 opening=true plant=false brick=true panel=0 day=1 hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 150 文）｜按 T 过夜' crop0=-1
+shot 07-yard-panel-closed err=0 size=1280x720
+after R tapped
+wait_spawn ok=true pos=(120.0, 120.0) switching=false
+walk_to (104.0, 168.0) -> (105.2427, 164.2718) dist=3.930
+S4-near-plot pos=(105.2427, 164.2718) min_plot=3.930 near=0 opening=false plant=false brick=false panel=0 day=1 hint='按 E 播种 白菜（3文，-1体力，3天熟｜肥力3）' crop0=-1
+shot 05-near-plot err=0 size=1280x720
+walk_to (120.0, 120.0) -> (118.7351, 123.7947) dist=4.000
+S4-left-plot pos=(118.7351, 123.7947) min_plot=46.596 near=-1 opening=false plant=false brick=false panel=0 day=1 hint='' crop0=-1
+shot 05b-left-plot err=0 size=1280x720
+walk_to (104.0, 168.0) -> (105.2427, 164.2717) dist=3.930
+S5-after-plant pos=(105.2427, 164.2717) min_plot=3.930 near=0 opening=false plant=true brick=false panel=0 day=1 hint='按 E 浇水（-1体力，加速生长｜肥力3）' crop0=2
+shot 06-after-plant err=0 size=1280x720
+after second R tapped
+wait_spawn ok=true pos=(120.0, 120.0) switching=false
+walk_to (104.0, 104.0) -> (106.8007, 106.8007) dist=3.961
+near-house-before-night pos=(106.8007, 106.8007) min_plot=61.263 near=-1 opening=true plant=false brick=false panel=0 day=1 hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 150 文）｜按 T 过夜' crop0=-1
+S11-first-night pos=(106.8007, 106.8007) min_plot=61.263 near=-1 opening=true plant=false brick=true panel=0 day=2 hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 150 文）｜按 T 过夜' crop0=-1
+shot 12-first-night err=0 size=1280x720
