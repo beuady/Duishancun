@@ -136,7 +136,10 @@ const JAR_WARN_STRIPE := Color(1.0, 0.38, 0.25, 1.0)
 const JAR_WARN_EDGE := Color(0.95, 0.42, 0.30, 0.9)
 const JAR_WARN_BADGE := Color(0.910, 0.282, 0.188)
 const JAR_WARN_TEXT := Color(1.0, 0.93, 0.82)
-const HINT_TEXT := Color(0.60, 1.0, 0.65)
+## hint_text now shares the opening-action warm white; green on grass is unreadable.
+const HINT_TEXT := Color("#fff6d8")
+const GUIDE_BAR_GAP := 4.0
+const GUIDE_BAR_SCAN_STEP := 8.0
 const REPORT_TEXT := Color(0.95, 0.92, 0.72)
 const CONTROLS_TEXT := Color(0.88, 0.88, 0.84)
 const JAR_OK_TEXT := Color(0.70, 0.96, 0.70)
@@ -1589,16 +1592,17 @@ func _draw_hud() -> void:
 		_canvas.draw_string(_font, Vector2(14, height - 16), CONTROLS_HINT,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 13, CONTROLS_TEXT)
 
+	var occupied := Rect2()
 	if _should_draw_opening_action():
-		_draw_opening_action()
+		occupied = _draw_opening_action()
 	if _active_panel == PanelMode.NONE:
 		var hint := _world.hint_text(_zone_at(_player_position()), _player_position(), _selected_crop)
 		if hint != "":
-			_canvas.draw_string(_font, Vector2(340, height - HINT_BASELINE), hint,
-				HORIZONTAL_ALIGNMENT_LEFT, -1, HINT_FONT_SIZE, HINT_TEXT)
+			occupied = _draw_guide_bar(
+				hint, HINT_FONT_SIZE, HINT_TEXT, 340.0, height - HINT_BASELINE, occupied)
 	if _message_left > 0.0 and _active_panel != PanelMode.GAME_OVER and _active_panel != PanelMode.ENDING:
-		_canvas.draw_string(_font, Vector2(340, height - MESSAGE_BASELINE), _message,
-			HORIZONTAL_ALIGNMENT_LEFT, -1, MESSAGE_FONT_SIZE, Color.YELLOW)
+		_draw_guide_bar(
+			_message, MESSAGE_FONT_SIZE, Color.YELLOW, 340.0, height - MESSAGE_BASELINE, occupied)
 
 
 ## Short-dinner warning stays inside the 96 px bottom HUD. Need comes from dinner_need().
@@ -1738,7 +1742,7 @@ func _opening_action_box(box_size: Vector2) -> Rect2:
 	return preferred
 
 
-func _draw_opening_action() -> void:
+func _draw_opening_action() -> Rect2:
 	var text_size := _font.get_string_size(
 		OPENING_ACTION_LINE, HORIZONTAL_ALIGNMENT_LEFT, -1, OPENING_ACTION_FONT)
 	var box_size := Vector2(
@@ -1750,6 +1754,175 @@ func _draw_opening_action() -> void:
 	var baseline := box.position.y + OPENING_ACTION_PAD_Y + _font.get_ascent(OPENING_ACTION_FONT)
 	_canvas.draw_string(_font, Vector2(box.position.x + OPENING_ACTION_PAD_X, baseline),
 		OPENING_ACTION_LINE, HORIZONTAL_ALIGNMENT_LEFT, -1, OPENING_ACTION_FONT, OPENING_ACTION_COLOR)
+	return box
+
+
+## Farm plots and yard markers only block bars while the farm map is current.
+func _guide_bar_on_farm() -> bool:
+	if _router == null or _router.current_scene_path() != MapRouterScript.SCENE_FARM:
+		return false
+	return _world.plot_centers.size() == _world.plot_count()
+
+
+func _all_plot_union() -> Rect2:
+	var indices: Array[int] = []
+	for index in range(_world.plot_count()):
+		indices.append(index)
+	return _union_plot_cells(indices)
+
+
+func _guide_bar_size(text: String, font_size: int) -> Vector2:
+	var text_size := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+	return Vector2(
+		text_size.x + OPENING_ACTION_PAD_X * 2.0,
+		text_size.y + OPENING_ACTION_PAD_Y * 2.0)
+
+
+func _guide_bar_blocked(box: Rect2, avoid: Rect2) -> bool:
+	var width := float(_config.viewport_size.x)
+	var height := float(_config.viewport_size.y)
+	if box.position.y < TOP_HUD_HEIGHT:
+		return true
+	if box.end.y > height - BOTTOM_HUD_HEIGHT:
+		return true
+	if box.size.x <= width:
+		if box.position.x < 0.0 or box.end.x > width:
+			return true
+	elif box.position.x < 0.0:
+		return true
+	if avoid.size != Vector2.ZERO and box.intersects(avoid.grow(GUIDE_BAR_GAP)):
+		return true
+	if not _guide_bar_on_farm():
+		return false
+	for index in range(_world.plot_count()):
+		if box.intersects(_plot_cell_screen_rect(index)):
+			return true
+	var north := _union_plot_cells(WEST_NORTH_PLOT_INDICES)
+	if north.size != Vector2.ZERO and box.intersects(north):
+		return true
+	var south := _union_plot_cells(SOUTH_PLOT_INDICES)
+	if south.size != Vector2.ZERO and box.intersects(south):
+		return true
+	var markers: Array[Vector2] = [
+		Vector2(104, 104), Vector2(72, 120), Vector2(88, 120),
+		Vector2(136, 136), Vector2(120, 120),
+	]
+	for marker in markers:
+		if box.intersects(_marker_screen_rect(marker)):
+			return true
+	return false
+
+
+func _guide_bar_fit_x(box: Rect2) -> Rect2:
+	var width := float(_config.viewport_size.x)
+	var fitted := box
+	if fitted.size.x <= width:
+		fitted.position.x = clampf(fitted.position.x, 0.0, width - fitted.size.x)
+	else:
+		fitted.position.x = 0.0
+	return fitted
+
+
+## Keep the old baseline when it is free; otherwise sit above the bottom bar,
+## outside the fields, and never overlap the other guide bar.
+func _guide_bar_place(box_size: Vector2, preferred: Rect2, avoid: Rect2) -> Rect2:
+	var width := float(_config.viewport_size.x)
+	var height := float(_config.viewport_size.y)
+	var play_bottom := height - BOTTOM_HUD_HEIGHT
+	var box := _guide_bar_fit_x(preferred)
+	box.size = box_size
+	if not _guide_bar_blocked(box, avoid):
+		return box
+
+	var y_above_bar := play_bottom - OPENING_ACTION_GAP - box_size.y
+	var candidates: Array[Rect2] = []
+	if _guide_bar_on_farm():
+		var plots := _all_plot_union()
+		var south := _union_plot_cells(SOUTH_PLOT_INDICES)
+		if plots.size != Vector2.ZERO:
+			candidates.append(Rect2(
+				plots.end.x + OPENING_ACTION_GAP, y_above_bar, box_size.x, box_size.y))
+			candidates.append(Rect2(
+				plots.position.x - OPENING_ACTION_GAP - box_size.x,
+				y_above_bar, box_size.x, box_size.y))
+			if south.size != Vector2.ZERO:
+				candidates.append(Rect2(
+					plots.end.x + OPENING_ACTION_GAP,
+					south.position.y - OPENING_ACTION_GAP - box_size.y,
+					box_size.x, box_size.y))
+				candidates.append(Rect2(
+					preferred.position.x,
+					south.position.y - OPENING_ACTION_GAP - box_size.y,
+					box_size.x, box_size.y))
+		candidates.append(Rect2(
+			width - OPENING_ACTION_GAP - box_size.x, y_above_bar, box_size.x, box_size.y))
+	else:
+		candidates.append(Rect2(
+			(width - box_size.x) * 0.5, y_above_bar, box_size.x, box_size.y))
+		candidates.append(Rect2(preferred.position.x, y_above_bar, box_size.x, box_size.y))
+	if avoid.size != Vector2.ZERO:
+		candidates.append(Rect2(
+			avoid.position.x, avoid.position.y - GUIDE_BAR_GAP - box_size.y,
+			box_size.x, box_size.y))
+		candidates.append(Rect2(
+			avoid.position.x, avoid.end.y + GUIDE_BAR_GAP, box_size.x, box_size.y))
+		candidates.append(Rect2(
+			avoid.end.x + GUIDE_BAR_GAP, avoid.position.y, box_size.x, box_size.y))
+		candidates.append(Rect2(
+			avoid.position.x - GUIDE_BAR_GAP - box_size.x, avoid.position.y,
+			box_size.x, box_size.y))
+
+	for candidate in candidates:
+		var placed := _guide_bar_fit_x(candidate)
+		placed.size = box_size
+		placed.position.y = clampf(placed.position.y, TOP_HUD_HEIGHT, play_bottom - box_size.y)
+		if not _guide_bar_blocked(placed, avoid):
+			return placed
+
+	var best := box
+	var best_score := INF
+	var found := false
+	var y := play_bottom - box_size.y
+	while y >= TOP_HUD_HEIGHT:
+		var x := 0.0
+		var x_max := 0.0 if box_size.x > width else width - box_size.x
+		while x <= x_max:
+			var trial := Rect2(x, y, box_size.x, box_size.y)
+			if not _guide_bar_blocked(trial, avoid):
+				var score := absf(trial.position.y - preferred.position.y) * 4.0 \
+					+ absf(trial.position.x - preferred.position.x)
+				if score < best_score:
+					best_score = score
+					best = trial
+					found = true
+			x += GUIDE_BAR_SCAN_STEP
+		y -= GUIDE_BAR_SCAN_STEP
+	if found:
+		return best
+	return box
+
+
+func _draw_guide_bar(
+		text: String,
+		font_size: int,
+		color: Color,
+		preferred_x: float,
+		baseline: float,
+		avoid: Rect2) -> Rect2:
+	var box_size := _guide_bar_size(text, font_size)
+	var preferred := Rect2(
+		preferred_x - OPENING_ACTION_PAD_X,
+		baseline - _font.get_ascent(font_size) - OPENING_ACTION_PAD_Y,
+		box_size.x,
+		box_size.y)
+	var box := _guide_bar_place(box_size, preferred, avoid)
+	_canvas.draw_rect(box, HUD_BACKDROP)
+	_canvas.draw_rect(box, OPENING_ACTION_BORDER, false, 1.0)
+	var text_baseline := box.position.y + OPENING_ACTION_PAD_Y + _font.get_ascent(font_size)
+	_canvas.draw_string(
+		_font, Vector2(box.position.x + OPENING_ACTION_PAD_X, text_baseline),
+		text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+	return box
 
 
 ## One HUD-white line under the top bar, right side. Drawn after panels so it stays readable.
