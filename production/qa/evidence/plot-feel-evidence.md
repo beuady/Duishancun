@@ -116,3 +116,57 @@
 
 - 再种后作物叠层、当天再种不留茬、休耕后再种到可收、禁挡与范围：story 013
 - 玩法数值、互动半径、Spawn、院子摆设、晚饭米缸、开局引导：未改
+
+---
+
+# Story 013 实机截图记录：作物叠层、可收标与禁挡
+
+- **Story**: `production/epics/duishancun/story-013-plot-overlay.md`
+- **日期**: 2026-12-19
+- **引擎**: Godot 4.7.2（1280×720 窗口实机截图，zoom 3）
+- **解析检查**: 本工作区没有 `godot-parse-check.gd`。`godot --headless --path . --quit-after 5` 退出码 0，只有既有 tileset UID 警告。
+- **范围**: 只记录本故事的作物叠层、可收标两角、休耕后再种让位、当天再种不留茬、禁挡与范围。本轮不跑 `/story-done`，故事仍为 In Progress。
+
+## 截图
+
+同一状态只保留一张。第 4 天早上 plot 4 还没歇成、plot 5 休耕可收是同一帧，只留 `013-12c-fallow-ripe.png`。回家第一帧走堆山，不沿用黄字消失那张图。旧图 `01`–`15` 只作对照。
+
+| 文件 | 状态 |
+|---|---|
+| `plot-feel/013-01-opening-empty.png` | 开局站在 Spawn，15 块空地，无近身黄框和地块绿字 |
+| `plot-feel/013-02-south-sprout-watered.png` | 南排刚种，plot 7 已浇有蓝点，plot 6 / 8 未浇 |
+| `plot-feel/013-03-growing-and-fallow.png` | 第 2 天生长中，空地肥力 3 休耕草芽 |
+| `plot-feel/013-04-ripe-beside-growing.png` | 可收与生长中并排；plot 5 生长中仍留右上草芽 |
+| `plot-feel/013-05-harvest-just-done.png` | 当天收掉 plot 4，黄字仍在 |
+| `plot-feel/013-06a-harvest-message-gone.png` | 同一天黄字消失后，刚收完仍在 |
+| `plot-feel/013-06b-return-home.png` | 切到堆山再回家的第一帧，plot 4 仍是刚收完 |
+| `plot-feel/013-08a-fertility-2.png` | 连作后 plot 8 肥力 2 刚收完 |
+| `plot-feel/013-08b-fertility-1.png` | 再连作到肥力 1；肥力 3 / 2 / 1 并排 |
+| `plot-feel/013-10-tired-ripe.png` | 肥力 2 的地上再种到可收，株型周围仍见浅土 |
+| `plot-feel/013-12a-fallow-sprout.png` | 休耕后再种，刚种仍留右上内侧草芽和蓝点 |
+| `plot-feel/013-12c-fallow-ripe.png` | 第 4 天早上：plot 5 休耕可收，草芽与右角标错开；同帧 plot 4 还没歇成 |
+| `plot-feel/013-12d-fallow-harvest-cleared.png` | 休耕可收收获后草芽消失，改成刚收完 |
+| `plot-feel/013-13-rotation-back-to-3.png` | 肥力 2 换种萝卜收获，肥力回到 3，裂纹和浅土撤掉 |
+| `plot-feel/013-14-south-row.png` | 站在南排，南排整排入画，可收标未被底栏切掉 |
+| `plot-feel/013-15a-range-under-32.png` | 距田心 31，近身黄框和播种绿字出现 |
+| `plot-feel/013-15b-range-exact-32.png` | 距田心正好 32，无黄框、无地块绿字 |
+| `plot-feel/013-16-unrested-replant.png` | 还没歇成后再种，刚种地上无淡茬 |
+| `plot-feel/013-16b-unrested-tired-replant.png` | 地累且还没歇成后再种，刚种无淡茬，浅土和裂纹仍在 |
+| `plot-feel/013-17-same-day-replant.png` | 当天收完又立刻种下，刚种无残茬，地累记号仍在 |
+
+## 本轮可判定观察
+
+| AC | 观察 | 用图 |
+|---|---|---|
+| 玩法 AC-2 / 视觉 AC-P2 | 刚种与空地分开，地角肥力仍在；浇水地有蓝点。当天再种和还没歇成后再种都是嫩芽，不留残茬或淡茬；地累时浅土和裂纹仍在 | `013-02`、`013-16`、`013-16b`、`013-17` |
+| 玩法 AC-3 / AC-4 / 视觉 AC-P3 / AC-P13 | 生长中是叶丛、无可收标；可收是饱满株加两角标。并排时能分开 | `013-03`、`013-04` |
+| 玩法 AC-9 / 视觉 AC-P9 | 肥力 2 可收地株型周围仍露出浅土；换种回到 3 后裂纹和浅土撤掉 | `013-10`、`013-13` |
+| 玩法 AC-11 / 视觉 AC-P8（再种） | 休耕后再种，刚种、生长、可收都留右上内侧草芽；可收时草芽与右角标错开；收获后草芽消失 | `013-12a`、`013-04`、`013-12c`、`013-12d` |
+| 可收标停在上沿两角 | 左角 `(0,0)`–`(1,1)`、右角 `(12,0)`–`(13,1)` 为明黄；不进左下数字区 | `013-04`、`013-10`、`013-12c`、`013-14` |
+| 玩法 AC-14 / 视觉 AC-P15 / AC-P17 / AC-P18 / AC-P19 | 开局无黄框和地块绿字；不到 32 才出提示；正好 32 不出。开局和站南排时南排土块底边分别在屏幕 y=617 与 y=380，都在底栏 y=624 之上。画面无新院子摆设 | `013-01`、`013-14`、`013-15a`、`013-15b` |
+| 玩法 AC-15 | 样子按视觉规格，读法按玩法规格；上列截图可对读 | 上表各图 |
+
+## 未收口
+
+- 故事 Status 仍为 In Progress，未跑 `/story-done`，未做独立实机签核。
+- 玩法数值、互动半径、Spawn、院子摆设、晚饭米缸、开局引导、肥力公式：未改。`farm_world.gd` 未改。

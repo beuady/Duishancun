@@ -604,8 +604,11 @@ func _draw_plot(index: int) -> void:
 	# still be true after a same-day replant; empty-plot stubble must not win.
 	if plot.crop_index >= 0:
 		var crop: CropType = _config.crops[plot.crop_index]
-		_draw_plot_crop(rect, crop, plot.days, soil_color)
-		if plot.watered:
+		var ripe := plot.days >= crop.days
+		_draw_plot_crop(rect, crop, plot, soil_color)
+		if plot.rested:
+			_draw_planted_fallow_tuft(rect)
+		if plot.watered and not ripe:
 			_canvas.draw_circle(rect.position + Vector2(2, 2), 1.5, WATER_DOT)
 	else:
 		_draw_empty_plot_days(rect, plot)
@@ -614,6 +617,12 @@ func _draw_plot(index: int) -> void:
 	_canvas.draw_string(_font, rect.position + Vector2(1, rect.size.y - 2), fert_label,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 6, fert_color)
 	_canvas.draw_rect(rect, SOIL_EDGE, false, 1.0)
+	# Soil edge covers the outer pixel of the 14×14 bed. Ripe marks are drawn
+	# after it so both 2×2 corners, including `(13, 0)`–`(13, 1)`, stay visible.
+	if plot.crop_index >= 0:
+		var crop: CropType = _config.crops[plot.crop_index]
+		if plot.days >= crop.days:
+			_draw_ripe_marks(rect)
 
 
 func _soil_color_for(fertility: int) -> Color:
@@ -788,13 +797,56 @@ func _draw_fallow_tufts(rect: Rect2) -> void:
 
 ## Pixel crop on a planted plot. Empty plots never call this.
 ## Stages: days == 0 sprout, 0 < days < crop.days leaves, days >= crop.days ripe.
-func _draw_plot_crop(rect: Rect2, crop: CropType, days: int, soil_color: Color) -> void:
-	if days <= 0:
+## A rested plot keeps one 2×2 grass tuft at `(10, 2)`–`(11, 3)`; growing and
+## ripe plants leave that square, and its outline, uncovered.
+func _draw_plot_crop(rect: Rect2, crop: CropType, plot: FarmWorld.Plot, soil_color: Color) -> void:
+	var keep_tuft := plot.rested
+	if plot.days <= 0:
 		_draw_crop_sprout(rect, crop.color, soil_color)
-	elif days < crop.days:
-		_draw_crop_growing(rect, crop.color)
+	elif plot.days < crop.days:
+		_draw_crop_growing(rect, crop.color, keep_tuft)
 	else:
-		_draw_crop_ripe(rect, crop.color)
+		_draw_crop_ripe(rect, crop.color, keep_tuft)
+
+
+## After fallow, one tuft stays on the inner top-right until harvest.
+## `(10, 2)`–`(11, 3)` leaves `y = 1` empty under the right ripe mark.
+func _draw_planted_fallow_tuft(rect: Rect2) -> void:
+	var tuft: Array[Vector2i] = [
+		Vector2i(10, 2), Vector2i(11, 2), Vector2i(10, 3), Vector2i(11, 3),
+	]
+	var roots: Array[Vector2i] = [Vector2i(10, 4), Vector2i(11, 4)]
+	_stamp_pixels(rect, tuft, FALLOW_GRASS)
+	_stamp_pixels(rect, roots, SOIL_EDGE)
+
+
+## Ripe marks sit on the top corners: `(0, 0)`–`(1, 1)` and `(12, 0)`–`(13, 1)`.
+## Drawn after the soil edge so the outer corner pixels stay visible.
+func _draw_ripe_marks(rect: Rect2) -> void:
+	var marks: Array[Vector2i] = [
+		Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1),
+		Vector2i(12, 0), Vector2i(13, 0), Vector2i(12, 1), Vector2i(13, 1),
+	]
+	_stamp_pixels(rect, marks, RIPE_MARK)
+
+
+func _planted_fallow_cells() -> Array[Vector2i]:
+	return [
+		Vector2i(10, 2), Vector2i(11, 2), Vector2i(10, 3), Vector2i(11, 3),
+	]
+
+
+func _without_cells(cells: Array[Vector2i], blocked: Array[Vector2i]) -> Array[Vector2i]:
+	if blocked.is_empty():
+		return cells
+	var skip: Dictionary = {}
+	for cell in blocked:
+		skip[cell] = true
+	var kept: Array[Vector2i] = []
+	for cell in cells:
+		if not skip.has(cell):
+			kept.append(cell)
+	return kept
 
 
 func _plot_pixel(rect: Rect2, x: int, y: int, color: Color) -> void:
@@ -806,15 +858,18 @@ func _stamp_pixels(rect: Rect2, cells: Array[Vector2i], color: Color) -> void:
 		_plot_pixel(rect, cell.x, cell.y, color)
 
 
-func _outline_pixels(rect: Rect2, cells: Array[Vector2i]) -> void:
+func _outline_pixels(rect: Rect2, cells: Array[Vector2i], blocked: Array[Vector2i] = []) -> void:
 	var filled: Dictionary = {}
 	for cell in cells:
 		filled[cell] = true
+	var skip: Dictionary = {}
+	for cell in blocked:
+		skip[cell] = true
 	var seen: Dictionary = {}
 	for cell in cells:
 		for offset in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
 			var edge: Vector2i = cell + offset
-			if filled.has(edge) or seen.has(edge):
+			if filled.has(edge) or seen.has(edge) or skip.has(edge):
 				continue
 			seen[edge] = true
 			_plot_pixel(rect, edge.x, edge.y, CROP_OUTLINE)
@@ -841,7 +896,7 @@ func _draw_crop_sprout(rect: Rect2, crop_color: Color, soil_color: Color) -> voi
 	_stamp_pixels(rect, shadow, soil_color.darkened(0.35))
 
 
-func _draw_crop_growing(rect: Rect2, crop_color: Color) -> void:
+func _draw_crop_growing(rect: Rect2, crop_color: Color, keep_tuft: bool = false) -> void:
 	var leaf := crop_color
 	var shade := crop_color.darkened(0.28)
 	var leaves: Array[Vector2i] = [
@@ -857,12 +912,17 @@ func _draw_crop_growing(rect: Rect2, crop_color: Color) -> void:
 	var darks: Array[Vector2i] = [
 		Vector2i(5, 6), Vector2i(6, 7), Vector2i(7, 6), Vector2i(6, 8),
 	]
-	_outline_pixels(rect, leaves)
+	var blocked: Array[Vector2i] = []
+	if keep_tuft:
+		blocked = _planted_fallow_cells()
+	leaves = _without_cells(leaves, blocked)
+	darks = _without_cells(darks, blocked)
+	_outline_pixels(rect, leaves, blocked)
 	_stamp_pixels(rect, leaves, leaf)
 	_stamp_pixels(rect, darks, shade)
 
 
-func _draw_crop_ripe(rect: Rect2, crop_color: Color) -> void:
+func _draw_crop_ripe(rect: Rect2, crop_color: Color, keep_tuft: bool = false) -> void:
 	var fruit := crop_color
 	var highlight := crop_color.lightened(0.35)
 	var crown: Array[Vector2i] = [
@@ -881,13 +941,14 @@ func _draw_crop_ripe(rect: Rect2, crop_color: Color) -> void:
 	var shine: Array[Vector2i] = [
 		Vector2i(6, 3), Vector2i(7, 3), Vector2i(6, 4), Vector2i(7, 4),
 	]
-	_outline_pixels(rect, crown)
+	var blocked: Array[Vector2i] = []
+	if keep_tuft:
+		blocked = _planted_fallow_cells()
+	crown = _without_cells(crown, blocked)
+	shine = _without_cells(shine, blocked)
+	_outline_pixels(rect, crown, blocked)
 	_stamp_pixels(rect, crown, fruit)
 	_stamp_pixels(rect, shine, highlight)
-	_plot_pixel(rect, 1, 0, RIPE_MARK)
-	_plot_pixel(rect, 12, 0, RIPE_MARK)
-	_plot_pixel(rect, 11, 1, RIPE_MARK)
-	_plot_pixel(rect, 12, 1, RIPE_MARK)
 
 
 func _draw_rain() -> void:

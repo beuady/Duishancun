@@ -1,11 +1,11 @@
 # Story 013: 先补地：作物叠层、可收标与禁挡
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Presentation
 > **Type**: Visual/Feel
 > **Estimate**: M
-> **Manifest Version**: N/A (minimal — no control manifest)
+> **Manifest Version**: 2026-12-17
 > **Last Updated**: 2026-12-19
 
 ## Context
@@ -23,7 +23,12 @@
 **Engine Notes**: none (no ADR engine-compatibility analysis at minimal)
 
 **Control Manifest Rules (this layer)**:
-- N/A (minimal — no control manifest)
+- HUD 只读。作物一笔总价调用 `quote_sale`，不用单价乘份数。本故事不改 HUD 计价。
+- HUD 跟随 `PanelMode`。失败画「一家挨饿散伙」，胜利画「安居乐业」，都只提示 `R`。本故事不改胜负 HUD。
+- 雨丝加粗。`CanvasItem` 线条不再带抗锯齿羽化。本故事不改雨丝。
+- Never 在 HUD 里写第二套价格或安居公式。
+- Never 由 HUD 修改 `PanelMode`。
+- Draw calls ≤ 300；Memory ceiling ≤ 512 MB。
 
 ---
 
@@ -70,9 +75,8 @@
 ## Files
 
 - `src/main/main.gd`
-- `src/world/plot_overlay.gd`（预期不改）
-- `src/world/farm_world.gd`（只读，预期不改规则）
-- `production/qa/evidence/plot-feel/`（实现后新拍，不在本故事创建时提交）
+- `production/qa/evidence/plot-feel/`
+- `production/qa/evidence/plot-feel-evidence.md`
 
 （`qa.level: minimal` — 不写测试文件）
 

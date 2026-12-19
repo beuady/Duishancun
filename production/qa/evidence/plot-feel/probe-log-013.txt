@@ -1,0 +1,106 @@
+map ready: true rainy=false
+opening day=1 jar=4 basket=2 | 0:c-1 d0 f3 wfalse last-1 hfalse rfalse 1:c-1 d0 f3 wfalse last-1 hfalse rfalse 2:c-1 d0 f3 wfalse last-1 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rfalse 4:c-1 d0 f3 wfalse last-1 hfalse rfalse 5:c-1 d0 f3 wfalse last-1 hfalse rfalse 6:c-1 d0 f3 wfalse last-1 hfalse rfalse 7:c-1 d0 f3 wfalse last-1 hfalse rfalse 8:c-1 d0 f3 wfalse last-1 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rfalse 10:c-1 d0 f3 wfalse last-1 hfalse rfalse 11:c-1 d0 f3 wfalse last-1 hfalse rfalse 12:c-1 d0 f3 wfalse last-1 hfalse rfalse 13:c-1 d0 f3 wfalse last-1 hfalse rfalse 14:c-1 d0 f3 wfalse last-1 hfalse rfalse
+shot 013-01-opening-empty err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=1 msg_left=3.23
+range under-32 pos=(168.0, 137.0) plot=2 dist=31.000 near=2 hint=按 E 播种 白菜（3文，-1体力，3天熟｜肥力3）
+shot 013-15a-range-under-32 err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=1 msg_left=3.17
+range exact-32 pos=(168.0, 136.0) plot=2 dist=32.000 near=-1 hint=
+shot 013-15b-range-exact-32 err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=1 msg_left=3.13
+plant 6 crop=2 msg=播下白菜（-3文，-1体力）。
+plant 7 crop=2 msg=播下白菜（-3文，-1体力）。
+water 7 watered=true msg=浇了水（-1体力），长势更好。
+plant 8 crop=2 msg=播下白菜（-3文，-1体力）。
+plant 4 crop=2 msg=播下白菜（-3文，-1体力）。
+water 4 watered=true msg=浇了水（-1体力），长势更好。
+day1 south sprout day=1 jar=4 basket=2 | 0:c-1 d0 f3 wfalse last-1 hfalse rfalse 1:c-1 d0 f3 wfalse last-1 hfalse rfalse 2:c-1 d0 f3 wfalse last-1 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rfalse 4:c2 d0 f3 wtrue last-1 hfalse rfalse 5:c-1 d0 f3 wfalse last-1 hfalse rfalse 6:c2 d0 f3 wfalse last-1 hfalse rfalse 7:c2 d0 f3 wtrue last-1 hfalse rfalse 8:c2 d0 f3 wfalse last-1 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rfalse 10:c-1 d0 f3 wfalse last-1 hfalse rfalse 11:c-1 d0 f3 wfalse last-1 hfalse rfalse 12:c-1 d0 f3 wfalse last-1 hfalse rfalse 13:c-1 d0 f3 wfalse last-1 hfalse rfalse 14:c-1 d0 f3 wfalse last-1 hfalse rfalse
+shot 013-02-south-sprout-watered err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=1 msg_left=3.09
+water 6 watered=true msg=浇了水（-1体力），长势更好。
+water 8 watered=true msg=浇了水（-1体力），长势更好。
+plant 2 crop=2 msg=播下白菜（-3文，-1体力）。
+water 2 watered=true msg=浇了水（-1体力），长势更好。
+feed 米缸已有 4 份口粮，够今晚一家4口吃饱。 jar=4 need=4 basket=2
+overnight day=2 msg=第2天到了！体力已回满。 rainy_cleared welfare=69.0
+day2 growing and fert3 fallow day=2 jar=0 basket=2 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c2 d2 f3 wfalse last-1 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d2 f3 wfalse last-1 hfalse rfalse 5:c-1 d0 f3 wfalse last-1 hfalse rtrue 6:c2 d2 f3 wfalse last-1 hfalse rfalse 7:c2 d2 f3 wfalse last-1 hfalse rfalse 8:c2 d2 f3 wfalse last-1 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-03-growing-and-fallow err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=2 msg_left=3.06
+plant 5 crop=2 msg=播下白菜（-3文，-1体力）。
+water 5 watered=true msg=浇了水（-1体力），长势更好。
+day2 fallow sprout day=2 jar=0 basket=2 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c2 d2 f3 wfalse last-1 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d2 f3 wfalse last-1 hfalse rfalse 5:c2 d0 f3 wtrue last-1 hfalse rtrue 6:c2 d2 f3 wfalse last-1 hfalse rfalse 7:c2 d2 f3 wfalse last-1 hfalse rfalse 8:c2 d2 f3 wfalse last-1 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-12a-fallow-sprout err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=2 msg_left=3.03
+feed 一键拨入 2 样进米缸：米缸现有 6 份口粮，够今晚一家4口吃饱！ jar=6 need=4 basket=0
+overnight day=3 msg=第3天到了！体力已回满。 rainy_cleared welfare=73.0
+day3 ripe beside growing day=3 jar=0 basket=0 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c2 d3 f3 wfalse last-1 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d3 f3 wfalse last-1 hfalse rfalse 5:c2 d2 f3 wfalse last-1 hfalse rtrue 6:c2 d3 f3 wfalse last-1 hfalse rfalse 7:c2 d3 f3 wfalse last-1 hfalse rfalse 8:c2 d3 f3 wfalse last-1 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-04-ripe-beside-growing err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=3 msg_left=3.00
+range south-stand pos=(196.0, 232.0) plot=8 dist=28.000 near=8 hint=按 E 收获 白菜（肥力→3，可得2份，进背篓）
+shot 013-14-south-row err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=3 msg_left=2.97
+harvest 4 fert=3 crop=-1 last=2 h=true r=false msg=收获了白菜 × 2，放进背篓！
+just harvested plot4 day=3 jar=0 basket=2 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c2 d3 f3 wfalse last-1 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c-1 d0 f3 wfalse last2 htrue rfalse 5:c2 d2 f3 wfalse last-1 hfalse rtrue 6:c2 d3 f3 wfalse last-1 hfalse rfalse 7:c2 d3 f3 wfalse last-1 hfalse rfalse 8:c2 d3 f3 wfalse last-1 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-05-harvest-just-done err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=3 msg_left=2.95
+message gone left=2.05 msg_left=-0.00
+harvest message gone day=3 jar=0 basket=2 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c2 d3 f3 wfalse last-1 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c-1 d0 f3 wfalse last2 htrue rfalse 5:c2 d2 f3 wfalse last-1 hfalse rtrue 6:c2 d3 f3 wfalse last-1 hfalse rfalse 7:c2 d3 f3 wfalse last-1 hfalse rfalse 8:c2 d3 f3 wfalse last-1 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-06a-harvest-message-gone err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=3 msg_left=-0.00
+mountain ready=true scene=res://src/world/maps/map_mountain.tscn
+returned farm ready=true switching=false
+return home first frame pos=(248.0, 32.0) scene=res://src/world/maps/map_farm_home.tscn
+return home day=3 jar=0 basket=2 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c2 d3 f3 wfalse last-1 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c-1 d0 f3 wfalse last2 htrue rfalse 5:c2 d2 f3 wfalse last-1 hfalse rtrue 6:c2 d3 f3 wfalse last-1 hfalse rfalse 7:c2 d3 f3 wfalse last-1 hfalse rfalse 8:c2 d3 f3 wfalse last-1 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-06b-return-home err=0 size=(1280, 720) sample=(0.7098, 0.7333, 0.6549, 1.0) day=3 msg_left=0.00
+water 5 watered=true msg=浇了水（-1体力），长势更好。
+harvest 8 fert=3 crop=-1 last=2 h=true r=false msg=收获了白菜 × 2，放进背篓！
+plant 8 crop=2 msg=播下白菜（-3文，-1体力）。
+water 8 watered=true msg=浇了水（-1体力），长势更好。
+harvest 2 fert=3 crop=-1 last=2 h=true r=false msg=收获了白菜 × 2，放进背篓！
+plant 2 crop=2 msg=播下白菜（-3文，-1体力）。
+water 2 watered=true msg=浇了水（-1体力），长势更好。
+feed 一键拨入 2 样进米缸：米缸现有 4 份口粮，够今晚一家4口吃饱！ jar=4 need=4 basket=4
+overnight day=4 msg=第4天到了！体力已回满。 rainy_cleared welfare=77.0
+day4 unrested plot4 and fallow ripe plot5 day=4 jar=0 basket=4 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c2 d2 f3 wtrue last2 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c-1 d0 f3 wfalse last2 hfalse rfalse 5:c2 d3 f3 wfalse last-1 hfalse rtrue 6:c2 d3 f3 wfalse last-1 hfalse rfalse 7:c2 d3 f3 wfalse last-1 hfalse rfalse 8:c2 d2 f3 wtrue last2 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-12c-fallow-ripe err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=4 msg_left=0.00
+harvest 5 fert=3 crop=-1 last=2 h=true r=false msg=收获了白菜 × 2，放进背篓！
+fallow harvest cleared plot5 day=4 jar=0 basket=6 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c2 d2 f3 wtrue last2 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c-1 d0 f3 wfalse last2 hfalse rfalse 5:c-1 d0 f3 wfalse last2 htrue rfalse 6:c2 d3 f3 wfalse last-1 hfalse rfalse 7:c2 d3 f3 wfalse last-1 hfalse rfalse 8:c2 d2 f3 wtrue last2 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-12d-fallow-harvest-cleared err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=4 msg_left=0.00
+plant 4 crop=2 msg=播下白菜（-3文，-1体力）。
+unrested replant plot4 day=4 jar=0 basket=6 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c2 d2 f3 wtrue last2 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d0 f3 wfalse last2 hfalse rfalse 5:c-1 d0 f3 wfalse last2 htrue rfalse 6:c2 d3 f3 wfalse last-1 hfalse rfalse 7:c2 d3 f3 wfalse last-1 hfalse rfalse 8:c2 d2 f3 wtrue last2 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-16-unrested-replant err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=4 msg_left=0.00
+water 8 watered=true msg=这块地已经浇过水了，等它长成。
+water 2 watered=true msg=这块地已经浇过水了，等它长成。
+harvest 6 fert=3 crop=-1 last=2 h=true r=false msg=收获了白菜 × 2，放进背篓！
+plant 6 crop=2 msg=播下白菜（-3文，-1体力）。
+water 6 watered=true msg=浇了水（-1体力），长势更好。
+harvest 7 fert=3 crop=-1 last=2 h=true r=false msg=收获了白菜 × 2，放进背篓！
+plant 7 crop=2 msg=播下白菜（-3文，-1体力）。
+water 7 watered=true msg=浇了水（-1体力），长势更好。
+feed 一键拨入 2 样进米缸：米缸现有 4 份口粮，够今晚一家4口吃饱！ jar=4 need=4 basket=8
+overnight day=5 msg=第5天到了！体力已回满。 rainy_cleared welfare=81.0
+harvest 8 fert=2 crop=-1 last=2 h=true r=false msg=收获了白菜 × 1，放进背篓！ 连作使肥力降至2（换种或休耕可恢复）。
+fertility 2 just harvested plot8 day=5 jar=0 basket=9 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c2 d3 f3 wfalse last2 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d1 f3 wfalse last2 hfalse rfalse 5:c-1 d0 f3 wfalse last2 hfalse rfalse 6:c2 d2 f3 wfalse last2 hfalse rfalse 7:c2 d2 f3 wfalse last2 hfalse rfalse 8:c-1 d0 f2 wfalse last2 htrue rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-08a-fertility-2 err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=5 msg_left=0.00
+plant 8 crop=2 msg=播下白菜（-3文，-1体力）。
+same-day tired replant plot8 day=5 jar=0 basket=9 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c2 d3 f3 wfalse last2 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d1 f3 wfalse last2 hfalse rfalse 5:c-1 d0 f3 wfalse last2 hfalse rfalse 6:c2 d2 f3 wfalse last2 hfalse rfalse 7:c2 d2 f3 wfalse last2 hfalse rfalse 8:c2 d0 f2 wfalse last2 htrue rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-17-same-day-replant err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=5 msg_left=0.00
+water 8 watered=true msg=浇了水（-1体力），长势更好。
+harvest 2 fert=2 crop=-1 last=2 h=true r=false msg=收获了白菜 × 1，放进背篓！ 连作使肥力降至2（换种或休耕可恢复）。
+fertility 2 empty plot2 day=5 jar=0 basket=10 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c-1 d0 f2 wfalse last2 htrue rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d1 f3 wfalse last2 hfalse rfalse 5:c-1 d0 f3 wfalse last2 hfalse rfalse 6:c2 d2 f3 wfalse last2 hfalse rfalse 7:c2 d2 f3 wfalse last2 hfalse rfalse 8:c2 d0 f2 wtrue last2 htrue rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+water 6 watered=true msg=浇了水（-1体力），长势更好。
+water 7 watered=true msg=浇了水（-1体力），长势更好。
+feed 一键拨入 2 样进米缸：米缸现有 4 份口粮，够今晚一家4口吃饱！ jar=4 need=4 basket=8
+overnight day=6 msg=第6天到了！体力已回满。 rainy_cleared welfare=85.0
+harvest 6 fert=2 crop=-1 last=2 h=true r=false msg=收获了白菜 × 1，放进背篓！ 连作使肥力降至2（换种或休耕可恢复）。
+fertility 2 empty plot6 day=6 jar=0 basket=9 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c-1 d0 f2 wfalse last2 hfalse rfalse 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d2 f3 wfalse last2 hfalse rfalse 5:c-1 d0 f3 wfalse last2 hfalse rtrue 6:c-1 d0 f2 wfalse last2 htrue rfalse 7:c2 d3 f3 wfalse last2 hfalse rfalse 8:c2 d2 f2 wfalse last2 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+harvest 7 fert=2 crop=-1 last=2 h=true r=false msg=收获了白菜 × 1，放进背篓！ 连作使肥力降至2（换种或休耕可恢复）。
+plant 7 crop=3 msg=播下萝卜（-3文，-1体力）。
+water 7 watered=true msg=浇了水（-1体力），长势更好。
+water 8 watered=true msg=浇了水（-1体力），长势更好。
+feed 一键拨入 2 样进米缸：米缸现有 4 份口粮，够今晚一家4口吃饱！ jar=4 need=4 basket=8
+overnight day=7 msg=第7天到了！体力已回满。 rainy_cleared welfare=89.0
+tired ripe plot8 day=7 jar=0 basket=8 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c-1 d0 f3 wfalse last2 hfalse rtrue 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d3 f3 wfalse last2 hfalse rfalse 5:c-1 d0 f3 wfalse last2 hfalse rtrue 6:c-1 d0 f2 wfalse last2 hfalse rfalse 7:c3 d2 f2 wfalse last2 hfalse rfalse 8:c2 d3 f2 wfalse last2 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-10-tired-ripe err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=7 msg_left=0.00
+plant 6 crop=2 msg=播下白菜（-3文，-1体力）。
+unrested tired replant plot6 day=7 jar=0 basket=8 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c-1 d0 f3 wfalse last2 hfalse rtrue 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d3 f3 wfalse last2 hfalse rfalse 5:c-1 d0 f3 wfalse last2 hfalse rtrue 6:c2 d0 f2 wfalse last2 hfalse rfalse 7:c3 d2 f2 wfalse last2 hfalse rfalse 8:c2 d3 f2 wfalse last2 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-16b-unrested-tired-replant err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=7 msg_left=0.00
+harvest 8 fert=1 crop=-1 last=2 h=true r=false msg=收获了白菜 × 1，放进背篓！ 地力降至1，这块地该休耕了！
+fertility 1 just harvested plot8 day=7 jar=0 basket=9 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c-1 d0 f3 wfalse last2 hfalse rtrue 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d3 f3 wfalse last2 hfalse rfalse 5:c-1 d0 f3 wfalse last2 hfalse rtrue 6:c2 d0 f2 wfalse last2 hfalse rfalse 7:c3 d2 f2 wfalse last2 hfalse rfalse 8:c-1 d0 f1 wfalse last2 htrue rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-08b-fertility-1 err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=7 msg_left=0.00
+water 7 watered=true msg=浇了水（-1体力），长势更好。
+feed 一键拨入 2 样进米缸：米缸现有 4 份口粮，够今晚一家4口吃饱！ jar=4 need=4 basket=7
+overnight day=8 msg=第8天到了！体力已回满。 rainy_cleared welfare=93.0
+harvest 7 fert=3 crop=-1 last=3 h=true r=false msg=收获了萝卜 × 2，放进背篓！ 轮作养地，肥力升至3。
+rotation back to 3 plot7 day=8 jar=0 basket=9 | 0:c-1 d0 f3 wfalse last-1 hfalse rtrue 1:c-1 d0 f3 wfalse last-1 hfalse rtrue 2:c-1 d0 f3 wfalse last2 hfalse rtrue 3:c-1 d0 f3 wfalse last-1 hfalse rtrue 4:c2 d3 f3 wfalse last2 hfalse rfalse 5:c-1 d0 f3 wfalse last2 hfalse rtrue 6:c2 d1 f2 wfalse last2 hfalse rfalse 7:c-1 d0 f3 wfalse last3 htrue rfalse 8:c-1 d0 f1 wfalse last2 hfalse rfalse 9:c-1 d0 f3 wfalse last-1 hfalse rtrue 10:c-1 d0 f3 wfalse last-1 hfalse rtrue 11:c-1 d0 f3 wfalse last-1 hfalse rtrue 12:c-1 d0 f3 wfalse last-1 hfalse rtrue 13:c-1 d0 f3 wfalse last-1 hfalse rtrue 14:c-1 d0 f3 wfalse last-1 hfalse rtrue
+shot 013-13-rotation-back-to-3 err=0 size=(1280, 720) sample=(0.6863, 0.7176, 0.6549, 1.0) day=8 msg_left=0.00
