@@ -1,7 +1,7 @@
 # Story 017: 市场拟卖份数点按与长按连调
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: M

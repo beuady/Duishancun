@@ -1,0 +1,86 @@
+map ready: true
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+forage wild 0 -> 1 stamina=9 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 1 -> 2 stamina=6 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 2 -> 3 stamina=3 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 3 -> 4 stamina=0 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+portal from res://src/world/maps/map_mountain.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+overnight day 1 -> 2 msg=第2天到了！体力已回满。
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+forage wild 4 -> 5 stamina=9 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 5 -> 6 stamina=6 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 6 -> 7 stamina=3 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 7 -> 8 stamina=0 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+portal from res://src/world/maps/map_mountain.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+gathered wild=8 caomi=2 basket=10
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMarket now res://src/world/maps/map_market.tscn
+market mode=2 qty=1
+market rows=2
+row 0 kind=crop
+row 1 kind=wild
+selected cursor=1 available=8 qty=1
+PASS open qty is 1
+shot 01-open-qty-1 err=0 qty=1 money=50
+PASS tap D -> 2
+shot 02-tap-d-qty-2 err=0 qty=2 money=50
+PASS tap A -> 1
+shot 03-tap-a-qty-1 err=0 qty=1 money=50
+PASS tap did not sell
+PASS hold d press -> 2
+shot 04-hold-d-press-2 err=0 qty=2 money=50
+PASS hold d pause stays 2
+shot 05-hold-d-pause-2 err=0 qty=2 money=50
+shot 06-hold-d-qty-3 err=0 qty=3 money=50
+shot 07-hold-d-qty-4 err=0 qty=4 money=50
+shot 08-hold-d-qty-5 err=0 qty=5 money=50
+PASS hold increase d did not sell
+PASS hold d saw 3 4 5
+PASS hold right press -> 2
+shot 04-hold-right-press-2 err=0 qty=2 money=50
+PASS hold right pause stays 2
+shot 05-hold-right-pause-2 err=0 qty=2 money=50
+shot 06-hold-right-qty-3 err=0 qty=3 money=50
+shot 07-hold-right-qty-4 err=0 qty=4 money=50
+shot 08-hold-right-qty-5 err=0 qty=5 money=50
+PASS hold increase right did not sell
+PASS hold right saw 3 4 5
+PASS hold a press -> 5
+shot 09-hold-a-press-5 err=0 qty=5 money=50
+PASS hold a pause stays 5
+shot 10-hold-a-qty-4 err=0 qty=4 money=50
+shot 11-hold-a-qty-2 err=0 qty=2 money=50
+PASS hold decrease a did not sell
+PASS hold a decreased from 6 to 2
+PASS hold left press -> 5
+shot 09-hold-left-press-5 err=0 qty=5 money=50
+PASS hold left pause stays 5
+shot 10-hold-left-qty-4 err=0 qty=4 money=50
+shot 11-hold-left-qty-2 err=0 qty=2 money=50
+PASS hold decrease left did not sell
+PASS hold left decreased from 6 to 2
+PASS clamp max stays 8
+shot 12-clamp-max err=0 qty=8 money=50
+PASS clamp min stays 1
+shot 13-clamp-min err=0 qty=1 money=50
+PASS clamp did not sell
+shot 14-release-d-qty-4 err=0 qty=4 money=50
+PASS release D stays 4
+shot 15-release-d-after-1s err=0 qty=4 money=50
+PASS release A stays 2
+shot 16-release-a-after-1s err=0 qty=2 money=50
+PASS release did not sell
+PASS D+Right press stays one step at 2
+D+Right 3->5 ms=154
+PASS D+Right not doubled
+shot 17-same-dir-d-right err=0 qty=5 money=50
+shot 18-same-dir-a-left err=0 qty=4 money=50
+PASS A+Left same direction
+PASS last press A wins and steps once
+shot 19-last-press-a err=0 qty=4 money=50
+PASS earlier D does not resume
+PASS same dir and last press did not sell
+PASS echo D ignored
+empty open mode=2 rows=0
+PASS empty list no money change
+shot 20-empty-list err=0 qty=0 money=195
+failed=0
