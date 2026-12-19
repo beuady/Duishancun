@@ -2,7 +2,7 @@
 
 > **Status**: Approved
 > **Author**: user + agents
-> **Last Updated**: 2026-12-17
+> **Last Updated**: 2026-12-19
 > **Last Verified**: 2026-12-17
 > **Implements Pillar**: 攒够钱，老瓦房才盖得成两层红砖楼；安居归零，这一家就散了（`design/game-brief.md` Goal & fail state；无 `game-pillars.md`）
 
@@ -145,7 +145,7 @@
 
 - 三档房屋在预留区内用不同轮廓或颜色标签：老瓦房、修院、两层红砖楼。不替换成最终立绘。
 - 结局面板与失败面板沿用现在的位置和「按 R 重开」。结局标题用「安居乐业」。失败标题用「一家挨饿散伙」。
-- 音效属 Cut。
+- 修院成功时有短音。胜负面板出现后 BGM 停掉，播短收束音；没有突然巨响，也没有另起的战斗式终曲。胜负仍看面板。不改胜负条件。细则见 `design/quick-specs/audio-bgm-2026-12-19.md`。
 
 ## Game Feel
 

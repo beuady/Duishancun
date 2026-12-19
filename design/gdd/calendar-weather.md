@@ -87,7 +87,7 @@
 
 - **晴天 vs 雨天**：天空色从晴朗浅蓝切换为阴雨灰蓝，并绘制沿斜向下落的斜雨丝循环（参考 `main.gd` `_draw_rain()`，需注意 Godot 4.7 CanvasItem 线条无默认抗锯齿，保持清晰线宽）。雨丝分成远近两层；晴天仍不画。雨丝只画在顶栏下沿到底栏上沿之间。现行 `1280×720` 下可玩带是 `y = 54` 到 `y = 624`。下端到达 `y = 624` 后从 `y = 54` 接回。雨丝只从画面上方进入可玩区，不从左右侧面飞进来。向左走出左缘后，下次纵向接回时横向位置加画面宽度，从右上方再进入。右侧外预留的雨丝也只从画面上方进入，不从右缘中段滑入。农田家园、菜市场、堆山三张地图同一套雨。不改下雨概率、自动浇水、雨天播种即湿。细则见 `design/quick-specs/rain-anim-2026-12-19.md`。
 - **赶集日视觉**：大平镇菜市场标题高亮为黄色并显示「【赶集！】」及当日 3 种热销作物名称。
-- **音效**：首版 Cut 雨声与集市环境音。不加雨声。
+- **音效**：雨天换到对应地图的雨天 BGM，并播一条三张地图共用的雨声循环 `amb_weather_rain_loop`。三张地图各有底噪。晴雨仍先看顶栏、天空色和雨丝；关掉声音后仍须能判断天气。赶集日不在菜市场曲上加市井节奏层。不改下雨概率、自动浇水、雨天播种即湿。细则见 `design/quick-specs/audio-bgm-2026-12-19.md`。
 
 ## Game Feel
 
@@ -105,7 +105,7 @@
 | Core Rules #2 | 农耕与地力（6） | 雨天全田自动湿润，生长按已浇水 `+2` 结算 | `design/gdd/farming-soil.md` / `story-001` |
 | Core Rules #3 | 市场与动态定价（9） | 赶集日 `1.6x` 叠在压价后价格上，不取消压价 | `design/gdd/market-pricing.md` / `story-004` |
 | Core Rules #1 | 体力与过夜结算（5） | 过夜结算中刷新天气与赶集条件 | `design/gdd/stamina-day-cycle.md` / `story-001` |
-| Visual/Audio Requirements | HUD 与可读性反馈（12） | 雨天斜雨丝下落循环，晴天不画，不加雨声 | `design/gdd/hud-feedback.md` / `rain-anim-2026-12-19.md` |
+| Visual/Audio Requirements | HUD 与可读性反馈（12） | 雨天斜雨丝下落循环，晴天不画；雨声只陪伴，晴雨仍靠画面 | `design/gdd/hud-feedback.md` / `rain-anim-2026-12-19.md` / `audio-bgm-2026-12-19.md` |
 
 ## Acceptance Criteria
 

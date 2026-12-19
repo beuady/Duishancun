@@ -2,7 +2,7 @@
 
 > **Status**: Draft
 > **Created**: 2026-12-17
-> **Last Updated**: 2026-12-17
+> **Last Updated**: 2026-12-19
 > **Source Concept**: design/game-brief.md（workflow: minimal）
 
 ---
@@ -17,7 +17,7 @@
 - **经济与加工**：大平镇菜市场同一作物卖多会压价、隔天回涨；余粮加工成不易腐烂的腌菜、干菜。
 - **目标与反馈**：攒钱依次升级老瓦房 → 修院（200 文，大娃成婚）→ 两层红砖楼（500 文，二娃成婚）；盖成两层红砖楼且安居 ≥ 80 时达成安居乐业；安居归零则失败重开。HUD 需让压价、米缸、地力状态清晰可见。
 
-全部 12 个系统都属于 MVP。设计时应优先保证 Foundation 与 Core 层的取舍成立（米缸、背篓、过夜结算），再叠加市场、地力与加工等深度。
+全部 12 个系统都属于 MVP。设计时应优先保证 Foundation 与 Core 层的取舍成立（米缸、背篓、过夜结算），再叠加市场、地力与加工等深度。音效与背景音乐是 Presentation / Polish 层的小系统，不计入这 12 个 MVP：只播声音，不改体力、价格、天气概率、过夜步骤或胜负条件。
 
 ---
 
@@ -37,6 +37,7 @@
 | 10 | 余粮加工 | Economy | MVP | Approved | design/gdd/food-processing.md | 7, 4, 5, 1 |
 | 11 | 家园升级与胜负 | Progression | MVP | Approved | design/gdd/homestead-progression.md | 8, 9 |
 | 12 | HUD 与可读性反馈 (inferred) | UI | MVP | Approved | design/gdd/hud-feedback.md | 3, 5, 6, 7, 8, 9 |
+| 13 | 音效与背景音乐 | Polish | 本版小系统 | Approved | design/quick-specs/audio-bgm-2026-12-19.md | 2, 3, 4, 5, 12 |
 
 ---
 
@@ -53,6 +54,7 @@
 | **Economy** | Resource creation and consumption | 1 作物数据、7 背篓库存、8 米缸安居、9 市场定价、10 余粮加工 |
 | **Progression** | How the player grows over time | 11 家园升级与胜负 |
 | **UI** | Player-facing information displays | 12 HUD 与反馈 |
+| **Polish** | Companion presentation that does not change rules | 13 音效与背景音乐 |
 
 ---
 
@@ -67,7 +69,7 @@
 
 **MVP（12 项）**：本版范围即 `design/game-brief.md` 的 Features 列表加上目标与失败条件、HUD。Vertical Slice、Alpha 为空。
 
-**Full Vision（不纳入本索引）**：留种、季节、更多作物、天气病虫害、菜单、存档、美术、音效、NPC 对话、成就、多人。这些在 Brief 的 Out of scope 中明确排除。
+**Full Vision（不纳入本索引）**：留种、季节、更多作物、天气病虫害、菜单、存档、美术、NPC 对话、成就、多人。这些在 Brief 的 Out of scope 中明确排除。音效与背景音乐本版要做，见上表第 13 项，不放在 Full Vision。
 
 ---
 
@@ -101,7 +103,7 @@
 
 ### Polish Layer (depends on everything)
 
-（无。本版不设 Polish 层系统。）
+1. 音效与背景音乐 — depends on: 2, 3, 4, 5, 12。Presentation / Polish 层小系统。只播 6 条全新分地图晴雨 BGM、共用雨声、三张地图底噪和必做短音，不改玩法判定。关键玩法仍靠画面。
 
 ---
 
@@ -123,6 +125,7 @@
 | 10 | 余粮加工 | MVP | Feature | game-designer | M |
 | 11 | 家园升级与胜负 | MVP | Feature | game-designer | S |
 | 12 | HUD 与可读性反馈 | MVP | Presentation | ux-designer | M |
+| 13 | 音效与背景音乐 | 本版小系统 | Polish | sound-designer | M |
 
 Effort 估计：S = 1 次设计会话，M = 2–3 次，L = 4 次及以上。
 
@@ -151,10 +154,10 @@ Effort 估计：S = 1 次设计会话，M = 2–3 次，L = 4 次及以上。
 
 | Metric | Count |
 |--------|-------|
-| Total systems identified | 12 |
-| Design docs started | 12 |
-| Design docs reviewed | 12 |
-| Design docs approved | 12 |
+| Total systems identified | 13 |
+| Design docs started | 13 |
+| Design docs reviewed | 13 |
+| Design docs approved | 13 |
 | MVP systems designed | 12/12 |
 | Vertical Slice systems designed | 0/0 |
 

@@ -2,7 +2,7 @@
 
 > **Status**: Approved
 > **Author**: user + agents
-> **Last Updated**: 2026-12-17
+> **Last Updated**: 2026-12-19
 > **Last Verified**: 2026-12-17
 > **Implements Pillar**: 同一样菜卖多了压价，想多赚得换着卖（`design/game-brief.md` Hooks & Feature 4；无 `game-pillars.md`）
 
@@ -153,7 +153,7 @@ quoted = max(1, round(base * ratio_milli * (8 若 hot 否则 5) / 5000))
 - 赶集日沿用日程系统：菜市场标题黄色，并写出「赶集」和 1.6 倍。热销行带「热销」标记。
 - 变蔫行在菜名后带「蔫」。
 - 压价不靠红闪吓唬人。低于基础价时，当前价旁边写出基础价，让落差可读。
-- 音效属本版 Cut。
+- 卖出成功时有卖出音，同时存钱、背篓和短消息仍更新。不因压价播放警报声。赶集日不在菜市场晴雨曲上加市井节奏层。不改卖价。细则见 `design/quick-specs/audio-bgm-2026-12-19.md`。
 
 ## Game Feel
 

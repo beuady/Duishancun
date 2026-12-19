@@ -2,7 +2,7 @@
 
 > **Status**: Approved
 > **Author**: user + agents
-> **Last Updated**: 2026-12-17
+> **Last Updated**: 2026-12-19
 > **Last Verified**: 2026-12-17
 > **Implements Pillar**: 吃不完的菜做成不烂的高价货，但要花今天的力气（`design/game-brief.md` Hooks & Feature 6；无 `game-pillars.md`）
 
@@ -139,7 +139,7 @@ unit_price   = max(1, round(1.5 * (计价1 + 计价2)))
 
 - 腌菜在列表里用作物色块加一个「腌」字，不新做一套图标（美术属 Cut）。
 - `PickleJar` 在农田家园院子里，位置沿用 `world-map.md` 的 `(5,7)`，只作地标。
-- 音效属 Cut。
+- 腌菜成功时有短音；体力不够时播没体力拒绝音，画面提示仍在。缺原料不另做拒绝音，只保留现行短消息。不改加工数值。细则见 `design/quick-specs/audio-bgm-2026-12-19.md`。
 
 ## Game Feel
 

@@ -2,11 +2,12 @@
 
 > **Location**: `design/audio/sound-bible.md`
 > **Owned By**: 声音设计（`team.size: individual`，本轮不另开音频指导编制）
-> **Status**: 待审
+> **Status**: 已通过
 > **Date**: 2026-12-19
+> **Review**: 复审提交 `b2d61a5`。对照设计提交 `32ca014`。
 > **Related**: `design/audio/audio-duishancun.md`、`design/quick-specs/audio-bgm-2026-12-19.md`
 
-本圣经描述堆山村以后该有的声音。现行简报 Out of scope 仍写音效不做，各 GDD 仍写音效 Cut。审核通过前，那些正文保持原样；本文件不代替通过后的范围改写。
+本圣经描述堆山村该有的声音。审核已通过。简报、系统索引和各 GDD 的范围句按已通过声音设计同步。
 
 ## Audio Vision
 
