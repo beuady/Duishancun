@@ -45,3 +45,6 @@ brief 的 6 条 Features：
 | 10 | 10 余粮加工 | 006 余粮加工：腌菜 / 干菜 | Feature | Integration | Complete | N/A |
 | 11 | 11 家园升级与胜负 | 010 家园升级与胜负：攒钱盖房、安居乐业或一家散伙 | Feature | Logic | Complete | N/A |
 | 12 | 12 HUD 与可读性反馈 | 无独立 story（跨 story 收尾，见 Build order 第 4 步） | Presentation | — | — | N/A |
+| 13 | 6 农耕与地力 / 12 HUD 与可读性反馈 | 011 先补地：空地浅垄与地累留在地上 | Presentation | Visual/Feel | Ready | N/A |
+| 14 | 6 农耕与地力 / 12 HUD 与可读性反馈 | 012 先补地：刚收完、还没歇成与休耕留在地上 | Presentation | Visual/Feel | Ready | N/A |
+| 15 | 6 农耕与地力 / 12 HUD 与可读性反馈 | 013 先补地：作物叠层、可收标与禁挡 | Presentation | Visual/Feel | Ready | N/A |
