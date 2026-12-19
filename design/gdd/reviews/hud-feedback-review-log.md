@@ -61,3 +61,40 @@ Reviewed-Content-Hash: design/art/opening-guidance-visual-2026-12-19.md 1eb553ab
 Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
 Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
 Reviewed-Content-Hash: production/qa/evidence/opening-hints/evidence.md 1f5f7882310b6882af540501ee621ee25a4973d2
+
+## Review — 2026-12-19 — Verdict: APPROVED
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 0 | Recommended: 6
+Summary: 独立复审提交 `e647d42` 对 `hud-feedback.md` 的开局引导修订。上一轮三处阻塞已消除：行动句不再画进底栏上方 `hint_text`，站在 Spawn 时现行 `hint_text` 保持空，行动句贴西田旁；结束条件改为近田或本局首次播种先到，禁止用「尚未近田、也尚未播种」决定显示，同一局里走路、切图、过夜不再唤回，按 R 后才再出现；「盖成红砖楼」开局第一眼不得出现，第一次过夜与第一次打开院内面板先到先出现。与已通过玩法规格 `4acf250`、视觉规格 `4d703fd`、brief First minute 及已通过的 `movement-interaction.md` 对齐。玩法数值、底栏 96、顶栏 54、互动半径、Spawn 规则未改。新增开局 AC 可对着 1280×720 截图判定有没有那句、该不该在。workflow 为 minimal，缺 Player Fantasy 不阻塞。
+Prior verdict resolved: Yes
+Findings:
+- [RECOMMENDED] Acceptance Criteria: 开局第一眼 AC 已核行动句不在 `hint_text` 且 Spawn 时 `hint_text` 为空，但未写「贴西田旁、不挡西田北排」；位置仍以视觉规格 §3.3 为准。
+- [RECOMMENDED] Acceptance Criteria: 未单列站在 Spawn 按 E / 按 T 后行动句仍在，也未单列第一次成功播种后底栏键位行恢复且行动句不在。
+- [RECOMMENDED] Acceptance Criteria: 关面板恢复未写：若此前已第一次打开院内面板，允许同时看到已出现的「盖成红砖楼」短句。
+- [RECOMMENDED] Acceptance Criteria: 按 R 重开只核行动句再出现，未重核 Spawn 时 `hint_text` 为空、开局第一眼不得出现「盖成红砖楼」。
+- [RECOMMENDED] States and Transitions: `MARKET` 仍只写「同上，加卖菜面板」，未写开局引导未结束时行动句是否仍画。
+- [RECOMMENDED] 跨文档: `stamina-day-cycle.md` 仍写顶栏次行显示最新 `daily_report` 全文，未排除第 1 天开局长句。本条为上一轮未写入建议，不阻塞本次通过。
+Reviewed-Content-Hash: design/gdd/hud-feedback.md 79b8511ba059141a362e90ab608129a9cf1a96f3
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/game-brief.md 95fbab021634367bc469ee2ecd70464dc333cc82
+Reviewed-Content-Hash: design/quick-specs/opening-guidance-2026-12-19.md 2206b22d3633cd0503008afbf15071719f6c3494
+Reviewed-Content-Hash: design/art/opening-guidance-visual-2026-12-19.md 1eb553ab183261bc502ea9eb64a809dcdcd80a4e
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 9a7c1a97a0eb52fa0b0b0b704ccb756e28121aad
+Reviewed-Content-Hash: design/gdd/stamina-day-cycle.md 3925fc37d1aaa831db0c558afc011fa8f8f54048
+Reviewed-Content-Hash: design/gdd/calendar-weather.md 591a43aae0fcf94d1608b325e5145e2099a28688
+Reviewed-Content-Hash: design/gdd/farming-soil.md e8f39f8df865c8cf1aea0cc6fc7d63a822e28147
+Reviewed-Content-Hash: design/gdd/basket-inventory.md 730c0804ff96255baea8d4de79390203da8c6e3d
+Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5977a23df33af667e
+Reviewed-Content-Hash: design/gdd/market-pricing.md 008d051eda9ae81596923a2e2a73053e13ee09a7
+Reviewed-Content-Hash: design/gdd/food-processing.md facecd9f5de5fa3e7444ba94bfd2b89f078e7e12
+Reviewed-Content-Hash: design/gdd/homestead-progression.md bcdbfa43fc029085d791734b335ff3ffe6702f79
+Reviewed-Content-Hash: design/gdd/crop-item-data.md f3ba66184d4e93e3abf4674d3368a0b2295853e6
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+Reviewed-Content-Hash: production/qa/evidence/opening-hints/evidence.md 1f5f7882310b6882af540501ee621ee25a4973d2
+
