@@ -91,6 +91,7 @@ func reset() -> void:
 	rice_jar.reset(config.crops.size())
 	for crop_id in config.start_rice_jar:
 		rice_jar.deposit_crop(config.crop_index_by_id[crop_id], int(config.start_rice_jar[crop_id]))
+	market_stall.reset()
 	ending_shown = false
 	is_game_over = false
 	milestones.clear()
@@ -373,7 +374,7 @@ func sell_crop(crop_index: int, count: int, wilted: bool = false) -> String:
 	var label := _crop_label(crop, wilted)
 	if available <= 0:
 		return "背篓里没有%s可卖（米缸里的口粮不会出售）。" % label
-	var result := market_stall.quote_crop_sale(
+	var result := market_stall.commit_crop_sale(
 		crop_index, count, available, is_market_day, hot_crop_indices, wilted
 	)
 	var sold: int = result["sold"]
@@ -385,12 +386,17 @@ func sell_crop(crop_index: int, count: int, wilted: bool = false) -> String:
 		basket.take_fresh(crop_index, sold)
 	var revenue: int = result["revenue"]
 	var unit_price: int = result["unit_price"]
+	var next_price: int = result["next_price_after_sale"]
 	money += revenue
 	total_earned += revenue
 	var tag := "（赶集热销！）" if is_market_day and hot_crop_indices.has(crop_index) else ""
 	var wilt_tag := "（变蔫半价）" if wilted else ""
-	return "卖出%s × %d（单价%d文），入账 %d 文！%s%s" % [
-		label, sold, unit_price, revenue, wilt_tag, tag]
+	var price_note := "（已到收购下限%d文）" % next_price if market_stall.price_board.is_at_floor(crop_index) else "（下份%d文）" % next_price
+	if sold == 1:
+		return "卖出%s × 1（单价%d文），入账 %d 文！%s%s%s" % [
+			label, unit_price, revenue, wilt_tag, tag, price_note]
+	return "卖出%s × %d（首份%d文），入账 %d 文！%s%s%s" % [
+		label, sold, unit_price, revenue, wilt_tag, tag, price_note]
 
 
 ## Shortcut: sells every fresh or wilted unit of `crop_index` in the basket.
@@ -647,8 +653,8 @@ func _basket_short_message(incoming: int) -> String:
 # --- The overnight ---------------------------------------------------------
 
 ## One overnight. Order: new day and stamina, growth, dinner, then basket
-## spoilage, then weather. A dinner that ends the game returns before spoilage
-## and before the new weather. Price recovery is not this story.
+## spoilage, then market price recovery, then weather. A dinner that ends the
+## game returns before spoilage, price recovery, and the new weather.
 ## Returns how many basket portions wilted, or 0 when the night stopped early.
 func _advance_day() -> int:
 	if _settling:
@@ -664,6 +670,7 @@ func _advance_day() -> int:
 		_settling = false
 		return 0
 	var spoiled := basket.advance_spoilage(config.crops)
+	market_stall.recover_overnight()
 	_roll_day_conditions()
 	var weather_note := "今日下雨（全田自动浇水）" if is_rainy else "今日晴朗"
 	var market_note := ""

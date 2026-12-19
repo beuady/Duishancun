@@ -85,6 +85,12 @@ var hot_multiplier: float
 var hot_crop_count: int
 var wild_goods_price: int
 var wild_goods_market_price: int
+## Permille of base price lost per unit sold in the same cycle (80 = -8%).
+var market_drop_milli: int
+## Permille floor relative to base price (400 = 40%).
+var market_floor_milli: int
+## Permille recovered toward base price each overnight (200 = +20%).
+var market_recover_milli: int
 
 # --- Player ----------------------------------------------------------------
 var player_speed: float
@@ -184,6 +190,16 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	config.hot_crop_count = int(market_data["hot_crop_count"])
 	config.wild_goods_price = int(market_data["wild_goods_price"])
 	config.wild_goods_market_price = int(market_data["wild_goods_market_price"])
+	assert(market_data.has("drop_milli"), "GameConfig: market.drop_milli is required")
+	assert(market_data.has("floor_milli"), "GameConfig: market.floor_milli is required")
+	assert(market_data.has("recover_milli"), "GameConfig: market.recover_milli is required")
+	config.market_drop_milli = int(market_data["drop_milli"])
+	config.market_floor_milli = int(market_data["floor_milli"])
+	config.market_recover_milli = int(market_data["recover_milli"])
+	assert(config.market_floor_milli > 0 and config.market_floor_milli < 1000,
+		"GameConfig: market.floor_milli must be in (0, 1000)")
+	assert(config.market_drop_milli > 0, "GameConfig: market.drop_milli must be > 0")
+	assert(config.market_recover_milli > 0, "GameConfig: market.recover_milli must be > 0")
 
 	var player_data: Dictionary = data["player"]
 	config.player_speed = float(player_data["speed"])

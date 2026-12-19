@@ -72,7 +72,10 @@
     "hot_multiplier": 1.6,
     "hot_crop_count": 3,
     "wild_goods_price": 14,
-    "wild_goods_market_price": 18
+    "wild_goods_market_price": 18,
+    "drop_milli": 80,
+    "floor_milli": 400,
+    "recover_milli": 200
   },
   "player": {
     "speed": 80.0,

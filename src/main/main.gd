@@ -641,6 +641,7 @@ func _draw_market_panel() -> void:
 		HORIZONTAL_ALIGNMENT_LEFT, 840, 15, JAR_OK_TEXT)
 
 	var rows := _market_rows()
+	var selected_detail := ""
 	if rows.is_empty():
 		_canvas.draw_string(_font, Vector2(220, 230),
 			"背篓里空空的。先回家收菜、上堆山采货，或回自家院里从米缸拨点出来。",
@@ -662,6 +663,7 @@ func _draw_market_panel() -> void:
 			var unit_price := 0
 			var revenue := 0
 			var hot_tag := ""
+			var price_str := ""
 			var line_color := Color.WHITE
 			var qty := _market_sell_count if selected else 1
 			if crop_index == WILD_GOODS_ITEM_ID:
@@ -670,6 +672,7 @@ func _draw_market_panel() -> void:
 				unit_price = _world.get_wild_goods_price()
 				revenue = unit_price * qty
 				hot_tag = "【赶集】" if _world.is_market_day else ""
+				price_str = "单价:%d文" % unit_price
 			else:
 				var crop: CropType = _config.crops[crop_index]
 				item_name = "%s(蔫)" % crop.display_name if wilted else crop.display_name
@@ -678,18 +681,33 @@ func _draw_market_panel() -> void:
 				available = _market_available_for(row)
 				var quote := _world.quote_basket_sale(crop_index, qty, wilted)
 				unit_price = int(quote["unit_price"])
+				var base_price := int(quote["base_price"])
 				revenue = int(quote["revenue"])
+				var at_floor: bool = quote["at_floor"]
+				var next_one := int(quote["next_price_after_one"])
 				if _world.is_market_day and _world.hot_crop_indices.has(crop_index):
 					hot_tag = "【热销】"
 				if wilted:
 					line_color = WILTED_TEXT
-			var line := "%s%s%s   背篓:%d   单价:%d文   拟卖:%d份（+%d文）" % [
-				prefix, item_name, hot_tag, available, unit_price, qty, revenue]
+				price_str = "单价:%d文(基%d)" % [unit_price, base_price]
+				if selected:
+					if at_floor:
+						selected_detail = "%s：已到收购下限（%d文/份，基础价%d文）" % [
+							item_name, unit_price, base_price]
+					else:
+						selected_detail = "%s：再卖 1 份是 %d 文（基础价 %d 文，隔夜回涨）" % [
+							item_name, next_one, base_price]
+			var line := "%s%s%s   背篓:%d   %s   拟卖:%d份（+%d文）" % [
+				prefix, item_name, hot_tag, available, price_str, qty, revenue]
 			_canvas.draw_string(_font, Vector2(224, row_y), line,
 				HORIZONTAL_ALIGNMENT_LEFT, 830, 16, line_color)
 			row_y += 30.0
 
-	_canvas.draw_string(_font, Vector2(220, 474), "当前存钱：%d 文" % _world.money,
+	if selected_detail != "":
+		_canvas.draw_string(_font, Vector2(220, 448), selected_detail,
+			HORIZONTAL_ALIGNMENT_LEFT, 840, 15, REPORT_TEXT)
+
+	_canvas.draw_string(_font, Vector2(220, 478), "当前存钱：%d 文" % _world.money,
 		HORIZONTAL_ALIGNMENT_LEFT, 840, 16, Color(1.0, 0.94, 0.65))
 	_canvas.draw_string(_font, Vector2(220, 514),
 		"W/S选作物   A/D调份数   E/空格卖出所选份数   F卖出该作物全部   Esc/Q离开",

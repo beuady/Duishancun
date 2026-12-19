@@ -1,12 +1,12 @@
 # Story 004: 市场会压价：卖多了跌价、隔天回涨
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Feature
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: [set by /dev-story when implementation begins]
+> **Last Updated**: 2026-12-19
 
 ## Context
 
@@ -30,12 +30,12 @@
 
 *From `design/game-brief.md`（Goal & fail state 与本条 Features 项）：*
 
-- [ ] 每种作物有基础价；同一周期内每卖出 1 份，该作物收购价按固定比例下滑（默认每份 −8%，下限为基础价的 40%）。
-- [ ] 压价按作物独立计算：卖红苔菜不影响白菜的收购价。
-- [ ] 每过一次夜，各作物收购价向基础价回涨一档（默认 +20% 基础价），直到恢复。
-- [ ] 赶集日（每 3 天）的 1.6x 热销价叠加在当日压价后的价格上，但不会取消压价。
-- [ ] 卖菜界面显示每种作物的当前收购价，玩家在卖之前看得见压价。
-- [ ] 压价生效后，「一次全卖同一种作物」的净入明显低于「分批或换样卖」，玩家能自己发现。
+- [x] 每种作物有基础价；同一周期内每卖出 1 份，该作物收购价按固定比例下滑（默认每份 −8%，下限为基础价的 40%）。
+- [x] 压价按作物独立计算：卖红苔菜不影响白菜的收购价。
+- [x] 每过一次夜，各作物收购价向基础价回涨一档（默认 +20% 基础价），直到恢复。
+- [x] 赶集日（每 3 天）的 1.6x 热销价叠加在当日压价后的价格上，但不会取消压价。
+- [x] 卖菜界面显示每种作物的当前收购价，玩家在卖之前看得见压价。
+- [x] 压价生效后，「一次全卖同一种作物」的净入明显低于「分批或换样卖」，玩家能自己发现。
 
 ---
 
@@ -62,11 +62,12 @@
 
 ## Files
 
-*计划中的文件；`/dev-story` 会用实际改动的文件替换本表。*
-
+- `data/config.json`
+- `src/config/game_config.gd`
 - `src/market/price_board.gd`
-
-（`qa.level: minimal` — 不写测试文件）
+- `src/market/market_stall.gd`
+- `src/world/farm_world.gd`
+- `src/main/main.gd`
 
 ---
 
@@ -74,12 +75,12 @@
 
 来源：`production/qa/qa-plan-sprint-001-2026-12-17.md`。`qa.level: minimal`，不要求自动化测试。−8% 按基础价（千分比每份 −80，下限 400，过夜 +200）。手测：
 
-- [ ] 每种作物有基础价。同一周期内每卖出 1 份，该作物收购价下降基础价的 8%，不低于基础价的 40%。
-- [ ] 压价按作物分开。卖红苔菜之后，白菜的收购价不变。
-- [ ] 每过一夜，各作物收购价向基础价回升一档，幅度为基础价的 20%，直到回到基础价。没有过夜时价格不回升。
-- [ ] 赶集日（每 3 天）的 1.6x 乘在当天已经压过的价格上，不会把价格拉回未压价的基础价。
-- [ ] 卖菜界面在确认卖出之前显示该作物的当前收购价。压价之后，这个数字低于基础价。
-- [ ] 一次卖掉多份同一种的实收，低于按卖出前单价乘以份数。基础价 7 的白菜、未压价、非赶集：第一份 7 文、第二份 6 文，合计 13 文，不是 14 文。换一种卖时，另一种仍按自己的基础价。
+- [x] 每种作物有基础价。同一周期内每卖出 1 份，该作物收购价下降基础价的 8%，不低于基础价的 40%。
+- [x] 压价按作物分开。卖红苔菜之后，白菜的收购价不变。
+- [x] 每过一夜，各作物收购价向基础价回升一档，幅度为基础价的 20%，直到回到基础价。没有过夜时价格不回升。
+- [x] 赶集日（每 3 天）的 1.6x 乘在当天已经压过的价格上，不会把价格拉回未压价的基础价。
+- [x] 卖菜界面在确认卖出之前显示该作物的当前收购价。压价之后，这个数字低于基础价。
+- [x] 一次卖掉多份同一种的实收，低于按卖出前单价乘以份数。基础价 7 的白菜、未压价、非赶集：第一份 7 文、第二份 6 文，合计 13 文，不是 14 文。换一种卖时，另一种仍按自己的基础价。
 
 ---
 
@@ -88,7 +89,7 @@
 **Story Type**: Logic
 **Required evidence**: `qa.level: minimal` — 测试豁免（advisory）。
 
-**Status**: [ ] Not yet created
+**Status**: [x] `production/qa/evidence/story-004-price-board/`（01–05 截图、evidence.md、stamp.txt）
 
 ---
 
@@ -96,3 +97,15 @@
 
 - Depends on: `production/epics/duishancun/story-002-rice-jar.md`
 - Unlocks: None
+
+---
+
+## Completion Notes
+**Completed**: 2026-12-19
+**Criteria**: 6/6 passing
+**Deviations**: None
+**Test Evidence**: waived at qa.level minimal; 1280×720 实机验收证据见 `production/qa/evidence/story-004-price-board/`
+**Reviewed by**: self, no independent review
+
+## Calls beyond the design
+- none beyond the design
