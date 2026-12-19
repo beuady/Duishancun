@@ -1,7 +1,7 @@
 # Story 014: 开局收字与一条行动句
 
 > **Epic**: 堆山村
-> **Status**: In Progress
+> **Status**: Complete
 > **Layer**: Presentation
 > **Type**: UI
 > **Estimate**: M
@@ -89,7 +89,7 @@ src/world/player.gd
 - 不得沿用 `production/qa/evidence/opening-hints/`。
 - 改前对照图 `production/qa/evidence/play-features-full/01-spawn-empty.png` 只证明现行开局，不能当改后验收图。
 
-**Status**: [ ] Not yet created
+**Status**: [x] Verified — `production/qa/evidence/opening-guidance/`（独立实机 1280×720；补拍 `04b-seed-only.png`、`11-game-over.png`）
 
 ---
 
@@ -97,3 +97,13 @@ src/world/player.gd
 
 - Depends on: None（story-001 至 story-010 已 Complete，仅作现行 HUD 与 Spawn 规则上下文）
 - Unlocks: `production/epics/duishancun/story-015-opening-guidance-focus.md`, `production/epics/duishancun/story-016-opening-guidance-reveal.md`
+
+## Completion Notes
+**Completed**: 2026-12-19
+**Criteria**: 8/8 passing（胜利面板未测）
+**Deviations**: 故事 Manifest Version 为 N/A，当前 control-manifest 为 2026-12-17
+**Test Evidence**: production/qa/evidence/opening-guidance/
+**Reviewed by**: self, no independent review
+
+## Calls beyond the design
+- none beyond the design

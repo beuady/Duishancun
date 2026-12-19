@@ -1,0 +1,24 @@
+ready=true viewport=(1280.0, 720.0) window=(1280, 720)
+shot 01-spawn err=0 size=(1280, 720)
+S0 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 welfare=65 panel=0 opening=true crop=白菜 hint='' msg='' min_plot=50.596
+shot 02-spawn-e err=0 size=(1280, 720)
+S1 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 welfare=65 panel=0 opening=true crop=白菜 hint='' msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。' min_plot=50.596
+shot 03-spawn-t err=0 size=(1280, 720)
+S2 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 welfare=65 panel=0 opening=true crop=白菜 hint='' msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。' min_plot=50.596
+walk from (120.0, 120.0) to (120.0, 125.3333) moved=5.333 pos=(120.0, 125.3333) day=1 stamina=12/12 jar=4 need=4 welfare=65 panel=0 opening=true crop=白菜 hint='' msg='' min_plot=45.568
+shot 04-wasd-before-plot err=0 size=(1280, 720)
+S3 pos=(120.0, 125.3333) day=1 stamina=12/12 jar=4 need=4 welfare=65 panel=0 opening=true crop=白菜 hint='' msg='' min_plot=45.568
+shot 04b-seed-only err=0 size=(1280, 720)
+SEED pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 welfare=65 panel=0 opening=true crop=蒜苗 hint='' msg='选种：蒜苗（2天｜种子2文｜卖5文｜口粮1）' min_plot=50.596
+shot 08-after-r err=0 size=(1280, 720)
+S7 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 welfare=65 panel=0 opening=true crop=白菜 hint='' msg='' min_plot=50.596
+shot 09-after-r-spawn-e err=0 size=(1280, 720)
+S8 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 welfare=65 panel=0 opening=true crop=白菜 hint='' msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。' min_plot=50.596
+shot 10-after-r-spawn-t err=0 size=(1280, 720)
+S9 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 welfare=65 panel=0 opening=true crop=白菜 hint='' msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。' min_plot=50.596
+night 1 zone=house day 1->2 stamina 12->12 welfare=69.0 over=false ending=false panel=0 opening=true
+night 2 zone=house day 2->3 stamina 12->12 welfare=41.0 over=false ending=false panel=0 opening=true
+night 3 zone=house day 3->4 stamina 12->12 welfare=13.0 over=false ending=false panel=0 opening=true
+night 4 zone=house day 4->5 stamina 12->12 welfare=0.0 over=true ending=false panel=4 opening=true
+shot outcome-panel err=0 size=(1280, 720)
+OUTCOME reached panel=4 opening=true over=true ending=false
