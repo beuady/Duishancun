@@ -110,7 +110,7 @@ func _build_view() -> void:
 
 func _reset() -> void:
 	_world.reset()
-	_selected_crop = 0
+	_selected_crop = _default_crop_index()
 	_active_panel = PanelMode.NONE
 	_panel_cursor = 0
 	_market_sell_count = 1
@@ -122,6 +122,16 @@ func _reset() -> void:
 
 func dismiss_opening_hints() -> void:
 	_show_opening_hints = false
+
+
+## New game and R both start on 白菜, which does not wilt. Days, seed price,
+## sell price and food in the selection line are this crop's config values.
+func _default_crop_index() -> int:
+	assert(_config.crop_index_by_id.has("baicai"), "GameConfig: crops is missing baicai")
+	var index := int(_config.crop_index_by_id["baicai"])
+	var crop: CropType = _config.crops[index]
+	assert(crop.id == "baicai" and not crop.wilts, "default seed must be fresh 白菜")
+	return index
 
 
 func _process(delta: float) -> void:
@@ -649,18 +659,26 @@ func _draw_hud() -> void:
 			HORIZONTAL_ALIGNMENT_LEFT, -1, MESSAGE_FONT_SIZE, Color.YELLOW)
 
 
+func _opening_purpose_lines() -> PackedStringArray:
+	return PackedStringArray([
+		"今晚 %d 口人要留够 %d 份晚饭" % [_world.family, _world.dinner_need()],
+		"攒钱把老瓦房盖成红砖楼",
+		"走到褐色的地里，按 E 播种",
+	])
+
+
 func _draw_opening_hints() -> void:
-	var box := Rect2(14, 64, 240, 86)
+	var lines := _opening_purpose_lines()
+	var font_size := 15
+	var text_width := 0.0
+	for line in lines:
+		text_width = maxf(text_width, _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
+	var box := Rect2(14, 64, text_width + 24.0, 86)
 	_canvas.draw_rect(box, HUD_BACKDROP)
 	_canvas.draw_rect(box, Color(0.85, 0.78, 0.55, 0.75), false, 1.5)
-	var lines: Array[String] = [
-		"今天有 %d 体力" % _world.budget.stamina(),
-		"米缸还有 %d 份口粮" % _world.rice_jar_food_value(),
-		"按 T 在家过夜",
-	]
 	for i in range(lines.size()):
 		_canvas.draw_string(_font, Vector2(26, 88 + i * 24), lines[i],
-			HORIZONTAL_ALIGNMENT_LEFT, 216, 15, REPORT_TEXT)
+			HORIZONTAL_ALIGNMENT_LEFT, text_width + 4.0, font_size, REPORT_TEXT)
 
 
 func _draw_yard_panel() -> void:
