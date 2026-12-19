@@ -184,3 +184,4 @@ test-results/
 dist-single/
 .vitest/
 playwright-report/
+production/qa/evidence/**/*.import
