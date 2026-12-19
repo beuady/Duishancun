@@ -7,7 +7,7 @@
 
 > 上下文：`design/gdd/movement-interaction.md` Core Rules 第 4、5 条与 Edge Cases；`design/gdd/market-pricing.md` Core Rules 第 6 条与「改份数但没确认」；`design/gdd/hud-feedback.md` Core Rules 第 1、6 条。`design/gdd/systems-index.md` 里移动与互动是第 4 项，Core、MVP；市场与动态定价是第 9 项，Economy、MVP。本调整不改依赖。对照实现：`src/main/main.gd` 的 `_unhandled_input`、`_handle_market_input`、`_sync_market_sell_count`、卖菜面板绘制。此前 quick spec：`design/quick-specs/play-features-2026-12-19.md` 只改菜市场价牌与摊主外观，卖菜键位未动，与本文不冲突；`opening-guidance-2026-12-19.md`、`plot-feel-2026-12-19.md`、`map-layout-2026-12-19.md` 不涉及市场调份数。
 >
-> 审核状态：**待审**。审核通过前不改 GDD 正文，不交给实现，不改代码。
+> 审核状态：**已通过**。审核通过前不改 GDD 正文，不交给实现，不改代码。
 
 ## Change Summary
 
