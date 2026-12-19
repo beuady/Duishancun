@@ -78,6 +78,8 @@
 
 - `src/main/main.gd`
 
+---
+
 ## QA Test Cases
 
 *N/A — no qa-lead specs at this tier; implement against the Acceptance Criteria above*
