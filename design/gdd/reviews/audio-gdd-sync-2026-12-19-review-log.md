@@ -94,3 +94,95 @@ Reviewed-Content-Hash: production/epics/duishancun/story-020-rain-layers-maps.md
 Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
 Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
 Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+
+## Review — 2026-12-19 — Verdict: APPROVED
+Review mode: solo · Workflow: minimal
+Scope signal: S
+Specialists: none (solo mode)
+Blocking items: 0 | Recommended: 3
+Summary: 对向复审提交 `12226b9` 对雨丝规格和系统索引的修订。对照源是上一轮需要修改的记录（本文件，提交 `c77e336`）、已通过声音设计三份、已同步的 `calendar-weather.md` 与 `hud-feedback.md`，以及已收口的 story-019、story-020。雨丝规格已去掉不加雨声、没有雨声、仍不做雨声，也不再声称天气 GDD 继续 Cut 雨声；本规格只管雨丝画面，雨天可以播共用雨声循环 `amb_weather_rain_loop`，雨声不是唯一天气信号，关掉声音后仍须能从画面判断晴雨。雨丝怎么画、远近两层、接回、不挡顶栏底栏、三张地图同一套雨、不改下雨概率和雨天浇水，正文未被改坏。系统索引不再把音效短规格算成第 13 份已审完的 GDD，也不再把 Features 全文等同于 12 项 MVP。story-019、story-020 验收原文、三份已通过声音设计、代码和音频文件均未被这次修订改动。workflow 为 minimal，缺 8 节 GDD 章节不作为失败理由。本次不改 GDD、规格正文和代码。
+Prior verdict resolved: Yes
+
+### Completeness
+workflow 为 `minimal`，不因缺 8 节判失败。`gdd-structure-check.sh` 对雨丝短规格报 PRESENT: Acceptance Criteria；ABSENT: Overview, Player Fantasy, Detailed Rules, Formulas, Edge Cases, Dependencies, Tuning Knobs。对 `calendar-weather.md` 报 PRESENT: Overview, Detailed Rules, Edge Cases, Dependencies, Acceptance Criteria；ABSENT: Player Fantasy, Formulas, Tuning Knobs。对 `hud-feedback.md` 报 PRESENT: Overview, Detailed Rules, Formulas, Edge Cases, Dependencies, Tuning Knobs, Acceptance Criteria；ABSENT: Player Fantasy。对 `systems-index.md` 报 PRESENT: Overview；其余 8 节标题 ABSENT。按任务约定视为预期。
+
+当前分支 `dev/1.0.0`，HEAD 为 `12226b9`。新鲜度：雨丝规格与系统索引相对上次 stamp 为 CHANGED，故做全文复审。registry、技能文件、三份声音设计、天气 GDD、HUD GDD、简报、story-019、story-020、`data/config.json` 为 UNCHANGED。工作区干净。
+
+### Dependency Graph
+点名对照文件均存在：
+- ✓ design/quick-specs/rain-anim-2026-12-19.md
+- ✓ design/gdd/systems-index.md
+- ✓ design/gdd/calendar-weather.md
+- ✓ design/gdd/hud-feedback.md
+- ✓ design/quick-specs/audio-bgm-2026-12-19.md
+- ✓ design/audio/sound-bible.md
+- ✓ design/audio/audio-duishancun.md
+- ✓ design/game-brief.md
+- ✓ design/gdd/world-map.md
+- ✓ design/gdd/farming-soil.md
+- ✓ design/gdd/stamina-day-cycle.md
+- ✓ design/gdd/movement-interaction.md
+- ✓ design/narrative/world-rules.md
+- ✓ production/epics/duishancun/story-019-rain-fall-wrap.md
+- ✓ production/epics/duishancun/story-020-rain-layers-maps.md
+- ✓ data/config.json（`stamina_max` `12`，`rain_chance` `0.28`，`rain_from_day` `2`）
+
+系统索引第 13 项依赖 2、3、4、5、12，对应 GDD 都在。雨丝规格点名的 HUD、天气、简报与声音短规格都在。
+
+### Registry Values
+检索了 registry 全部 `name`，以及 `rain_chance`、`rain_from_day`、`0.28`、`stamina_max`。雨丝规格只重申 `weather.rain_from_day` 默认 `2`、`weather.rain_chance` 默认 `0.28`，与 `data/config.json` 及 `calendar-weather.md` 一致。远层颜色透明度 `0.28` 是画面常量，不是下雨概率。系统索引未改玩法数值。未发现改写注册表数值。
+
+### 上次阻塞是否收口
+1. **雨丝规格雨声口径。已解决。** 上次阻塞是雨丝规格仍写不加雨声、没有雨声、仍不做雨声，并写 `calendar-weather.md` 首版 Cut 雨声保持不变。本次全文检索这四类句子，雨丝规格内为零命中。Design Delta、§7.4、Affected Systems「音效」、No regression、GDD Update Required 都改成：本规格只管雨丝画面；雨天可以播共用雨声循环 `amb_weather_rain_loop`；细则见声音短规格；雨声不是唯一天气信号；关掉声音后仍须能从顶栏、天空色和雨丝判断晴雨。
+2. **系统索引计数与 MVP 句。已解决。** 上次建议把 Design docs 计数从 13 改开，并把「本版范围即 Features 列表」改掉。本次 Progress Tracker 改为 Design docs 12、Audio short spec 1，并写明第 13 项没有独立 GDD。MVP 句改为上表第 1–12 项，Features 另含音效和 BGM，音效不是这 12 项 MVP 之一。
+
+### 对照结论（任务指定项）
+1. **雨丝规格不再禁止雨声，也不再声称天气 GDD 继续 Cut 雨声。** 见上一节。文首审核状态改为待复审，并写明本次只改雨声口径。
+2. **雨丝画面规则没有被改坏。** `git show 12226b9` 未改 New Rules §1–§6、§7.1–§7.3、§7.5–§7.7，也未改除 No regression 以外的验收条。斜向下落、可玩带 `y = 54` 到 `y = 624` 接回、不从侧面飞入、远近两层默认值、打散格子、不挡顶栏底栏、三张地图同一套雨、不改 `rain_chance` `0.28` / `rain_from_day` `2`、雨天自动浇水与播种即湿，原文仍在。Design Delta 里画面规则句只把末尾「不加雨声」换成雨声口径，画面部分未改。
+3. **雨声口径与已通过声音设计、已改天气 GDD 和 HUD GDD 一致。** 声音短规格 Core Rules 第 3、8 条、圣经「画面先于声音」、事件清单事件 15 与 §2.4，都写共用 `amb_weather_rain_loop`、雨声不是唯一天气信号、关掉声音后仍能从画面判断晴雨。`calendar-weather.md` 第 90 行与雨丝规格 Design Delta 所引天气音效句一致。`hud-feedback.md` Core Rules 第 7 条写雨天可播共用雨声，晴雨仍先看顶栏、天空色和雨丝。雨丝规格声明自己只管画面、不规定雨声怎么播，把播放细则交给声音短规格，因此「可以播」与天气 GDD、声音短规格的「并播」不打架。
+4. **已收口 story-019、story-020 验收原文没被改。** 两份故事相对 `c77e336` 无 diff，哈希与上次 stamp 相同。story-019 实现说明仍写「不加雨声」；story-020 No regression 仍写「没有雨声」。这是已收口雨丝画面故事的原文，按任务保持不改，不单列为这次修订的阻塞。
+5. **系统索引计数与 MVP 口径。** Design docs started / reviewed / approved 为 12；Audio short spec 三项为 1。MVP 句不再把 Features 全文等同于 12 项 MVP。第 13 项仍指向短规格，Status 仍为 Approved。
+6. **代码、音频文件与已通过声音设计。** `12226b9` 只改雨丝规格和系统索引。`src/`、`assets/`、`project.godot` 相对 `c77e336` 无 diff。`src/` 无 `AudioStream`。仓库无 wav / ogg / mp3。三份声音设计哈希与上次 stamp 相同：`audio-bgm-2026-12-19.md` `84f01f4a`，`sound-bible.md` `57ca667f`，`audio-duishancun.md` `0dce77f1`。
+
+### Required Before Implementation
+无。
+
+### Recommended Revisions
+1. [RECOMMENDED] `design/quick-specs/rain-anim-2026-12-19.md` Design Delta 仍把 HUD 引成「雨天天空用 `SKY_RAIN`，并画斜雨丝」和「雨丝只在 `is_rainy` 时画，不遮住顶栏文字」，把天气 GDD 引成「并在全屏绘制斜雨丝」。现行 `hud-feedback.md` 第 49、152 行和 `calendar-weather.md` 第 88 行已写成下落循环、远近两层、不挡底栏。画面细则仍以本规格 New Rules 为准，不挡住雨声实现；若再改规格，宜把「Current GDD says」换成现行句子。
+2. [RECOMMENDED] 同文件 GDD Update Required 仍写审核通过并实现后再改 HUD 第 7 条、HUD Visual/Audio 和天气 GDD 的雨丝句。这三处现行正文已经写了下落循环。本步按任务不改规格正文。
+3. [RECOMMENDED] 已通过声音短规格 Core Rules 第 9 条仍写「已收口雨丝故事和雨丝规格正文仍保持原样」。雨丝规格现已按上次复审改了雨声口径。按任务不改三份声音设计；实现雨声时以天气 GDD、HUD GDD 和声音短规格的播放规则为准，不以这句历史范围说明为准。
+
+### Specialist Disagreements
+solo 模式，未召专项代理。
+
+### Nice-to-Have
+1. 雨丝规格 No regression 写「雨声若在播，也不得挡住从画面判断晴雨」，能在实机上判定画面仍可读。雨声是否必须播，仍由声音短规格验收，不由本规格单独收口。
+2. `design/narrative/world-rules.md` 仍写音效和 BGM 本版要做、关键玩法仍靠画面，与本次口径同向。
+
+### Scope Signal
+Rough scope signal: S（producer should verify before sprint planning）
+
+本次只核雨丝规格雨声口径和系统索引计数。画面规则已在先前复审通过。
+
+### Verdict: APPROVED（通过）
+
+Findings:
+- [RECOMMENDED] rain-anim Design Delta: 「Current GDD says」仍引同步前的雨丝画面句。
+- [RECOMMENDED] rain-anim GDD Update Required: 仍把已写入 GDD 的雨丝画面句写成待改。
+- [RECOMMENDED] audio-bgm Core Rules 第 9 条: 仍写雨丝规格正文保持原样；按任务不改声音设计。
+Reviewed-Content-Hash: design/quick-specs/rain-anim-2026-12-19.md 9c8d3f9ddc0240c897bb3bf684483461a7f0791c
+Reviewed-Content-Hash: design/gdd/systems-index.md 1e80c5619b63724bd67e66d922058875cf9ae301
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/quick-specs/audio-bgm-2026-12-19.md 84f01f4a5012b11166464405c666c27a25dcdd42
+Reviewed-Content-Hash: design/audio/sound-bible.md 57ca667f6228a26a7482da229d3c5387a64f3262
+Reviewed-Content-Hash: design/audio/audio-duishancun.md 0dce77f13e07a91feaf7e99aec3b28e9ce3f5b4a
+Reviewed-Content-Hash: design/gdd/calendar-weather.md 4c20f97af8d9d02c547c870924454301b9a87b4b
+Reviewed-Content-Hash: design/gdd/hud-feedback.md b3ac8944feb6a59ebe9c0405c2369f84f18938ce
+Reviewed-Content-Hash: design/game-brief.md 85b2429063975f82a7d96035604e27bdf812aefb
+Reviewed-Content-Hash: design/narrative/world-rules.md 39a121c5390eace5b795ea231ad2fe901af41bde
+Reviewed-Content-Hash: production/epics/duishancun/story-019-rain-fall-wrap.md 364a0e9e4ccc28aa8041f93f677bdea07e5f9819
+Reviewed-Content-Hash: production/epics/duishancun/story-020-rain-layers-maps.md c178aa203c6b859b855e6d185d83f2be8c0aaeb1
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+Reviewed-Content-Hash: design/gdd/world-map.md 87137256159fc3a5ab5fa7445299af237af4474d
+Reviewed-Content-Hash: design/gdd/farming-soil.md 57ea5687976b2e53ff2720ee8f4e1dd92db266f3
