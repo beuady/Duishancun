@@ -77,3 +77,70 @@ Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5
 Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
 Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
 Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+
+## Review — 2026-12-19 — Verdict: APPROVED
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 0 | Recommended: 1
+Summary: 复审提交 `59d25af` 的玩法规格。上一轮两处阻塞已消除：§1.4、§2.1、§2.3、§4、AC-7 都写近田后开局行动句必须消失，全文不再出现「可以收起」；§5 改为按 S0–S9 分机位验收，AC-5 至 AC-10 不再要求在尚未按键时判定。workflow 为 minimal，缺 8 节 GDD 章节不作为失败理由。轻引导档、行动句是否带 WASD、红砖楼何时出现仍标待确认，审核不代选，也不据此判失败。
+Prior verdict resolved: Yes
+
+### Completeness
+workflow 为 `minimal`，本文件是 quick-spec，不要求 8 节 GDD。`gdd-structure-check.sh` 报 8 节均 ABSENT，按任务约定视为预期，不据此判失败。本文自有 §0–§7，含规则、分机位验收与待确认。
+
+### Dependency Graph
+本文无 GDD 式 Dependencies 节。点名对照文件均存在：
+- ✓ design/art/opening-guidance-visual-2026-12-19.md（提交 `3916fc8`）
+- ✓ design/game-brief.md
+- ✓ design/gdd/world-map.md
+- ✓ design/gdd/hud-feedback.md
+- ✓ design/gdd/movement-interaction.md
+- ✓ design/gdd/rice-jar-wellbeing.md
+- ✓ production/qa/evidence/play-features-full/01-spawn-empty.png
+
+### Registry Values
+检索了 registry 全部 `name` 及数值键。本文写默认选种白菜、种子价 3 文、肥力数字 3、米缸 4 份，与 `entities.yaml` 的白菜 `seed: 3`、地力上限 `3`，以及 `data/config.json` 的 `start.rice_jar.baicai × 2`（口粮 4 份）、`family = 4` 一致。未发现改写注册表数值。
+
+### 对照结论（本轮只核上一轮阻塞项）
+- 近田后行动句：§1.4 写「同一帧起，开局行动句必须消失」，并声明与视觉规格 §4.1 是同一条硬规则。§2.1 第 5 条、§2.3 步 1、§4 结束条件、AC-7、§7 已确认项同此。全文检索无「可以收起」。
+- §5 导语：已改为固定 1280×720，并列出 S0 至 S9 的拍法。AC-1 至 AC-4、AC-9 对照 S0；AC-5 对照 S1/S2；AC-6 对照 S3；AC-7 对照 S4；AC-8 对照 S5；AC-10 对照 S7/S8/S9。不再要求全部 AC 在 Spawn 尚未按键时判定。
+- 与视觉规格：视觉 §3、§4.1、AC-V17 写近田后行动句、描边、箭头必须同一帧收起，与本文「必须消失」同向。
+- 玩法数值、互动半径、Spawn 规则：§2.4、AC-5、AC-11 仍写不改。与 `movement-interaction.md` 的 Spawn 按 E/T、地块 `< 32`、院内 `≤ 18` 一致。
+- 完整教程 / NPC 对话：§0、§3、AC-11 仍明确不做。
+
+### Required Before Implementation
+无。上一轮两处阻塞已消除。
+
+### Recommended Revisions
+1. [RECOMMENDED] §6：本文有意改写 brief First minute（三行目的、第一个动作后消失、开局拨缸）。实现前须先完成 brief 同步，否则验收会同时对照两套开局文案。本文已写审核通过后再改，本次不改 brief。
+
+### 待主人拍板（审核不代选，不据此判失败）
+- 是否采用本文推荐的「轻引导」档（§0、§7）。
+- 开局行动句是否带 `WASD`，还是只写「走到褐色的地里，按 E 播种」（§1.3、§7）。
+- 长线目标「盖成红砖楼」何时再出现（§2.2、§7）。开局第一眼不得出现，这一条已写死。
+- 视觉侧仍待拍板、本文不代选：描边框哪两块地、方向 A、暖金与慢呼吸。
+
+### Specialist Disagreements
+solo 模式，未召专项代理。
+
+### Scope Signal
+Rough scope signal: M（producer should verify before sprint planning）
+
+### Verdict: APPROVED（通过）
+
+Findings:
+- [RECOMMENDED] §6: 与现行 brief First minute 仍不一致，须审核通过后同步。
+- [OWNER] §0 / §1.3 / §7: 轻引导档、行动句是否带 WASD、红砖楼出现时机，待主人拍板。
+Reviewed-Content-Hash: design/quick-specs/opening-guidance-2026-12-19.md 3b138c2e98d6303ac592e2d053dcbdd9bf840343
+Reviewed-Content-Hash: design/art/opening-guidance-visual-2026-12-19.md ae181b90ea23ea1597d47e3a4bf2b08b91855b0e
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/game-brief.md 7e0945b6a5e6c8782f7b8cfc5e445b1a43afa5c5
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/gdd/hud-feedback.md e875d354250c04b626c3065d30288088dead96e8
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 71269f0dcead3324927876d67f4a85ceae81d1a7
+Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5977a23df33af667e
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee

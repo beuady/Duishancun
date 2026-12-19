@@ -79,3 +79,72 @@ Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8
 Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
 Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
 Reviewed-Content-Hash: production/qa/evidence/play-south-camera/results.md f3c08cc6151aaeeb1cb705d3a978b0c91476cfee
+
+## Review — 2026-12-19 — Verdict: APPROVED
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 0 | Recommended: 1
+Summary: 复审提交 `3916fc8` 的视觉规格。上一轮两处阻塞已消除：§1.1 按 16 px 格心写明 `(6, 10)` 与 `(8, 10)` 距 Spawn 都是 `50.596`，`(10, 10)` 是 `67.882`，并不再把错误距离当成最近可种格；§3、§4.1、AC-V17 写近田后行动句、描边、箭头必须同一帧收起。玩法规格 `59d25af` 已把行动句改成必须消失，两份不再打架。描边框哪两块、方向 A、暖金与慢呼吸、行动句是否带 WASD 仍标待确认，审核不代选，也不据此判失败。workflow 为 minimal，缺 8 节 GDD 章节不作为失败理由。
+Prior verdict resolved: Yes
+
+### Completeness
+workflow 为 `minimal`，本文件是视觉规格，不要求 8 节 GDD。`gdd-structure-check.sh` 报 8 节均 ABSENT，按任务约定视为预期，不据此判失败。本文自有 §0–§6，含焦点、文字层、指示、收起、验收与待确认。
+
+### Dependency Graph
+本文无 GDD 式 Dependencies 节。点名对照文件均存在：
+- ✓ design/quick-specs/opening-guidance-2026-12-19.md（提交 `59d25af`）
+- ✓ design/game-brief.md
+- ✓ design/gdd/world-map.md
+- ✓ design/gdd/hud-feedback.md
+- ✓ design/gdd/movement-interaction.md
+- ✓ production/qa/evidence/play-features-full/01-spawn-empty.png
+- ✓ production/qa/evidence/play-south-camera/results.md
+
+### Registry Values
+检索了 registry 全部 `name` 及数值键。本文出现「糙米」，与开局背篓配置一致。未改作物价、天数、口粮值。玩法规格中的白菜种子价 3 文、肥力 `3`、米缸 4/4 仍与注册表及 `data/config.json` 一致。
+
+### 对照结论（本轮只核上一轮阻塞项）
+- 距离：按格心公式复核，Spawn `(7,7)` 世界 `(120, 120)` 到 `(6, 10)`、`(8, 10)` 均为 `50.596443`，到 `(10, 10)` 为 `67.882251`。§1.1 表、等距最近说明、§3.1、§6 已确认项与此一致。候选甲写明 `(10, 10)` 为 `67.882` 且这一对不是等距最近；候选乙写明两块都是 `50.596`。未再把 `(8, 10)` 与 `(10, 10)` 都写成 `50.596`。
+- 描边对象：正文改为两个候选，拍板前不得把其中一对写成已定稿。符合「主人未拍板则标待确认、审核不代选」。
+- 近田收起：§3 近田硬规则、§3.1 至 §3.3、§4 导语、§4.1、AC-V17、§6 已确认项都写行动句、暖金描边、向下箭头必须同一帧全部收起，并禁止写成「可以收起」。玩法 §1.4 现为必须消失，上一轮跨文档冲突已消除。
+- 玩法数值、互动半径、Spawn 规则：文首与 §4.5 仍写不改。三块西田北排距 Spawn 都 `≥ 32`，开局不得画近身黄框。
+- 完整教程 / NPC 对话：§2.2 仍不做对话框、全屏说明、头顶气泡。
+
+### Required Before Implementation
+无。上一轮两处阻塞已消除。
+
+### Recommended Revisions
+1. [RECOMMENDED] §3.1 把现行近身高亮写成「线宽 1、外扩 1 世界 px」，与现行 `main.gd` 一致；`movement-interaction.md` 仍写黄色边框 3 px。本文未改近身规则，但对照文档不一致，宜注明以何者为准。
+
+### 待主人拍板（审核不代选，不据此判失败）
+- 是否采用推荐方向 A（§0、§6）。
+- 暖金 `#f0c14a`、1.2 秒慢呼吸，是否改成静止或其他颜色（§3、§6）。
+- 行动句是否带 `WASD`（§3.3、§6；玩法规格亦列为待拍板）。
+- 开局描边到底框哪两块：候选甲 `(8, 10)` 与 `(10, 10)`，还是候选乙 `(6, 10)` 与 `(8, 10)`（§1.1、§6）。
+- 玩法侧仍待拍板、本文不代选：轻引导档、红砖楼何时出现。
+
+### Specialist Disagreements
+solo 模式，未召专项代理。
+
+### Scope Signal
+Rough scope signal: M（producer should verify before sprint planning）
+
+### Verdict: APPROVED（通过）
+
+Findings:
+- [RECOMMENDED] §3.1: 近身黄框线宽与 `movement-interaction.md` 的 3 px 不一致。
+- [OWNER] §0 / §1.1 / §3 / §6: 方向 A、暖金与慢呼吸、行动句是否带 WASD、描边框哪两块，待主人拍板。
+Reviewed-Content-Hash: design/art/opening-guidance-visual-2026-12-19.md ae181b90ea23ea1597d47e3a4bf2b08b91855b0e
+Reviewed-Content-Hash: design/quick-specs/opening-guidance-2026-12-19.md 3b138c2e98d6303ac592e2d053dcbdd9bf840343
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/game-brief.md 7e0945b6a5e6c8782f7b8cfc5e445b1a43afa5c5
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/gdd/hud-feedback.md e875d354250c04b626c3065d30288088dead96e8
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 71269f0dcead3324927876d67f4a85ceae81d1a7
+Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5977a23df33af667e
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+Reviewed-Content-Hash: production/qa/evidence/play-south-camera/results.md f3c08cc6151aaeeb1cb705d3a978b0c91476cfee
