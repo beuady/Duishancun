@@ -1,0 +1,161 @@
+ready=true engine=4.7.2-stable (official)
+viewport (1280.0, 720.0) window (1280, 720)
+PASS viewport is 1280x720
+PASS window is 1280x720
+PASS stage1 house sprite exists
+look stage1 stage=1 tex=res://src/world/maps/Props/Houses/Sprites/house_01.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -24.0)
+PASS stage1 house_stage is 1
+PASS stage1 uses house_01.png
+PASS stage1 modulate is white
+PASS stage1 offset is (0.0, -24.0)
+PASS opening plots empty
+shot 01-spawn err=0 size=(1280, 720) hash=3a954f466fcc scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='WASD移动 | E互动(院内拨米缸/集市挑菜) | [ ]选种 | T回家过夜 | R重开' day=1 jar=4/4
+PASS shot 01-spawn is 1280x720
+PASS shot 01-spawn saved
+spawn player=(120.0, 120.0) cam_center=(213.3333, 153.0) cam_rect=[P: (0.000015, 33.0), S: (426.6667, 240.0)] cam_pos=(0.0, 33.0) zoom=(3.0, 3.0)
+spawn south plot 6 crop=-1 tile_screen=[P: (287.9999, 573.0), S: (48.0, 48.0)] plot_screen=[P: (290.9999, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 7 crop=-1 tile_screen=[P: (383.9999, 573.0), S: (48.0, 48.0)] plot_screen=[P: (386.9999, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 8 crop=-1 tile_screen=[P: (479.9999, 573.0), S: (48.0, 48.0)] plot_screen=[P: (482.9999, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 13 crop=-1 tile_screen=[P: (95.99995, 573.0), S: (48.0, 48.0)] plot_screen=[P: (98.99995, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 14 crop=-1 tile_screen=[P: (192.0, 573.0), S: (48.0, 48.0)] plot_screen=[P: (195.0, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+PASS spawn south row fully above HUD
+plant west crop=2 days=0 msg=播下白菜（-3文，-1体力）。
+PASS west south planted sprout
+plant east crop=2 days=0 msg=播下白菜（-3文，-1体力）。
+PASS east south planted sprout
+water west watered=true msg=浇了水（-1体力），长势更好。
+water east watered=true msg=浇了水（-1体力），长势更好。
+shot 02-west-south err=0 size=(1280, 720) hash=aa10730282e4 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='浇了水（-1体力），长势更好。' day=1 jar=4/4
+PASS shot 02-west-south is 1280x720
+PASS shot 02-west-south saved
+west-south player=(136.0, 232.0) cam_center=(213.3333, 232.0) cam_rect=[P: (0.000015, 112.0), S: (426.6667, 240.0)] cam_pos=(0.0, 0.0) zoom=(3.0, 3.0)
+west-south south plot 6 crop=-1 tile_screen=[P: (287.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (290.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+west-south south plot 7 crop=2 tile_screen=[P: (383.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (386.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+west-south south plot 8 crop=-1 tile_screen=[P: (479.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (482.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+west-south south plot 13 crop=2 tile_screen=[P: (95.99995, 336.0), S: (48.0, 48.0)] plot_screen=[P: (98.99995, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+west-south south plot 14 crop=-1 tile_screen=[P: (192.0, 336.0), S: (48.0, 48.0)] plot_screen=[P: (195.0, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+PASS west south stand keeps south row above HUD
+PASS west south hint shows fertility
+west-south hint=白菜 生长中（已浇水 0/3天｜肥力3） player=(136.0, 232.0)
+shot 03-east-south err=0 size=(1280, 720) hash=657e500ba0ad scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='浇了水（-1体力），长势更好。' day=1 jar=4/4
+PASS shot 03-east-south is 1280x720
+PASS shot 03-east-south saved
+east-south player=(40.0, 232.0) cam_center=(213.3333, 232.0) cam_rect=[P: (0.000015, 112.0), S: (426.6667, 240.0)] cam_pos=(0.0, 0.0) zoom=(3.0, 3.0)
+east-south south plot 6 crop=-1 tile_screen=[P: (287.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (290.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+east-south south plot 7 crop=2 tile_screen=[P: (383.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (386.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+east-south south plot 8 crop=-1 tile_screen=[P: (479.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (482.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+east-south south plot 13 crop=2 tile_screen=[P: (95.99995, 336.0), S: (48.0, 48.0)] plot_screen=[P: (98.99995, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+east-south south plot 14 crop=-1 tile_screen=[P: (192.0, 336.0), S: (48.0, 48.0)] plot_screen=[P: (195.0, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+PASS east south stand keeps south row above HUD
+PASS east south hint shows fertility
+east-south hint=白菜 生长中（已浇水 0/3天｜肥力3） player=(40.0, 232.0)
+overnight day=2 msg=第2天到了！体力已回满。
+after night1 west days=2 east days=2 day=2
+PASS west cabbage growing
+PASS east cabbage growing
+shot 04-growing-south err=0 size=(1280, 720) hash=8f098f907a62 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='第2天到了！体力已回满。' day=2 jar=0/4
+PASS shot 04-growing-south is 1280x720
+PASS shot 04-growing-south saved
+growing player=(136.0, 232.0) cam_center=(213.3333, 232.0) cam_rect=[P: (0.000015, 112.0), S: (426.6667, 240.0)] cam_pos=(0.0, 0.0) zoom=(3.0, 3.0)
+growing south plot 6 crop=-1 tile_screen=[P: (287.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (290.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+growing south plot 7 crop=2 tile_screen=[P: (383.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (386.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+growing south plot 8 crop=-1 tile_screen=[P: (479.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (482.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+growing south plot 13 crop=2 tile_screen=[P: (95.99995, 336.0), S: (48.0, 48.0)] plot_screen=[P: (98.99995, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+growing south plot 14 crop=-1 tile_screen=[P: (192.0, 336.0), S: (48.0, 48.0)] plot_screen=[P: (195.0, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+PASS growing south row fully visible
+overnight day=3 msg=第3天到了！体力已回满。
+after night2 west days=3 east days=3 day=3
+PASS west cabbage ripe
+shot 05-ripe-south err=0 size=(1280, 720) hash=4c7871e8b4eb scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='第3天到了！体力已回满。' day=3 jar=0/4
+PASS shot 05-ripe-south is 1280x720
+PASS shot 05-ripe-south saved
+ripe player=(136.0, 232.0) cam_center=(213.3333, 232.0) cam_rect=[P: (0.000015, 112.0), S: (426.6667, 240.0)] cam_pos=(0.0, 0.0) zoom=(3.0, 3.0)
+ripe south plot 6 crop=-1 tile_screen=[P: (287.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (290.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+ripe south plot 7 crop=2 tile_screen=[P: (383.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (386.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+ripe south plot 8 crop=-1 tile_screen=[P: (479.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (482.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+ripe south plot 13 crop=2 tile_screen=[P: (95.99995, 336.0), S: (48.0, 48.0)] plot_screen=[P: (98.99995, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+ripe south plot 14 crop=-1 tile_screen=[P: (192.0, 336.0), S: (48.0, 48.0)] plot_screen=[P: (195.0, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+PASS ripe south row fully visible
+farm yellow before market msg=选种：白菜（3天｜种子3文｜卖7文｜口粮2） left=3.50
+PASS farm yellow present before market
+shot 06-farm-yellow-before-market err=0 size=(1280, 720) hash=6a364779916b scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='选种：白菜（3天｜种子3文｜卖7文｜口粮2）' day=3 jar=0/4
+PASS shot 06-farm-yellow-before-market is 1280x720
+PASS shot 06-farm-yellow-before-market saved
+market first frame msg='' left=0.00 scene=res://src/world/maps/map_market.tscn
+PASS entered market
+PASS market first frame cleared farm yellow
+market cam_pos=(0.0, 0.0) cam_center=(213.3333, 264.0) zoom=(3.0, 3.0)
+PASS market camera stays default follow
+PASS market zoom stays 3
+shot 07-market-first-frame err=0 size=(1280, 720) hash=8847dc6a78a8 scene=res://src/world/maps/map_market.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 07-market-first-frame is 1280x720
+PASS shot 07-market-first-frame saved
+farm return first frame msg='' left=0.00
+PASS farm return cleared market yellow
+shot 08-farm-return-no-yellow err=0 size=(1280, 720) hash=ede822adfb98 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 08-farm-return-no-yellow is 1280x720
+PASS shot 08-farm-return-no-yellow saved
+farm-return player=(608.0, 264.0) cam_center=(426.6666, 264.0) cam_rect=[P: (213.3333, 144.0), S: (426.6667, 240.0)] cam_pos=(0.0, 0.0) zoom=(3.0, 3.0)
+farm-return south plot 6 crop=-1 tile_screen=[P: (-351.9999, 240.0), S: (48.0, 48.0)] plot_screen=[P: (-348.9999, 243.0), S: (42.0, 42.0)] tile_bottom=288.0 hud_top=624.0 clear=true
+farm-return south plot 7 crop=2 tile_screen=[P: (-255.9999, 240.0), S: (48.0, 48.0)] plot_screen=[P: (-252.9999, 243.0), S: (42.0, 42.0)] tile_bottom=288.0 hud_top=624.0 clear=true
+farm-return south plot 8 crop=-1 tile_screen=[P: (-159.9999, 240.0), S: (48.0, 48.0)] plot_screen=[P: (-156.9999, 243.0), S: (42.0, 42.0)] tile_bottom=288.0 hud_top=624.0 clear=true
+farm-return south plot 13 crop=2 tile_screen=[P: (-543.9999, 240.0), S: (48.0, 48.0)] plot_screen=[P: (-540.9999, 243.0), S: (42.0, 42.0)] tile_bottom=288.0 hud_top=624.0 clear=true
+farm-return south plot 14 crop=-1 tile_screen=[P: (-447.9999, 240.0), S: (48.0, 48.0)] plot_screen=[P: (-444.9999, 243.0), S: (42.0, 42.0)] tile_bottom=288.0 hud_top=624.0 clear=true
+farm yellow before mountain msg=选种：萝卜（3天｜种子3文｜卖7文｜口粮2） left=3.50
+shot 09-farm-yellow-before-mountain err=0 size=(1280, 720) hash=ec77df27e98a scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='选种：萝卜（3天｜种子3文｜卖7文｜口粮2）' day=3 jar=0/4
+PASS shot 09-farm-yellow-before-mountain is 1280x720
+PASS shot 09-farm-yellow-before-mountain saved
+mountain first frame msg='' left=0.00 scene=res://src/world/maps/map_mountain.tscn
+PASS entered mountain
+PASS mountain first frame cleared farm yellow
+mountain cam_pos=(0.0, 0.0) cam_center=(248.0, 280.0) zoom=(3.0, 3.0)
+PASS mountain camera stays default follow
+PASS mountain zoom stays 3
+shot 10-mountain-first-frame err=0 size=(1280, 720) hash=5840d9bd1254 scene=res://src/world/maps/map_mountain.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 10-mountain-first-frame is 1280x720
+PASS shot 10-mountain-first-frame saved
+PASS farm return cleared mountain yellow
+shot 11-farm-from-mountain-no-yellow err=0 size=(1280, 720) hash=493d3b92fb74 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 11-farm-from-mountain-no-yellow is 1280x720
+PASS shot 11-farm-from-mountain-no-yellow saved
+yard open mode=1 cursor=0
+PASS yard panel opened
+yard rows=1 cursor=0 first_basket=0
+PASS yard cursor on first basket>0 row
+shot 12-yard-cursor-stock err=0 size=(1280, 720) hash=305d8263b860 scene=res://src/world/maps/map_farm_home.tscn panel=1 msg='' day=3 jar=0/4
+PASS shot 12-yard-cursor-stock is 1280x720
+PASS shot 12-yard-cursor-stock saved
+jar short jar=0 need=4
+PASS jar short of dinner need
+shot 13-hud-short err=0 size=(1280, 720) hash=64df8f6310ba scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='' day=3 jar=0/4
+PASS shot 13-hud-short is 1280x720
+PASS shot 13-hud-short saved
+upgrade2 msg=喜事！大娃成婚了，院子修缮一新，家里剩 3 口人，安居+15。 stage=2
+PASS house upgraded to yard
+PASS stage2 house sprite exists
+look stage2 stage=2 tex=res://src/world/maps/Props/Houses/Sprites/house_stage2_yard.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -32.0)
+PASS stage2 house_stage is 2
+PASS stage2 uses house_stage2_yard.png
+PASS stage2 modulate is white
+PASS stage2 offset is (0.0, -32.0)
+shot 14-stage2-yard err=0 size=(1280, 720) hash=59b5bb4c5512 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='喜事！大娃成婚了，院子修缮一新，家里剩 3 口人，安居+15。' day=3 jar=0/3
+PASS shot 14-stage2-yard is 1280x720
+PASS shot 14-stage2-yard saved
+upgrade3 msg=两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；今晚过夜时结算结局。 stage=3
+PASS house upgraded to brick
+PASS stage3 house sprite exists
+look stage3 stage=3 tex=res://src/world/maps/Props/Houses/Sprites/house_stage3_yard.png modulate=(1.0, 1.0, 1.0, 1.0) pos=(104.0, 96.0) offset=(0.0, -40.0)
+PASS stage3 house_stage is 3
+PASS stage3 uses house_stage3_yard.png
+PASS stage3 modulate is white
+PASS stage3 offset is (0.0, -40.0)
+shot 15-stage3-brick err=0 size=(1280, 720) hash=81eb6f5e4a52 scene=res://src/world/maps/map_farm_home.tscn panel=0 msg='两层红砖楼落成！二娃也成了家，家里剩 2 口人，安居+20；今晚过夜时结算结局。' day=3 jar=0/2
+PASS shot 15-stage3-brick is 1280x720
+PASS shot 15-stage3-brick saved
+stage3-spawnish player=(104.0, 104.0) cam_center=(213.3333, 153.0) cam_rect=[P: (0.000015, 33.0), S: (426.6667, 240.0)] cam_pos=(0.0, 49.0) zoom=(3.0, 3.0)
+stage3-spawnish south plot 6 crop=-1 tile_screen=[P: (287.9999, 573.0), S: (48.0, 48.0)] plot_screen=[P: (290.9999, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+stage3-spawnish south plot 7 crop=2 tile_screen=[P: (383.9999, 573.0), S: (48.0, 48.0)] plot_screen=[P: (386.9999, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+stage3-spawnish south plot 8 crop=-1 tile_screen=[P: (479.9999, 573.0), S: (48.0, 48.0)] plot_screen=[P: (482.9999, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+stage3-spawnish south plot 13 crop=2 tile_screen=[P: (95.99995, 573.0), S: (48.0, 48.0)] plot_screen=[P: (98.99995, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+stage3-spawnish south plot 14 crop=-1 tile_screen=[P: (192.0, 573.0), S: (48.0, 48.0)] plot_screen=[P: (195.0, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+unique_shots=15 failed=false
