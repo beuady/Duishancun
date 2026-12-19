@@ -1,0 +1,107 @@
+change_scene err=0
+map ready: true
+sell watch attached=true day=1 money=50 plots=15
+viewport 1280.0x720.0 window=(1280, 720) watch=true
+walked before seed { "day": 1, "stamina": 12, "basket": 2, "jar": 4, "money": 50, "panel": 0, "confirm": false, "cursor": 0, "qty": 1, "seed": 2, "x": 120.0, "y": 137.3 }
+seed after wheel { "day": 1, "stamina": 12, "basket": 2, "jar": 4, "money": 50, "panel": 0, "confirm": false, "cursor": 0, "qty": 1, "seed": 3, "x": 120.0, "y": 137.3 } crop=3
+PASS walk R opens confirm
+PASS walk confirm wheel keeps seed
+PASS walk confirm stays after wheel
+shot 024-01-walk-confirm-wheel-seed err=0 size=(1280, 720) snap={ "day": 1, "stamina": 12, "basket": 2, "jar": 4, "money": 50, "panel": 0, "confirm": true, "cursor": 0, "qty": 1, "seed": 3, "x": 120.0, "y": 137.3 }
+PASS walk confirm stays after other keys
+PASS walk confirm seed keys keep seed
+PASS walk confirm other keys keep run
+after walk freeze keys { "day": 1, "stamina": 12, "basket": 2, "jar": 4, "money": 50, "panel": 0, "confirm": true, "cursor": 0, "qty": 1, "seed": 3, "x": 120.0, "y": 137.3 } seed=3
+PASS walk Esc closes confirm
+PASS walk Esc keeps seed
+after walk Esc { "day": 1, "stamina": 12, "basket": 2, "jar": 4, "money": 50, "panel": 0, "confirm": false, "cursor": 0, "qty": 1, "seed": 3, "x": 120.0, "y": 137.3 } seed=3
+PASS setup selects baicai
+planted { "day": 1, "stamina": 10, "basket": 2, "jar": 4, "money": 44, "panel": 0, "confirm": false, "cursor": 0, "qty": 1, "seed": 2, "x": 130.1, "y": 167.1 } plot0=2 plot1=2
+watered { "day": 1, "stamina": 8, "basket": 2, "jar": 4, "money": 44, "panel": 0, "confirm": false, "cursor": 0, "qty": 1, "seed": 2, "x": 130.2, "y": 168.0 } p0w=true p1w=true
+walk timeout target=(88.0, 120.0) pos=(99.00316, 120.0001)
+walked PickleJar pos=(99.00316, 120.0001) dist=11.00 zone=house
+overnight 1 -> 2 { "day": 2, "stamina": 12, "basket": 2, "jar": 0, "money": 44, "panel": 0, "confirm": false, "cursor": 0, "qty": 1, "seed": 2, "x": 99.0, "y": 120.0 }
+walk timeout target=(88.0, 120.0) pos=(99.00316, 120.0001)
+walked PickleJar pos=(99.00316, 120.0001) dist=11.00 zone=house
+overnight 2 -> 3 { "day": 3, "stamina": 12, "basket": 2, "jar": 0, "money": 44, "panel": 0, "confirm": false, "cursor": 0, "qty": 1, "seed": 2, "x": 99.0, "y": 120.0 }
+harvested { "day": 3, "stamina": 12, "basket": 6, "jar": 0, "money": 44, "panel": 0, "confirm": false, "cursor": 0, "qty": 1, "seed": 2, "x": 131.0, "y": 167.2 } basket=baicai=4 caomi=2 total=6 jar=baicai=0 caomi=0 food=0 days0=0 days1=0
+walk timeout target=(88.0, 120.0) pos=(99.00316, 120.0001)
+walked PickleJar pos=(99.00316, 120.0001) dist=11.00 zone=house
+PASS setup yard opens to stock jar
+setup jar stock { "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 1, "confirm": false, "cursor": 0, "qty": 1, "seed": 2, "x": 99.0, "y": 120.0 } basket=baicai=3 caomi=2 total=5 jar=baicai=1 caomi=0 food=2
+PASS setup yard closes after jar stock
+walk timeout target=(88.0, 120.0) pos=(99.00316, 120.0001)
+walked PickleJar pos=(99.00316, 120.0001) dist=11.00 zone=house
+PASS yard panel opens
+yard before R { "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 1, "confirm": false, "cursor": 1, "qty": 1, "seed": 2, "x": 99.0, "y": 120.0, "jar_food": 2, "basket_text": "baicai=3 caomi=2 total=5", "jar_text": "baicai=1 caomi=0 food=2", "hold_dir": 0 }
+PASS yard R opens confirm
+PASS yard R keeps yard panel
+PASS yard Q does not cancel confirm
+PASS yard Q keeps yard panel
+PASS yard Q keeps cursor
+shot 024-02-yard-r-q-panel-stays err=0 size=(1280, 720) snap={ "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 1, "confirm": true, "cursor": 1, "qty": 1, "seed": 2, "x": 99.0, "y": 120.0 }
+yard during confirm after transfer/wheel/keys { "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 1, "confirm": true, "cursor": 1, "qty": 1, "seed": 2, "x": 99.0, "y": 120.0, "jar_food": 2, "basket_text": "baicai=3 caomi=2 total=5", "jar_text": "baicai=1 caomi=0 food=2", "hold_dir": 0 }
+PASS yard confirm stays after transfer keys
+PASS yard panel stays during confirm
+PASS yard wheel/keys keep cursor
+PASS yard transfer keys keep basket
+PASS yard transfer keys keep jar
+PASS yard transfer keys keep jar items
+yard transfer freeze same confirm state as 024-02; skip duplicate shot
+yard after Esc { "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 1, "confirm": false, "cursor": 1, "qty": 1, "seed": 2, "x": 99.0, "y": 120.0, "jar_food": 2, "basket_text": "baicai=3 caomi=2 total=5", "jar_text": "baicai=1 caomi=0 food=2", "hold_dir": 0 }
+PASS yard Esc closes confirm
+PASS yard Esc restores yard panel
+PASS yard Esc keeps cursor
+PASS yard Esc keeps basket
+PASS yard Esc keeps jar
+shot 024-04-yard-esc-panel-restored err=0 size=(1280, 720) snap={ "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 1, "confirm": false, "cursor": 1, "qty": 1, "seed": 2, "x": 99.0, "y": 120.0 }
+yard after Esc D transfer { "day": 3, "stamina": 12, "basket": 4, "jar": 5, "money": 44, "panel": 1, "confirm": false, "cursor": 1, "qty": 1, "seed": 2, "x": 99.0, "y": 120.0, "jar_food": 5, "basket_text": "baicai=3 caomi=1 total=4", "jar_text": "baicai=1 caomi=1 food=5", "hold_dir": 0 } basket_before=5
+PASS yard D works after confirm cancelled
+yard after Esc A restore { "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 1, "confirm": false, "cursor": 1, "qty": 1, "seed": 2, "x": 99.0, "y": 120.0, "jar_food": 2, "basket_text": "baicai=3 caomi=2 total=5", "jar_text": "baicai=1 caomi=0 food=2", "hold_dir": 0 }
+PASS yard Q closes panel after confirm cancelled
+walk timeout target=(632.0, 264.0) pos=(177.3332, 264.0)
+market portal arrived=true scene=res://src/world/maps/map_market.tscn pos=(177.3332, 264.0)
+walked SellPoint pos=(339.257, 201.8283) dist=5.08 zone=market
+PASS market panel opens
+market before R { "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 2, "confirm": false, "cursor": 0, "qty": 2, "seed": 2, "x": 339.3, "y": 201.8, "jar_food": 2, "basket_text": "baicai=3 caomi=2 total=5", "jar_text": "baicai=1 caomi=0 food=2", "hold_dir": 0 } rows=2
+PASS market R opens confirm
+PASS market R keeps market panel
+PASS market Q does not cancel confirm
+PASS market Q keeps market panel
+PASS market Q keeps cursor
+market during confirm after wheel/qty/keys { "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 2, "confirm": true, "cursor": 0, "qty": 2, "seed": 2, "x": 339.3, "y": 201.8, "jar_food": 2, "basket_text": "baicai=3 caomi=2 total=5", "jar_text": "baicai=1 caomi=0 food=2", "hold_dir": 0 }
+PASS market confirm stays after freeze keys
+PASS market panel stays during confirm
+PASS market wheel/keys keep cursor
+PASS market freeze keeps qty
+PASS market freeze keys keep money
+PASS market freeze keys keep basket
+shot 024-05-market-confirm-wheel-qty-frozen err=0 size=(1280, 720) snap={ "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 2, "confirm": true, "cursor": 0, "qty": 2, "seed": 2, "x": 339.3, "y": 201.8 }
+market after Esc { "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 2, "confirm": false, "cursor": 0, "qty": 2, "seed": 2, "x": 339.3, "y": 201.8, "jar_food": 2, "basket_text": "baicai=3 caomi=2 total=5", "jar_text": "baicai=1 caomi=0 food=2", "hold_dir": 0 }
+PASS market Esc closes confirm
+PASS market Esc restores market panel
+PASS market Esc keeps cursor
+PASS market Esc keeps qty
+PASS market Esc keeps money
+PASS market Esc keeps basket
+shot 024-06-market-esc-panel-restored err=0 size=(1280, 720) snap={ "day": 3, "stamina": 12, "basket": 5, "jar": 2, "money": 44, "panel": 2, "confirm": false, "cursor": 0, "qty": 2, "seed": 2, "x": 339.3, "y": 201.8 }
+market hold D started qty=3 hold_dir=1
+PASS setup market hold timer is running
+PASS setup market hold tap raises qty
+market hold then R qty_before=3 qty_at_r=3 hold_dir=0 confirm=true
+market hold after 0.55s qty=3 hold_dir=0 repeating=false
+PASS market hold R opens confirm
+PASS open confirm stops market hold timer
+PASS held qty key does not keep changing after confirm
+PASS market hold Esc closes confirm
+PASS market hold Esc restores market panel
+PASS market R again opens confirm
+market R Enter sell_before= sell_after= money_before=44 qty_before=3 basket_before=5 after={ "day": 1, "stamina": 12, "basket": 2, "jar": 4, "money": 50, "panel": 0, "confirm": false, "cursor": 0, "qty": 1, "seed": 2, "x": 120.0, "y": 120.0 }
+PASS market confirm Enter does not call sell
+PASS market Enter closes confirm by reset
+PASS market Enter resets to day 1
+PASS market Enter reset clears panel
+PASS market Enter returns Spawn
+PASS market Enter reset money is start money
+shot 024-07-market-enter-reset-spawn err=0 size=(1280, 720) snap={ "day": 1, "stamina": 12, "basket": 2, "jar": 4, "money": 50, "panel": 0, "confirm": false, "cursor": 0, "qty": 1, "seed": 2, "x": 120.0, "y": 120.0 }
+RESULT failed=false

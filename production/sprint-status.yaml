@@ -71,3 +71,12 @@ stories:
     estimate_days: 1
     blocker: ""
     completed: "2026-12-19"
+  - id: "024"
+    name: "确认弹窗打开期间冻结面板键、拨菜、滚轮与卖菜 Enter"
+    file: "production/epics/duishancun/story-024-restart-confirm-freeze.md"
+    priority: must-have
+    status: in-progress
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: ""

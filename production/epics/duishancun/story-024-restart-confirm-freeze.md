@@ -1,7 +1,7 @@
 # Story 024: 确认弹窗打开期间冻结面板键、拨菜、滚轮与卖菜 Enter
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: Integration
 > **Estimate**: S
@@ -73,10 +73,17 @@
 
 ## Files
 
-- `src/main/main.gd`
-- `production/qa/evidence/ux-feel/`
+- `production/qa/evidence/ux-feel/024-evidence.md`
+- `production/qa/evidence/ux-feel/024-probe-log.txt`
+- `production/qa/evidence/ux-feel/024-01-walk-confirm-wheel-seed.png`
+- `production/qa/evidence/ux-feel/024-02-yard-r-q-panel-stays.png`
+- `production/qa/evidence/ux-feel/024-04-yard-esc-panel-restored.png`
+- `production/qa/evidence/ux-feel/024-05-market-confirm-wheel-qty-frozen.png`
+- `production/qa/evidence/ux-feel/024-06-market-esc-panel-restored.png`
+- `production/qa/evidence/ux-feel/024-07-market-enter-reset-spawn.png`
 
-（`qa.level: minimal` — 不写测试文件）
+（`qa.level: minimal` — 不写测试文件。确认冻结门已由 story 023 写入 `src/main/main.gd`，本故事实机核对后未再改玩法代码。）
+
 
 ---
 
@@ -95,7 +102,7 @@
 - 至少覆盖：院内面板按 `R` 出确认后按 `Q`，面板仍开着；确认打开时按 `D`/`A`/`X`/`Backspace` 不拨菜；院内与卖菜滚轮不改选中行，卖菜拟卖份数不变；自由行走确认打开时滚轮不改选种；卖菜面板按 `R` 再 `Enter` 只重开不先卖出；`Esc` 后原面板仍在且选中行、米缸、背篓、拟卖份数与打开前相同。
 - 跑游戏：`godot-nofocus --path . --windowed --resolution 1280x720`。不要改 `/Applications/Godot.app`。
 
-**Status**: [ ] Not yet created
+**Status**: [x] Captured — `production/qa/evidence/ux-feel/`（实机 1280×720；`024-evidence.md`、`024-probe-log.txt`、`024-01`、`024-02`、`024-04` 至 `024-07`）。本轮不跑 `/story-done`。
 
 ---
 
