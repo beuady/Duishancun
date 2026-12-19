@@ -1,0 +1,124 @@
+# Story 020 独立实机核对日志
+# 引擎：Godot 4.7.2，godot-nofocus --path . --windowed --resolution 1280x720
+# 视口：1280×720
+# 日期：2026-12-19
+# 雨天：运行中把 rain_chance 临时调到 1.0 后过夜；data/config.json 仍为 0.28
+# 实现代理截图与可判定结论未直接采用。下列为独立重跑记录。对照用既有合格截图，未重写入证据 PNG。
+
+ready=true day=1 rainy=false
+window size=(1280, 720) title=story020-indep-verify
+config rain_chance file=0.28 runtime=0.28
+phase day1
+shot live-01-clear-day1 err=0 size=1280x720
+clear hud day=1 rainy=false opening=true
+audio buses=1 players=0
+day1 plant crop=10 watered=false msg=播下南瓜（-9文，-1体力）。
+runtime rain_chance set to 1.0; config.json untouched
+after overnight day=2 rainy=true msg=第2天到了！体力已回满。 watered4=true
+phase rain-opening
+shot live-05-rain-opening err=0 size=1280x720
+opening far=57 near=32 on=89 left_mid=1 right=4 right_mid=1 min_top=55.6 max_bottom=620.3
+shot live-06-burst-00 err=0 size=1280x720
+burst-00 far=57 near=32 on=89 left_mid=1 right=4 right_mid=1 min_top=55.5 max_bottom=621.5
+shot live-06-burst-01 err=0 size=1280x720
+burst-01 far=56 near=32 on=88 left_mid=1 right=1 right_mid=0 min_top=74.8 max_bottom=615.1
+shot live-06-burst-02 err=0 size=1280x720
+burst-02 far=55 near=32 on=87 left_mid=1 right=1 right_mid=1 min_top=57.3 max_bottom=620.1
+shot live-06-burst-03 err=0 size=1280x720
+burst-03 far=55 near=31 on=86 left_mid=1 right=0 right_mid=0 min_top=58.2 max_bottom=617.6
+shot live-06-burst-04 err=0 size=1280x720
+burst-04 far=54 near=30 on=84 left_mid=0 right=0 right_mid=0 min_top=56.3 max_bottom=622.3
+phase watch
+shot live-watch-start err=0 size=1280x720
+watch t=0.00 real=0.00 right=1 left_mid=0 right_mid=0 on=84 min_top=58.7 max_bottom=606.8 far_on=54 near_on=30
+watch t=0.20 real=0.20 right=1 left_mid=2 right_mid=0 on=85 min_top=55.0 max_bottom=619.0 far_on=54 near_on=31
+watch t=0.40 real=0.40 right=6 left_mid=1 right_mid=1 on=92 min_top=57.3 max_bottom=611.3 far_on=55 near_on=37
+watch t=0.60 real=0.62 right=5 left_mid=0 right_mid=0 on=90 min_top=77.3 max_bottom=607.2 far_on=53 near_on=37
+watch t=0.80 real=0.82 right=5 left_mid=1 right_mid=0 on=92 min_top=56.4 max_bottom=620.7 far_on=54 near_on=38
+watch t=1.00 real=1.03 right=4 left_mid=0 right_mid=0 on=91 min_top=59.3 max_bottom=619.7 far_on=54 near_on=37
+watch t=1.20 real=1.23 right=3 left_mid=1 right_mid=0 on=92 min_top=59.8 max_bottom=619.4 far_on=54 near_on=38
+watch t=1.40 real=1.44 right=3 left_mid=1 right_mid=0 on=92 min_top=59.8 max_bottom=603.4 far_on=54 near_on=38
+watch t=1.60 real=1.65 right=2 left_mid=1 right_mid=0 on=91 min_top=56.7 max_bottom=622.9 far_on=54 near_on=37
+watch t=1.80 real=1.85 right=1 left_mid=1 right_mid=0 on=91 min_top=56.9 max_bottom=606.9 far_on=54 near_on=37
+watch t=2.00 real=2.05 right=1 left_mid=1 right_mid=0 on=91 min_top=55.5 max_bottom=618.0 far_on=54 near_on=37
+watch t=2.20 real=2.25 right=1 left_mid=0 right_mid=0 on=91 min_top=55.1 max_bottom=619.0 far_on=54 near_on=37
+watch t=2.40 real=2.46 right=1 left_mid=0 right_mid=0 on=91 min_top=56.9 max_bottom=621.5 far_on=54 near_on=37
+watch t=2.60 real=2.66 right=2 left_mid=0 right_mid=1 on=94 min_top=58.3 max_bottom=620.3 far_on=56 near_on=38
+watch t=2.80 real=2.86 right=0 left_mid=1 right_mid=0 on=92 min_top=57.8 max_bottom=609.8 far_on=54 near_on=38
+watch t=3.00 real=3.06 right=0 left_mid=1 right_mid=0 on=92 min_top=56.5 max_bottom=614.5 far_on=54 near_on=38
+watch t=3.20 real=3.27 right=1 left_mid=1 right_mid=0 on=95 min_top=55.1 max_bottom=623.2 far_on=58 near_on=37
+watch t=3.40 real=3.47 right=5 left_mid=1 right_mid=0 on=103 min_top=55.6 max_bottom=619.6 far_on=66 near_on=37
+watch t=3.60 real=3.67 right=7 left_mid=2 right_mid=1 on=105 min_top=59.2 max_bottom=607.2 far_on=67 near_on=38
+watch t=3.80 real=3.87 right=8 left_mid=1 right_mid=1 on=105 min_top=55.2 max_bottom=623.2 far_on=68 near_on=37
+watch t=4.00 real=4.08 right=6 left_mid=0 right_mid=0 on=103 min_top=64.7 max_bottom=609.8 far_on=66 near_on=37
+watch t=4.20 real=4.29 right=5 left_mid=1 right_mid=0 on=104 min_top=55.7 max_bottom=602.4 far_on=66 near_on=38
+watch t=4.40 real=4.50 right=3 left_mid=2 right_mid=0 on=105 min_top=58.6 max_bottom=621.8 far_on=67 near_on=38
+watch t=4.60 real=4.70 right=2 left_mid=0 right_mid=0 on=104 min_top=55.9 max_bottom=623.9 far_on=66 near_on=38
+watch t=4.80 real=4.91 right=2 left_mid=1 right_mid=0 on=104 min_top=64.1 max_bottom=604.4 far_on=66 near_on=38
+watch t=5.00 real=5.11 right=2 left_mid=1 right_mid=0 on=103 min_top=83.2 max_bottom=623.5 far_on=66 near_on=37
+watch t=5.20 real=5.31 right=2 left_mid=1 right_mid=0 on=105 min_top=55.9 max_bottom=620.8 far_on=68 near_on=37
+watch t=5.40 real=5.51 right=3 left_mid=2 right_mid=0 on=105 min_top=63.2 max_bottom=619.5 far_on=67 near_on=38
+watch t=5.60 real=5.71 right=3 left_mid=1 right_mid=0 on=104 min_top=57.3 max_bottom=619.2 far_on=67 near_on=37
+watch t=5.80 real=5.91 right=1 left_mid=1 right_mid=0 on=103 min_top=55.2 max_bottom=623.3 far_on=66 near_on=37
+watch t=6.00 real=6.11 right=1 left_mid=2 right_mid=0 on=104 min_top=55.2 max_bottom=595.3 far_on=66 near_on=38
+watch t=6.20 real=6.32 right=1 left_mid=0 right_mid=0 on=102 min_top=61.3 max_bottom=621.3 far_on=65 near_on=37
+watch t=6.40 real=6.52 right=2 left_mid=1 right_mid=0 on=104 min_top=54.1 max_bottom=621.1 far_on=66 near_on=38
+watch t=6.60 real=6.72 right=2 left_mid=1 right_mid=0 on=103 min_top=72.0 max_bottom=612.5 far_on=66 near_on=37
+watch t=6.80 real=6.92 right=2 left_mid=2 right_mid=0 on=103 min_top=60.2 max_bottom=618.6 far_on=66 near_on=37
+watch t=7.00 real=7.12 right=1 left_mid=0 right_mid=0 on=102 min_top=54.6 max_bottom=620.6 far_on=65 near_on=37
+watch t=7.20 real=7.33 right=2 left_mid=0 right_mid=0 on=103 min_top=54.4 max_bottom=619.8 far_on=66 near_on=37
+watch t=7.40 real=7.56 right=1 left_mid=1 right_mid=0 on=104 min_top=55.4 max_bottom=623.4 far_on=67 near_on=37
+watch t=7.60 real=7.76 right=1 left_mid=1 right_mid=0 on=103 min_top=55.9 max_bottom=619.9 far_on=67 near_on=36
+watch t=7.80 real=7.96 right=2 left_mid=0 right_mid=0 on=104 min_top=63.5 max_bottom=621.5 far_on=66 near_on=38
+watch t=8.00 real=8.16 right=2 left_mid=0 right_mid=0 on=104 min_top=67.4 max_bottom=623.4 far_on=66 near_on=38
+watch t=8.20 real=8.36 right=1 left_mid=2 right_mid=0 on=104 min_top=57.9 max_bottom=617.9 far_on=66 near_on=38
+watch t=8.40 real=8.56 right=1 left_mid=0 right_mid=0 on=103 min_top=59.6 max_bottom=621.6 far_on=66 near_on=37
+watch t=8.60 real=8.76 right=0 left_mid=1 right_mid=0 on=105 min_top=57.8 max_bottom=611.8 far_on=67 near_on=38
+watch t=8.80 real=8.96 right=1 left_mid=1 right_mid=0 on=105 min_top=54.7 max_bottom=616.5 far_on=68 near_on=37
+watch t=9.00 real=9.17 right=2 left_mid=1 right_mid=0 on=106 min_top=55.4 max_bottom=621.4 far_on=68 near_on=38
+watch t=9.20 real=9.37 right=2 left_mid=1 right_mid=0 on=105 min_top=54.3 max_bottom=621.3 far_on=67 near_on=38
+watch t=9.40 real=9.57 right=2 left_mid=0 right_mid=0 on=105 min_top=57.7 max_bottom=623.8 far_on=68 near_on=37
+watch t=9.60 real=9.77 right=1 left_mid=1 right_mid=0 on=105 min_top=56.9 max_bottom=620.9 far_on=68 near_on=37
+watch t=9.80 real=9.99 right=1 left_mid=1 right_mid=0 on=105 min_top=55.0 max_bottom=615.0 far_on=68 near_on=37
+watch t=10.00 real=10.19 right=1 left_mid=2 right_mid=0 on=106 min_top=57.7 max_bottom=607.7 far_on=68 near_on=38
+fill summary min_right=0 max_right_empty_s=0.40 empty_spans=2.80-3.20,8.60-8.80 real=10.39
+shot live-watch-end err=0 size=1280x720
+shot live-07-after-wrap err=0 size=1280x720
+after-wrap far=68 near=38 on=106 left_mid=2 right=2 right_mid=0 min_top=61.6 max_bottom=623.6
+rain plant crop=10 watered=true msg=播下南瓜（-9文，-1体力）。
+phase planted
+shot live-09-planted err=0 size=1280x720
+shot live-walk-rain err=0 size=1280x720
+walk rainy=true scene=res://src/world/maps/map_farm_home.tscn
+yard mode=1 rainy=true
+shot live-10-yard-panel err=0 size=1280x720
+portal to res://src/world/maps/map_market.tscn now res://src/world/maps/map_market.tscn
+market scene=res://src/world/maps/map_market.tscn rainy=true day=2
+phase market
+shot live-11-market err=0 size=1280x720
+market far=68 near=38 on=106 left_mid=2 right=2 right_mid=0 min_top=56.4 max_bottom=621.4
+market panel=2 rainy=true
+shot live-12-market-panel err=0 size=1280x720
+portal to res://src/world/maps/map_farm_home.tscn now res://src/world/maps/map_farm_home.tscn
+portal mountain now res://src/world/maps/map_mountain.tscn
+mountain scene=res://src/world/maps/map_mountain.tscn rainy=true day=2
+phase mountain
+shot live-13-mountain err=0 size=1280x720
+mountain far=68 near=38 on=106 left_mid=1 right=2 right_mid=0 min_top=55.6 max_bottom=611.6
+portal to res://src/world/maps/map_farm_home.tscn now res://src/world/maps/map_farm_home.tscn
+day3 day=3 rainy=true watered4=true crop4=10 watered5=true crop5=10
+day3 plant watered6=true crop6=10 msg=播下南瓜（-9文，-1体力）。
+shot live-day3-rain err=0 size=1280x720
+audio buses=1 players=0
+runtime rain_chance=1.0
+phase done
+config.json weather.rain_chance after run=0.28
+
+# 画面核对（独立打开既有 PNG 与本轮 OS 窗捕获，不以静帧单独证明铺满）
+# 既有 01、05–13 与 019 的 02-burst-00、03-after-wrap、04-later-fill 均已打开。PNG SHA-256 互不相同。
+# 独立连拍 live-06-burst-00..04 与 OS 开场 004..011、监视 012..040 哈希互不相同，雨丝位置沿斜向错开。
+# 远近两层：独立雨天画面同时有较淡细丝和较清楚粗丝，两层都在斜向下落。
+# 接回：live-07 与监视帧上下沿一带都有同斜向雨丝；min_top 多次回到 54 一带，max_bottom 贴近 624，未落到 720。
+# 侧面：10.39 秒监视里未见雨丝从左右侧面飞入；新雨从上方进入。left_mid 是走出左缘，不是侧面接回。
+# 右侧：盯 OS 监视帧 10.00 秒（012–040）。右半幅始终有雨。右缘 80 像素条带在 os-watch-019/020 看得见空档，两帧间隔 0.366 秒；探针最长连续 0.40 秒计数为 0（t=2.80–3.20），t=8.60–8.80 又约 0.20 秒为 0。右侧 240 像素条带 29 帧都还有雨。判定：看得见短暂右缘空档，但不是规格所说的长时间无雨。
+# 实现代理探针曾记右缘 80 像素约 1.00 秒为 0；本轮独立重跑未再现 1.00 秒空档。

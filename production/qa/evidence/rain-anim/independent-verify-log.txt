@@ -1,0 +1,74 @@
+# Story 019 独立实机核对日志
+# 引擎：Godot 4.7.2，godot-nofocus --path . --windowed --resolution 1280x720
+# 视口：1280×720
+# 日期：2026-12-19
+# 雨天：运行中把 rain_chance 临时调到 1.0 后过夜；data/config.json 仍为 0.28
+# 实现代理截图未直接当通过。下列为独立重跑记录。对照用既有合格截图，未重写入证据 PNG。
+
+ready=true day=1 rainy=false
+shot live-01-clear-day1 err=0 size=1280x720
+clear hud day=1 rainy=false
+runtime rain_chance set to 1.0; config.json untouched
+after overnight day=2 rainy=true msg=第2天到了！体力已回满。
+shot live-02-rain-burst-00 err=0 size=1280x720
+burst-00 drops=341 on=336 left=0 right=5 min_top_y=54.4 max_bottom=623.4
+shot live-02-rain-burst-01 err=0 size=1280x720
+burst-01 drops=341 on=326 left=10 right=5 min_top_y=54.5 max_bottom=623.5
+shot live-02-rain-burst-02 err=0 size=1280x720
+burst-02 drops=341 on=327 left=10 right=4 min_top_y=54.5 max_bottom=623.5
+shot live-02-rain-burst-03 err=0 size=1280x720
+burst-03 drops=341 on=325 left=12 right=4 min_top_y=54.9 max_bottom=623.9
+shot live-02-rain-burst-04 err=0 size=1280x720
+burst-04 drops=341 on=319 left=19 right=4 min_top_y=54.6 max_bottom=623.6
+wrap track idx=187 start=(624.5052, 607.6349) bottom=623.634887695312
+shot live-03a-before-wrap err=0 size=1280x720
+wrap seen idx=187 from_y=607.634887695312 to=(619.9171, 62.0949) elapsed=0.023
+shot live-03b-just-after-wrap err=0 size=1280x720
+wrap bottoms near 624 count=3 tops near 54 count=25
+shot live-03-rain-after-wrap err=0 size=1280x720
+after-wrap drops=341 on=319 left=19 right=3 min_top_y=56.3 max_bottom=600.3
+bands after-wrap left=24 right=7 top=28 bottom=16
+shot live-04-rain-later-fill err=0 size=1280x720
+later-fill drops=341 on=312 left=29 right=0 min_top_y=64.1 max_bottom=608.1
+bands later-fill left=24 right=4 top=28 bottom=21
+watch t=0.00 right=4 left_mid=29 right_mid=0 min_top=64.1 max_bottom=608.1
+shot live-05-watch-00 err=0 size=1280x720
+watch t=0.25 right=3 left_mid=28 right_mid=0 min_top=65.8 max_bottom=609.8
+watch t=0.50 right=3 left_mid=32 right_mid=0 min_top=63.9 max_bottom=606.9
+watch t=0.75 right=5 left_mid=28 right_mid=0 min_top=61.8 max_bottom=605.8
+watch t=1.00 right=3 left_mid=31 right_mid=0 min_top=56.6 max_bottom=600.6
+shot live-05-watch-01 err=0 size=1280x720
+watch t=1.25 right=4 left_mid=31 right_mid=0 min_top=55.3 max_bottom=599.3
+watch t=1.50 right=5 left_mid=26 right_mid=0 min_top=54.7 max_bottom=623.7
+watch t=1.75 right=3 left_mid=31 right_mid=0 min_top=73.2 max_bottom=617.2
+watch t=2.00 right=5 left_mid=29 right_mid=0 min_top=70.4 max_bottom=614.4
+shot live-05-watch-02 err=0 size=1280x720
+watch t=2.25 right=4 left_mid=26 right_mid=0 min_top=66.7 max_bottom=610.7
+watch t=2.50 right=3 left_mid=31 right_mid=0 min_top=64.8 max_bottom=608.8
+watch t=2.75 right=5 left_mid=27 right_mid=0 min_top=62.3 max_bottom=606.3
+watch t=3.00 right=3 left_mid=28 right_mid=0 min_top=60.2 max_bottom=604.2
+shot live-05-watch-03 err=0 size=1280x720
+watch t=3.25 right=4 left_mid=30 right_mid=0 min_top=56.3 max_bottom=600.3
+watch t=3.50 right=6 left_mid=25 right_mid=0 min_top=55.5 max_bottom=599.5
+watch t=3.75 right=3 left_mid=30 right_mid=0 min_top=54.7 max_bottom=623.7
+watch t=4.00 right=5 left_mid=28 right_mid=0 min_top=54.9 max_bottom=623.9
+shot live-05-watch-04 err=0 size=1280x720
+watch t=4.25 right=5 left_mid=24 right_mid=0 min_top=54.9 max_bottom=623.9
+watch t=4.50 right=4 left_mid=32 right_mid=0 min_top=54.7 max_bottom=623.7
+watch t=4.75 right=6 left_mid=26 right_mid=0 min_top=63.4 max_bottom=607.4
+watch t=5.00 right=6 left_mid=27 right_mid=0 min_top=62.0 max_bottom=606.0
+shot live-05-watch-05 err=0 size=1280x720
+watch t=5.25 right=5 left_mid=29 right_mid=0 min_top=57.7 max_bottom=601.7
+watch t=5.50 right=7 left_mid=24 right_mid=0 min_top=56.5 max_bottom=600.5
+watch t=5.75 right=5 left_mid=28 right_mid=0 min_top=54.8 max_bottom=623.8
+watch t=6.00 right=6 left_mid=26 right_mid=0 min_top=54.8 max_bottom=623.8
+shot live-05-watch-06 err=0 size=1280x720
+watch t=6.25 right=7 left_mid=22 right_mid=0 min_top=54.6 max_bottom=623.6
+watch t=6.50 right=3 left_mid=30 right_mid=0 min_top=54.6 max_bottom=623.6
+watch t=6.75 right=4 left_mid=26 right_mid=0 min_top=54.8 max_bottom=623.8
+watch t=7.00 right=3 left_mid=25 right_mid=0 min_top=55.0 max_bottom=624.0
+shot live-05-watch-07 err=0 size=1280x720
+watch t=7.25 right=2 left_mid=28 right_mid=0 min_top=54.9 max_bottom=622.9
+watch t=7.50 right=4 left_mid=24 right_mid=0 min_top=54.7 max_bottom=623.7
+watch t=7.75 right=4 left_mid=26 right_mid=0 min_top=54.2 max_bottom=623.2
+fill summary min_right=2 max_right_empty_s=0.00 right_mid_hits=0 left_mid_hits=887

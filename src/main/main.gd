@@ -80,6 +80,24 @@ const HORIZON_Y := 155.0
 const ROAD_TOP := 595.0
 const ROAD_HEIGHT := 42.0
 const BOTTOM_HUD_HEIGHT := 96.0
+## Two rain layers. Far is slower and fainter; near is faster and clearer.
+## Slope stays 6:16. Wrap, clip and top-only entry stay as in story 019.
+const RAIN_FAR_FALL_SPEED := 90.0
+const RAIN_FAR_LINE_WIDTH := 1.5
+const RAIN_FAR_SLOPE_DY := 12.0
+const RAIN_FAR_SLOPE_DX := 4.5
+const RAIN_FAR_COLOR := Color(0.8, 0.9, 1.0, 0.28)
+const RAIN_FAR_COUNT := 72
+const RAIN_FAR_RESERVE_COUNT := 14
+const RAIN_NEAR_FALL_SPEED := 180.0
+const RAIN_NEAR_LINE_WIDTH := 2.5
+const RAIN_NEAR_SLOPE_DY := 16.0
+const RAIN_NEAR_SLOPE_DX := 6.0
+const RAIN_NEAR_COLOR := Color(0.8, 0.9, 1.0, 0.62)
+const RAIN_NEAR_COUNT := 40
+const RAIN_NEAR_RESERVE_COUNT := 8
+const RAIN_RIGHT_RESERVE := 240.0
+const RAIN_RIGHT_RESERVE_BAND := 36.0
 
 # Presentation palette — art, not balance; tuning lives in data/config.json.
 const SKY_CLEAR := Color(0.70, 0.86, 0.94)
@@ -155,6 +173,12 @@ var _opening_first_plant_done := false
 var _brick_goal_shown := false
 ## Reset reloads the farm through MapRouter; keep a live short message if one is up.
 var _keep_message_on_transition := false
+## Screen-space rain tops. Seeded once per run; each drop only slides along the slope.
+var _rain_far_tops: Array[Vector2] = []
+var _rain_near_tops: Array[Vector2] = []
+var _rain_far_hold: Array[bool] = []
+var _rain_near_hold: Array[bool] = []
+var _rain_clock_msec := -1
 
 
 func _ready() -> void:
@@ -207,6 +231,7 @@ func _reset() -> void:
 	_brick_goal_shown = false
 	_keep_message_on_transition = false
 	_clear_yellow_message()
+	_seed_rain()
 	if _router != null:
 		_router.force_farm()
 
@@ -1250,11 +1275,175 @@ func _draw_crop_ripe(rect: Rect2, crop_color: Color, keep_tuft: bool = false) ->
 	_stamp_pixels(rect, shine, highlight)
 
 
+func _playable_rain_rect() -> Rect2:
+	var width := float(_config.viewport_size.x)
+	var height := float(_config.viewport_size.y)
+	return Rect2(0.0, TOP_HUD_HEIGHT, width, height - BOTTOM_HUD_HEIGHT - TOP_HUD_HEIGHT)
+
+
+func _seed_rain() -> void:
+	_rain_far_tops.clear()
+	_rain_near_tops.clear()
+	_rain_far_hold.clear()
+	_rain_near_hold.clear()
+	_rain_clock_msec = -1
+	if _config == null:
+		return
+	_seed_rain_layer(_rain_far_tops, _rain_far_hold, RAIN_FAR_COUNT, RAIN_FAR_RESERVE_COUNT, RAIN_FAR_SLOPE_DY, 3)
+	_seed_rain_layer(_rain_near_tops, _rain_near_hold, RAIN_NEAR_COUNT, RAIN_NEAR_RESERVE_COUNT, RAIN_NEAR_SLOPE_DY, 11)
+
+
+## Places one layer with unequal x gaps and unique y phases. Off-right drops stay in the top band.
+func _seed_rain_layer(out: Array[Vector2], hold: Array[bool], count: int, reserve_count: int, slope_dy: float, salt: int) -> void:
+	var width := float(_config.viewport_size.x)
+	var play := _playable_rain_rect()
+	var row_end := play.end.y - slope_dy
+	var on_screen := count - reserve_count
+	var used_y: Array[float] = []
+	_seed_rain_span(out, used_y, on_screen, 8.0 + float(salt % 5), width - 10.0, play.position.y, row_end, salt, false)
+	_seed_rain_span(out, used_y, reserve_count, width + 6.0, width + RAIN_RIGHT_RESERVE, play.position.y, play.position.y + RAIN_RIGHT_RESERVE_BAND, salt + 17, true)
+	hold.resize(out.size())
+	hold.fill(false)
+
+
+func _seed_rain_span(out: Array[Vector2], used_y: Array[float], count: int, x0: float, x1: float, y0: float, y1: float, salt: int, top_band_only: bool) -> void:
+	if count <= 0:
+		return
+	var gaps: Array[float] = []
+	var gap_sum := 0.0
+	for i in range(count):
+		var gap := 11.0 + float((i * 7 + salt * 3) % 23) + float((i * 11 + salt) % 9)
+		gaps.append(gap)
+		gap_sum += gap
+	var scale := (x1 - x0) / gap_sum
+	var rain_x := x0
+	var y_span := y1 - y0
+	for i in range(count):
+		var drop_x := rain_x
+		rain_x += gaps[i] * scale
+		var rain_y := y0 + fmod(float(i * 47 + salt * 29 + i * i * 3), y_span)
+		if top_band_only:
+			rain_y = y0 + fmod(float(i * 5 + salt * 7), y_span)
+		rain_y = _unique_rain_y(used_y, rain_y, y0, y1)
+		used_y.append(rain_y)
+		out.append(Vector2(drop_x, rain_y))
+
+
+func _unique_rain_y(used: Array[float], start_y: float, y_min: float, y_max: float) -> float:
+	var span := y_max - y_min
+	if span <= 0.0:
+		return y_min
+	var candidate := start_y
+	for _attempt in range(64):
+		var clash := false
+		for taken in used:
+			if absf(taken - candidate) < 0.75:
+				clash = true
+				break
+		if not clash:
+			return candidate
+		candidate += 2.3
+		if candidate > y_max:
+			candidate = y_min + fmod(candidate - y_min, span)
+	return candidate
+
+
+func _advance_rain(delta: float) -> void:
+	if delta <= 0.0:
+		return
+	_advance_rain_layer(_rain_far_tops, _rain_far_hold, delta, RAIN_FAR_FALL_SPEED, RAIN_FAR_SLOPE_DX, RAIN_FAR_SLOPE_DY)
+	_advance_rain_layer(_rain_near_tops, _rain_near_hold, delta, RAIN_NEAR_FALL_SPEED, RAIN_NEAR_SLOPE_DX, RAIN_NEAR_SLOPE_DY)
+
+
+func _advance_rain_layer(tops: Array[Vector2], hold: Array[bool], delta: float, speed: float, slope_dx: float, slope_dy: float) -> void:
+	if tops.is_empty():
+		return
+	var play := _playable_rain_rect()
+	var width := play.size.x
+	var slope := slope_dx / slope_dy
+	var dy := speed * delta
+	var dx := dy * slope
+	for i in range(tops.size()):
+		var top := tops[i]
+		var prev_x := top.x
+		top.y += dy
+		top.x -= dx
+		var wrapped := false
+		while top.y + slope_dy >= play.end.y:
+			var overflow := top.y + slope_dy - play.end.y
+			top.y = play.position.y
+			if top.x < 0.0:
+				top.x += width
+			top.y += overflow
+			top.x -= overflow * slope
+			wrapped = true
+		if wrapped:
+			hold[i] = false
+		elif prev_x > width and top.x <= width and top.y > play.position.y + RAIN_RIGHT_RESERVE_BAND:
+			hold[i] = true
+		tops[i] = top
+
+
+func _clip_line_to_rect(p0: Vector2, p1: Vector2, rect: Rect2) -> PackedVector2Array:
+	var dx := p1.x - p0.x
+	var dy := p1.y - p0.y
+	var t0 := 0.0
+	var t1 := 1.0
+	var edges: Array[Vector2] = [
+		Vector2(-dx, p0.x - rect.position.x),
+		Vector2(dx, rect.end.x - p0.x),
+		Vector2(-dy, p0.y - rect.position.y),
+		Vector2(dy, rect.end.y - p0.y),
+	]
+	for edge in edges:
+		var p := edge.x
+		var q := edge.y
+		if is_zero_approx(p):
+			if q < 0.0:
+				return PackedVector2Array()
+			continue
+		var r := q / p
+		if p < 0.0:
+			if r > t1:
+				return PackedVector2Array()
+			if r > t0:
+				t0 = r
+		else:
+			if r < t0:
+				return PackedVector2Array()
+			if r < t1:
+				t1 = r
+	return PackedVector2Array([
+		Vector2(p0.x + t0 * dx, p0.y + t0 * dy),
+		Vector2(p0.x + t1 * dx, p0.y + t1 * dy),
+	])
+
+
 func _draw_rain() -> void:
-	for rain_x in range(20, int(_config.viewport_size.x), 55):
-		for rain_y in range(60, int(_config.viewport_size.y) - 70, 65):
-			_canvas.draw_line(Vector2(rain_x, rain_y), Vector2(rain_x - 6, rain_y + 16),
-				Color(0.8, 0.9, 1.0, 0.55), 2.5)
+	if _rain_far_tops.is_empty() and _rain_near_tops.is_empty():
+		_seed_rain()
+	var now := Time.get_ticks_msec()
+	if _rain_clock_msec < 0:
+		_rain_clock_msec = now
+	else:
+		_advance_rain(float(now - _rain_clock_msec) / 1000.0)
+		_rain_clock_msec = now
+	_draw_rain_layer(_rain_far_tops, _rain_far_hold, RAIN_FAR_SLOPE_DX, RAIN_FAR_SLOPE_DY, RAIN_FAR_COLOR, RAIN_FAR_LINE_WIDTH)
+	_draw_rain_layer(_rain_near_tops, _rain_near_hold, RAIN_NEAR_SLOPE_DX, RAIN_NEAR_SLOPE_DY, RAIN_NEAR_COLOR, RAIN_NEAR_LINE_WIDTH)
+
+
+func _draw_rain_layer(tops: Array[Vector2], hold: Array[bool], slope_dx: float, slope_dy: float, color: Color, line_width: float) -> void:
+	var play := _playable_rain_rect()
+	for i in range(tops.size()):
+		if hold[i]:
+			continue
+		var top := tops[i]
+		if top.x > play.end.x and top.y > play.position.y + RAIN_RIGHT_RESERVE_BAND:
+			continue
+		var bottom := Vector2(top.x - slope_dx, top.y + slope_dy)
+		var clipped := _clip_line_to_rect(top, bottom, play)
+		if clipped.size() == 2:
+			_canvas.draw_line(clipped[0], clipped[1], color, line_width)
 
 
 func _format_basket_items() -> String:
