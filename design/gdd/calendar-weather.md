@@ -2,7 +2,7 @@
 
 > **Status**: Approved
 > **Author**: user + agents
-> **Last Updated**: 2026-12-17
+> **Last Updated**: 2026-12-19
 > **Last Verified**: 2026-12-17
 > **Implements Pillar**: 每天看天气与赶集日再决定怎么花这 12 点体力（`design/game-brief.md` Core loop；无 `game-pillars.md`）
 
@@ -109,7 +109,7 @@
 ## Acceptance Criteria
 
 - **GIVEN** 游戏新开局或按 `R` 重开且 `start.day = 1`、`rain_from_day = 2`、`period_days = 3`，**WHEN** 第 1 天初始化完成，**THEN** `day == 1`、`is_rainy == false`、`is_market_day == false` 且 `hot_crop_indices` 为空。
-- **GIVEN** 当前处于第 2 天夜晚，**WHEN** 玩家在自家院内按 `T` 过夜进入第 3 天，**THEN** `day == 3`、`is_market_day == true`，且 `hot_crop_indices` 包含恰好 3 个互不重复的有效作物索引。
+- **GIVEN** 当前处于第 2 天夜晚，**WHEN** 玩家走近 `HouseDoor`、`RiceJar` 或 `PickleJar`（距该点 `≤ 18.0`）后按 `T` 过夜进入第 3 天，**THEN** `day == 3`、`is_market_day == true`，且 `hot_crop_indices` 包含恰好 3 个互不重复的有效作物索引。
 - **GIVEN** 当前处于第 3 天夜晚，**WHEN** 过夜进入第 4 天，**THEN** `is_market_day == false` 且 `hot_crop_indices` 为空。
 - **GIVEN** 新一天掷出 `is_rainy == true` 且田里有 3 块未熟已种作物、2 块空田、1 块已熟作物，**WHEN** 新一天开始，**THEN** 3 块未熟田块的 `watered` 均变为 `true`，空田保持未种且未湿润，已熟田块仍可直接收获。
 - **GIVEN** 当日 `is_rainy == true`，**WHEN** 玩家在空田播下一份白菜，**THEN** 该地块立即为 `watered == true`，玩家无需再消耗浇水体力。

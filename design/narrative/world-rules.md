@@ -64,7 +64,7 @@
 
 ## 什么不可能
 
-- 不能在田间、水井、堆山或大平镇过夜。只有自家院内可以过夜。`Established`
+- 不能在田间、水井、堆山或大平镇过夜。只有走近 `HouseDoor` / `RiceJar` / `PickleJar`（距该点 `≤ 18.0` 世界 px）才能过夜；站在 `Spawn (7,7)` 不能过夜。`Established`
 - 不能让游戏替你把背篓里的菜当晚饭，也不能把米缸里的菜直接卖掉。`Established`
 - 不能一天做完所有农活。体力上限 12，种满 15 块地就要 15 点。`Established`
 - 没有季节，没有第 12 种作物，没有留种，没有病虫害，没有战斗，没有法术，没有动物开口，没有多人。`Established`（`design/game-brief.md` Out of scope）

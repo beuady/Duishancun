@@ -2,7 +2,7 @@
 
 > **Status**: Approved
 > **Author**: user + agents
-> **Last Updated**: 2026-12-17
+> **Last Updated**: 2026-12-19
 > **Last Verified**: 2026-12-17
 > **Implements Pillar**: 一天只有这么多力气，家到大平镇菜市场靠步行往返（`design/game-brief.md` Pitch & Look；无 `game-pillars.md`）
 
@@ -24,7 +24,7 @@
 1. **三张目标区域底图（40×25 格像素底图，单格 16×16 px，全图 640×400 px）**：
    - **农田家园（`map_farm_home.tscn`）**：玩家大本营，依据 `production/levels/农田家园/layout.md` 与 `story-007` 划分：
      - 老瓦房 `(4..8, 3..5)`，外围 `(3..9, 2..5)` 预留为修院 / 两层红砖楼升级区；
-     - 院子后勤三角 `(3..7, 6..7)`，集中放置开局点、米缸与腌菜缸；
+     - 院子后勤三角 `(3..7, 6..7)`，集中放置开局点、米缸与腌菜缸；`Spawn (7,7)` 是开局站位。开面板和过夜只走近 `HouseDoor` / `RiceJar` / `PickleJar`（距该点 `≤ 18.0` 世界 px），`Spawn` 不算这两条；
      - 褐色土只铺 15 个可种格，全部在左侧连成一片。西田 9 格：列 `6`、`8`、`10` × 行 `10`、`12`、`14`，锚点 `FieldWest (8,12)`。东田 6 格：列 `2`、`4` × 行 `10`、`12`、`14`，锚点 `FieldEast (3,12)`。格与格之间是草地或田埂；
      - 上山小路位于第 `15–16` 列（`0..15` 行），夹在两田之间直通北出口，玩家去堆山无需踩田；
      - 横贯土路位于第 `16–17` 行（`0..39` 列），连接西侧村口与东侧大平镇出口；
@@ -80,9 +80,9 @@
 - **If** 同一帧内两次触发 `transition_to()`：`_is_switching` 互斥锁直接丢弃第二次调用，避免并发 `change_scene_to_file` 报错。
 - **If** 目标场景缺少 `Zones` 节点或 `pending_marker` 不存在：`consume_pending_spawn` 返回 `null` 并清空缓存，角色保留在场景默认 `Spawn` 点，不崩溃。
 - **If** `change_scene_to_file` 返回非 `OK` 错误：释放 `_is_switching = false` 并通过 `push_error` 记录目标路径与错误码，不锁死后续切换。
-- **If** 玩家在菜市场或堆山按 `T` 尝试过夜：本系统报告当前不在 `house_zone` / 农田家园院内，由体力与过夜系统（`stamina-day-cycle.md`）拒绝并提示回家过夜。
+- **If** 玩家在菜市场或堆山按 `T` 尝试过夜：本系统报告当前未走近 `HouseDoor` / `RiceJar` / `PickleJar`（距该点 `≤ 18.0`），由体力与过夜系统（`stamina-day-cycle.md`）拒绝并提示回家过夜。站在 `Spawn (7,7)` 按 `T` 同样不过夜。
 - **If** 玩家走到地图边缘或角落：四边外沿碰撞体（像素底图）或 `clamp_position`（一屏原型）阻止角色越界，Camera2D 限制在地图尺寸内无黑边。
-- **If** 房屋升级为两层红砖楼：建筑占用范围严格落在预留区 `(3..9, 2..5)` 内，不得覆盖 `HouseDoor (6,6)`、`RiceJar (4,7)`、`PickleJar (5,7)` 与 `Spawn (7,7)`。
+- **If** 房屋升级为两层红砖楼：建筑占用范围严格落在预留区 `(3..9, 2..5)` 内，不得挡住 `HouseDoor (6,6)`、`RiceJar (4,7)`、`PickleJar (5,7)` 与 `Spawn (7,7)`，这四点仍须可走。
 
 ## Dependencies
 
@@ -115,7 +115,7 @@
 | Core Rules #1/#2 | 农田家园布局 | 40×25 格、12 个 Marker、升级预留区 `(3..9, 2..5)` | `production/levels/农田家园/layout.md` / `story-007` |
 | Core Rules #1/#4 | 菜市场布局 | 5 个 Marker、`ExitToFarm (0,16)` 与农田对齐 | `story-008-map-market.md` |
 | Core Rules #1/#4 | 山上布局 | 4 个采集点、`ExitToFarm (15,24)` 与农田对齐 | `story-009-map-mountain.md` |
-| Core Rules #4 | 体力与过夜结算（5） | 无一键传送；`T` 键仅在家院内有效 | `design/gdd/stamina-day-cycle.md` / `story-001` |
+| Core Rules #4 | 体力与过夜结算（5） | 无一键传送；`T` 仅在走近 `HouseDoor` / `RiceJar` / `PickleJar` 且 `≤ 18.0` 时有效，`Spawn` 不算过夜点 | `design/gdd/stamina-day-cycle.md` / `story-001` |
 
 ## Acceptance Criteria
 

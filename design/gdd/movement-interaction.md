@@ -62,7 +62,7 @@
 
 | 输入模式（`PanelMode`） | 允许输入 | 离开条件 |
 |---|---|---|
-| `NONE`（自由行走） | `WASD`/方向键移动、选种、`E`/`Space` 互动、`T` 过夜、`R` 重开 | 院内按 `E` → `YARD`；市场按 `E` → `MARKET`；安居归零 → `LOCKED_GAME_OVER` |
+| `NONE`（自由行走） | `WASD`/方向键移动、选种、`E`/`Space` 互动、`T` 过夜、`R` 重开 | 走近 `HouseDoor` / `RiceJar` / `PickleJar` 且距该点 `≤ 18.0` 后按 `E` → `YARD`；市场按 `E` → `MARKET`；安居归零 → `LOCKED_GAME_OVER` |
 | `YARD`（院内面板） | `W/S`/滚轮选行、`D/E/F/A/X` 拨菜、`U` 修房、`P` 加工、`T` 过夜、`Esc/Q` 关闭、`R` 重开 | `Esc/Q` 或 `T` → `NONE`；过夜饿死 → `LOCKED_GAME_OVER` |
 | `MARKET`（卖菜面板） | `W/S`/滚轮选行、`A/D` 调份数、`E/Space/Enter` 卖、`F` 卖全样、`Esc/Q` 关闭、`R` 重开 | `Esc/Q` → `NONE` |
 | `LOCKED_GAME_OVER` | 仅 `R` 重开（其余全部忽略） | 按 `R` → `NONE`（新局第 1 天） |
@@ -140,4 +140,4 @@
 
 ## Open Questions
 
-无未决问题。2026-12-17 已确认：修房永久用 `U`；加工只在院内面板按 `P`；`hint_text` 与 `interact` 都按 `market > mountain > house > well > nearest_plot`。水井保留浇全田，山上四个采集点共用一次 `forage`。2026-12-19 已确认：地块提示、高亮与按 `E` 农活共用近身半径 `32.0 px`，不再读 `interact_range` 76；院内面板仍只在走近 `HouseDoor` / `RiceJar` / `PickleJar` 时打开，半径保持 `18.0 px`。
+无未决问题。2026-12-17 已确认：修房永久用 `U`；加工只在院内面板按 `P`；`hint_text` 与 `interact` 都按 `market > mountain > house > well > nearest_plot`。水井保留浇全田，山上四个采集点共用一次 `forage`。2026-12-19 已确认：地块提示、高亮与按 `E` 农活共用近身半径 `32.0 px`，不再读 `interact_range` 76；院内面板仍只在走近 `HouseDoor` / `RiceJar` / `PickleJar` 时打开，半径保持 `18.0 px`。过夜与开面板同一三点，`Spawn` 按 `T` 不过夜。
