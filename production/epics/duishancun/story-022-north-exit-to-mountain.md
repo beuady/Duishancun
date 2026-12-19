@@ -1,7 +1,7 @@
 # Story 022: 家园北口去堆山只切一次且落地必须是堆山
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Foundation
 > **Type**: Integration
 > **Estimate**: S
@@ -71,8 +71,8 @@
 
 ## Files
 
-- `src/world/map_router.gd`（仅当北上再次出现中间家园转场时才改；复测通过则可以不改）
-- `production/qa/evidence/ux-feel/`
+- 复测通过，未改 `src/world/map_router.gd`
+- `production/qa/evidence/ux-feel/`（`022-` 前缀截图、`022-evidence.md`、`022-probe-log.txt`）
 
 （`qa.level: minimal` — 不写测试文件）
 
@@ -93,7 +93,7 @@
 - 至少覆盖：家园北上切图完成后的堆山稳定画面（能看见采集点与山路，看不见房子和水井）；落地约 `(248, 368)` 的记录；堆山南口回程后家园北口内侧约 `(248, 32)`；切图次数为 1 的手测记录。
 - 跑游戏：`godot-nofocus --path . --windowed --resolution 1280x720`。不要改 `/Applications/Godot.app`。
 
-**Status**: [ ] Not yet created
+**Status**: [x] Created — `production/qa/evidence/ux-feel/`（实机 1280×720；`022-evidence.md`、`022-probe-log.txt`）。`/story-done` 尚未跑。
 
 ---
 
