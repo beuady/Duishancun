@@ -44,3 +44,12 @@ stories:
     estimate_days: 1
     blocker: ""
     completed: "2026-12-19"
+  - id: "025"
+    name: "声音资产初稿：6 条新作 BGM、共用雨声、底噪与必做短音"
+    file: "production/epics/duishancun/story-025-audio-assets-draft.md"
+    priority: must-have
+    status: in-progress
+    owner: "sound-designer"
+    estimate_days: 2.5
+    blocker: ""
+

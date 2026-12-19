@@ -1,0 +1,263 @@
+[
+  {
+    "name": "amb_map_farm_loop.ogg",
+    "codec": "vorbis",
+    "sr": "44100",
+    "ch": 2,
+    "bits": "-",
+    "dur": 18.001,
+    "bytes": 233695
+  },
+  {
+    "name": "amb_map_market_loop.ogg",
+    "codec": "vorbis",
+    "sr": "44100",
+    "ch": 2,
+    "bits": "-",
+    "dur": 18.001,
+    "bytes": 252702
+  },
+  {
+    "name": "amb_map_mountain_loop.ogg",
+    "codec": "vorbis",
+    "sr": "44100",
+    "ch": 2,
+    "bits": "-",
+    "dur": 18.001,
+    "bytes": 564058
+  },
+  {
+    "name": "amb_weather_rain_loop.ogg",
+    "codec": "vorbis",
+    "sr": "44100",
+    "ch": 2,
+    "bits": "-",
+    "dur": 16.0,
+    "bytes": 608209
+  },
+  {
+    "name": "bgm_farm_clear.ogg",
+    "codec": "vorbis",
+    "sr": "44100",
+    "ch": 2,
+    "bits": "-",
+    "dur": 84.001,
+    "bytes": 600287
+  },
+  {
+    "name": "bgm_farm_rain.ogg",
+    "codec": "vorbis",
+    "sr": "44100",
+    "ch": 2,
+    "bits": "-",
+    "dur": 100.001,
+    "bytes": 684838
+  },
+  {
+    "name": "bgm_market_clear.ogg",
+    "codec": "vorbis",
+    "sr": "44100",
+    "ch": 2,
+    "bits": "-",
+    "dur": 78.141,
+    "bytes": 687533
+  },
+  {
+    "name": "bgm_market_rain.ogg",
+    "codec": "vorbis",
+    "sr": "44100",
+    "ch": 2,
+    "bits": "-",
+    "dur": 94.737,
+    "bytes": 737691
+  },
+  {
+    "name": "bgm_mountain_clear.ogg",
+    "codec": "vorbis",
+    "sr": "44100",
+    "ch": 2,
+    "bits": "-",
+    "dur": 90.812,
+    "bytes": 767060
+  },
+  {
+    "name": "bgm_mountain_rain.ogg",
+    "codec": "vorbis",
+    "sr": "44100",
+    "ch": 2,
+    "bits": "-",
+    "dur": 100.001,
+    "bytes": 785917
+  },
+  {
+    "name": "sfx_day_overnight.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.35,
+    "bytes": 30912
+  },
+  {
+    "name": "sfx_day_restart.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.38,
+    "bytes": 33560
+  },
+  {
+    "name": "sfx_end_fail.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.7,
+    "bytes": 61782
+  },
+  {
+    "name": "sfx_end_win.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.53,
+    "bytes": 46788
+  },
+  {
+    "name": "sfx_farm_harvest_01.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.36,
+    "bytes": 31796
+  },
+  {
+    "name": "sfx_farm_harvest_02.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.36,
+    "bytes": 31796
+  },
+  {
+    "name": "sfx_farm_plant_01.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.28,
+    "bytes": 24740
+  },
+  {
+    "name": "sfx_farm_plant_02.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.28,
+    "bytes": 24740
+  },
+  {
+    "name": "sfx_farm_water_01.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.23,
+    "bytes": 20330
+  },
+  {
+    "name": "sfx_farm_water_02.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.26,
+    "bytes": 22976
+  },
+  {
+    "name": "sfx_farm_well.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.85,
+    "bytes": 75014
+  },
+  {
+    "name": "sfx_home_pickle.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.42,
+    "bytes": 37088
+  },
+  {
+    "name": "sfx_home_repair.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.48,
+    "bytes": 42380
+  },
+  {
+    "name": "sfx_map_change.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.28,
+    "bytes": 24740
+  },
+  {
+    "name": "sfx_market_sell.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.155,
+    "bytes": 13714
+  },
+  {
+    "name": "sfx_mountain_forage.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.42,
+    "bytes": 37088
+  },
+  {
+    "name": "sfx_stamina_deny.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.16,
+    "bytes": 14156
+  },
+  {
+    "name": "sfx_ui_panel_close.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.035,
+    "bytes": 3130
+  },
+  {
+    "name": "sfx_ui_panel_open.wav",
+    "codec": "pcm_s16le",
+    "sr": "44100",
+    "ch": 1,
+    "bits": 16,
+    "dur": 0.3,
+    "bytes": 26504
+  }
+]

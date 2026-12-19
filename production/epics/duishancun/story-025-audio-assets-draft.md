@@ -1,7 +1,7 @@
 # Story 025: 声音资产初稿：6 条新作 BGM、共用雨声、底噪与必做短音
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Polish
 > **Type**: Config/Data
 > **Estimate**: L
@@ -79,12 +79,91 @@
 
 ## Files
 
-- `assets/audio/`（实现时新增；本拆故事步不创建音频文件）
-- `production/qa/evidence/audio-bgm/`
-
-（`qa.level: minimal` — 不写测试文件）
-
----
+- `assets/audio/amb_map_farm_loop.ogg`
+- `assets/audio/amb_map_farm_loop.ogg.import`
+- `assets/audio/amb_map_market_loop.ogg`
+- `assets/audio/amb_map_market_loop.ogg.import`
+- `assets/audio/amb_map_mountain_loop.ogg`
+- `assets/audio/amb_map_mountain_loop.ogg.import`
+- `assets/audio/amb_weather_rain_loop.ogg`
+- `assets/audio/amb_weather_rain_loop.ogg.import`
+- `assets/audio/bgm_farm_clear.ogg`
+- `assets/audio/bgm_farm_clear.ogg.import`
+- `assets/audio/bgm_farm_rain.ogg`
+- `assets/audio/bgm_farm_rain.ogg.import`
+- `assets/audio/bgm_market_clear.ogg`
+- `assets/audio/bgm_market_clear.ogg.import`
+- `assets/audio/bgm_market_rain.ogg`
+- `assets/audio/bgm_market_rain.ogg.import`
+- `assets/audio/bgm_mountain_clear.ogg`
+- `assets/audio/bgm_mountain_clear.ogg.import`
+- `assets/audio/bgm_mountain_rain.ogg`
+- `assets/audio/bgm_mountain_rain.ogg.import`
+- `assets/audio/sfx_day_overnight.wav`
+- `assets/audio/sfx_day_overnight.wav.import`
+- `assets/audio/sfx_day_restart.wav`
+- `assets/audio/sfx_day_restart.wav.import`
+- `assets/audio/sfx_end_fail.wav`
+- `assets/audio/sfx_end_fail.wav.import`
+- `assets/audio/sfx_end_win.wav`
+- `assets/audio/sfx_end_win.wav.import`
+- `assets/audio/sfx_farm_harvest_01.wav`
+- `assets/audio/sfx_farm_harvest_01.wav.import`
+- `assets/audio/sfx_farm_harvest_02.wav`
+- `assets/audio/sfx_farm_harvest_02.wav.import`
+- `assets/audio/sfx_farm_plant_01.wav`
+- `assets/audio/sfx_farm_plant_01.wav.import`
+- `assets/audio/sfx_farm_plant_02.wav`
+- `assets/audio/sfx_farm_plant_02.wav.import`
+- `assets/audio/sfx_farm_water_01.wav`
+- `assets/audio/sfx_farm_water_01.wav.import`
+- `assets/audio/sfx_farm_water_02.wav`
+- `assets/audio/sfx_farm_water_02.wav.import`
+- `assets/audio/sfx_farm_well.wav`
+- `assets/audio/sfx_farm_well.wav.import`
+- `assets/audio/sfx_home_pickle.wav`
+- `assets/audio/sfx_home_pickle.wav.import`
+- `assets/audio/sfx_home_repair.wav`
+- `assets/audio/sfx_home_repair.wav.import`
+- `assets/audio/sfx_map_change.wav`
+- `assets/audio/sfx_map_change.wav.import`
+- `assets/audio/sfx_market_sell.wav`
+- `assets/audio/sfx_market_sell.wav.import`
+- `assets/audio/sfx_mountain_forage.wav`
+- `assets/audio/sfx_mountain_forage.wav.import`
+- `assets/audio/sfx_stamina_deny.wav`
+- `assets/audio/sfx_stamina_deny.wav.import`
+- `assets/audio/sfx_ui_panel_close.wav`
+- `assets/audio/sfx_ui_panel_close.wav.import`
+- `assets/audio/sfx_ui_panel_open.wav`
+- `assets/audio/sfx_ui_panel_open.wav.import`
+- `production/qa/evidence/audio-bgm/amb_map_farm_loop-spectrum.png`
+- `production/qa/evidence/audio-bgm/amb_map_farm_loop-wave.png`
+- `production/qa/evidence/audio-bgm/amb_map_market_loop-spectrum.png`
+- `production/qa/evidence/audio-bgm/amb_map_market_loop-wave.png`
+- `production/qa/evidence/audio-bgm/amb_map_mountain_loop-spectrum.png`
+- `production/qa/evidence/audio-bgm/amb_map_mountain_loop-wave.png`
+- `production/qa/evidence/audio-bgm/amb_weather_rain_loop-spectrum.png`
+- `production/qa/evidence/audio-bgm/amb_weather_rain_loop-wave.png`
+- `production/qa/evidence/audio-bgm/analysis.json`
+- `production/qa/evidence/audio-bgm/asset-inventory.md`
+- `production/qa/evidence/audio-bgm/bgm_farm_clear-spectrum.png`
+- `production/qa/evidence/audio-bgm/bgm_farm_clear-wave.png`
+- `production/qa/evidence/audio-bgm/bgm_farm_rain-spectrum.png`
+- `production/qa/evidence/audio-bgm/bgm_farm_rain-wave.png`
+- `production/qa/evidence/audio-bgm/bgm_market_clear-spectrum.png`
+- `production/qa/evidence/audio-bgm/bgm_market_clear-wave.png`
+- `production/qa/evidence/audio-bgm/bgm_market_rain-spectrum.png`
+- `production/qa/evidence/audio-bgm/bgm_market_rain-wave.png`
+- `production/qa/evidence/audio-bgm/bgm_mountain_clear-spectrum.png`
+- `production/qa/evidence/audio-bgm/bgm_mountain_clear-wave.png`
+- `production/qa/evidence/audio-bgm/bgm_mountain_rain-spectrum.png`
+- `production/qa/evidence/audio-bgm/bgm_mountain_rain-wave.png`
+- `production/qa/evidence/audio-bgm/listen-log.md`
+- `production/qa/evidence/audio-bgm/listen-reel-index.txt`
+- `production/qa/evidence/audio-bgm/listen-reel.wav`
+- `production/qa/evidence/audio-bgm/probe.json`
+- `production/qa/evidence/audio-bgm/stamp.txt`
 
 ## QA Test Cases
 

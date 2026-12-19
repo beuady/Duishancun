@@ -1,0 +1,29 @@
+bgm_farm_clear: play head 3.0s then loop wrap 2.4s, dur=84.00s
+bgm_farm_rain: play head 3.0s then loop wrap 2.4s, dur=100.00s
+bgm_market_clear: play head 3.0s then loop wrap 2.4s, dur=78.14s
+bgm_market_rain: play head 3.0s then loop wrap 2.4s, dur=94.74s
+bgm_mountain_clear: play head 3.0s then loop wrap 2.4s, dur=90.81s
+bgm_mountain_rain: play head 3.0s then loop wrap 2.4s, dur=100.00s
+amb_weather_rain_loop: play 2.5s then wrap 1.6s, dur=16.00s
+amb_map_farm_loop: play 2.5s then wrap 1.6s, dur=18.00s
+amb_map_market_loop: play 2.5s then wrap 1.6s, dur=18.00s
+amb_map_mountain_loop: play 2.5s then wrap 1.6s, dur=18.00s
+sfx_day_overnight.wav: play full 0.350s
+sfx_day_restart.wav: play full 0.380s
+sfx_end_fail.wav: play full 0.700s
+sfx_end_win.wav: play full 0.530s
+sfx_farm_harvest_01.wav: play full 0.360s
+sfx_farm_harvest_02.wav: play full 0.360s
+sfx_farm_plant_01.wav: play full 0.280s
+sfx_farm_plant_02.wav: play full 0.280s
+sfx_farm_water_01.wav: play full 0.230s
+sfx_farm_water_02.wav: play full 0.260s
+sfx_farm_well.wav: play full 0.850s
+sfx_home_pickle.wav: play full 0.420s
+sfx_home_repair.wav: play full 0.480s
+sfx_map_change.wav: play full 0.280s
+sfx_market_sell.wav: play full 0.155s
+sfx_mountain_forage.wav: play full 0.420s
+sfx_stamina_deny.wav: play full 0.160s
+sfx_ui_panel_close.wav: play full 0.035s
+sfx_ui_panel_open.wav: play full 0.300s
