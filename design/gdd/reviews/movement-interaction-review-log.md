@@ -108,3 +108,39 @@ Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8
 Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
 Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
 Reviewed-Content-Hash: src/world/maps/map_farm_home.tscn fa27a3003982e9459a87bd622329c25848044b4c
+
+## Review — 2026-12-19 — Verdict: APPROVED
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 0 | Recommended: 5
+Summary: 独立复审提交 `2998fc9` 对 `movement-interaction.md` 的开局引导同步。本轮只改 UI Requirements 与 Spawn 按 E / 按 T 两条 AC：补上行动句全文、走路与 Spawn 按键不结束引导、关面板后回到同一句、近田或首次播种先到则必须消失。Core Rules 的地块 `< 32.0`、院内 `≤ 18.0`、`Spawn` 按 E 不开面板不播种、按 T 不过夜均未改。与已通过玩法规格的提示出现/消失口径对齐。workflow 为 minimal，缺 Player Fantasy / Formulas / Tuning Knobs 不阻塞。红砖楼出现时机按规格 §6 不属本文必写范围。
+Prior verdict resolved: Yes
+Findings:
+- [RECOMMENDED] Acceptance Criteria: 已补 Spawn 按 E / 按 T 后行动句仍在，但未单列 WASD 迈步仍在、近田后行动句消失、按 R 后再出现、关面板后回到全文。
+- [RECOMMENDED] UI Requirements: 关面板后写「回到同一句」，未复述全文「WASD 走到褐色的地里，按 E 播种。」；实现时应以该全文为准。
+- [RECOMMENDED] UI Requirements: 仍写屏幕下方实时显示 `hint_text`，未写明开局行动句不是 `hint_text`，也未写 Spawn 时现行 `hint_text` 为空。
+- [RECOMMENDED] Core Rules #4: `YARD` 面板 `T` 仍写「关闭面板并立即在院内过夜」，未复述三点 `≤ 18.0`。
+- [RECOMMENDED] Game Feel: 仍写「喂饱一家四口只需 1 次按键」，修院 / 红砖楼后人口会变成 3 / 2。
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 9a7c1a97a0eb52fa0b0b0b704ccb756e28121aad
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/quick-specs/play-features-2026-12-19.md b38295aebd1d35366c84edaaf3ea25fbabe41c22
+Reviewed-Content-Hash: design/art/play-features-visual-2026-12-19.md da67a6280c965d4bb7f732d605a21bfbfc837867
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/gdd/crop-item-data.md f3ba66184d4e93e3abf4674d3368a0b2295853e6
+Reviewed-Content-Hash: design/gdd/stamina-day-cycle.md 3925fc37d1aaa831db0c558afc011fa8f8f54048
+Reviewed-Content-Hash: design/gdd/farming-soil.md e8f39f8df865c8cf1aea0cc6fc7d63a822e28147
+Reviewed-Content-Hash: design/gdd/market-pricing.md 008d051eda9ae81596923a2e2a73053e13ee09a7
+Reviewed-Content-Hash: design/gdd/food-processing.md facecd9f5de5fa3e7444ba94bfd2b89f078e7e12
+Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5977a23df33af667e
+Reviewed-Content-Hash: design/gdd/homestead-progression.md bcdbfa43fc029085d791734b335ff3ffe6702f79
+Reviewed-Content-Hash: design/gdd/hud-feedback.md 13970b1b690ce96ae0d6312cf74fb8195eaec3d7
+Reviewed-Content-Hash: design/game-brief.md 95fbab021634367bc469ee2ecd70464dc333cc82
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+Reviewed-Content-Hash: src/world/maps/map_farm_home.tscn fa27a3003982e9459a87bd622329c25848044b4c
+Reviewed-Content-Hash: design/quick-specs/opening-guidance-2026-12-19.md 2206b22d3633cd0503008afbf15071719f6c3494
+Reviewed-Content-Hash: design/art/opening-guidance-visual-2026-12-19.md 1eb553ab183261bc502ea9eb64a809dcdcd80a4e
+Reviewed-Content-Hash: production/qa/evidence/opening-hints/evidence.md 1f5f7882310b6882af540501ee621ee25a4973d2

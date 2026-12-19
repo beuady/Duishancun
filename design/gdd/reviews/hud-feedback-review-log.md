@@ -23,3 +23,41 @@ Reviewed-Content-Hash: design/gdd/market-pricing.md 3d4584dc80b961d3cb971b8736f9
 Reviewed-Content-Hash: design/gdd/food-processing.md 25c94328bc086ae5de98c8fa2d0033e9a04a0ca2
 Reviewed-Content-Hash: design/gdd/homestead-progression.md 14ea35dcd53aa51d89c84779b2061075adec082d
 Reviewed-Content-Hash: design/gdd/movement-interaction.md abb3a63db2eb0208d2e321030b65fe7a6500a749
+
+## Review — 2026-12-19 — Verdict: NEEDS REVISION
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 3 | Recommended: 5
+Summary: 独立复审提交 `2998fc9` 对 `hud-feedback.md` 的开局引导同步。顶栏第二行开局长句、底栏整行键位开局隐藏、左上三行目的盒作废、行动句全文、近田后必须消失、开局米缸 `4/4` 够吃，都已写入 Core Rules 与新增 AC。玩法数值、底栏 96、顶栏 54 未改。workflow 为 minimal，缺 Player Fantasy 不阻塞。仍有三处阻塞：Core Rules #5 把行动句画进底栏上方 `hint_text` 位置，与已通过视觉规格「Spawn 时 hint_text 保持空、行动句贴田旁」冲突；#5 用「尚未近田且尚未播种」决定是否显示行动句，近田后再走开仍会把已结束的引导唤回；全文未写「盖成红砖楼」开局第一眼不出现、第一次过夜与第一次打开院内面板先到先出现。对向文档尚未与已通过开局规格完全对齐。
+Prior verdict resolved: Yes
+Findings:
+- [BLOCKING] Core Rules #5: 开局行动句改画在底栏上方 `hint_text` 位置；视觉规格 §2.1、§3.3 要求 Spawn 时 `hint_text` 保持空，行动句贴西田旁。
+- [BLOCKING] Core Rules #5: 「尚未近田、也尚未播种」会在近田收起后再走开时把行动句唤回；玩法规格 §4 规定本局引导结束后不再唤回。
+- [BLOCKING] Core Rules / Acceptance Criteria: 未写「盖成红砖楼」开局第一眼不得出现，以及第一次过夜与第一次打开院内面板先到先出现。
+- [RECOMMENDED] Core Rules / AC: 未写 WASD 迈步不关行动句、按 R 后行动句再出现、播种前关院内面板后行动句回到全文。
+- [RECOMMENDED] States and Transitions: `NONE` / `YARD` 仍只写「提示行」，未区分开局行动句与现行 `hint_text`，也未写面板打开期间行动句先藏起。
+- [RECOMMENDED] Acceptance Criteria: 新增两条可测，但未覆盖走路、近田后走开、红砖楼先到、关面板恢复。
+- [RECOMMENDED] 跨文档: `stamina-day-cycle.md` 仍写顶栏次行显示最新 `daily_report` 全文，未排除第 1 天开局长句。
+- [RECOMMENDED] 正文未出现「轻引导」档名；行为已按轻引导写收字与一条行动句。
+Reviewed-Content-Hash: design/gdd/hud-feedback.md 13970b1b690ce96ae0d6312cf74fb8195eaec3d7
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/game-brief.md 95fbab021634367bc469ee2ecd70464dc333cc82
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+Reviewed-Content-Hash: design/gdd/calendar-weather.md 591a43aae0fcf94d1608b325e5145e2099a28688
+Reviewed-Content-Hash: design/gdd/stamina-day-cycle.md 3925fc37d1aaa831db0c558afc011fa8f8f54048
+Reviewed-Content-Hash: design/gdd/farming-soil.md e8f39f8df865c8cf1aea0cc6fc7d63a822e28147
+Reviewed-Content-Hash: design/gdd/basket-inventory.md 730c0804ff96255baea8d4de79390203da8c6e3d
+Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5977a23df33af667e
+Reviewed-Content-Hash: design/gdd/market-pricing.md 008d051eda9ae81596923a2e2a73053e13ee09a7
+Reviewed-Content-Hash: design/gdd/food-processing.md facecd9f5de5fa3e7444ba94bfd2b89f078e7e12
+Reviewed-Content-Hash: design/gdd/homestead-progression.md bcdbfa43fc029085d791734b335ff3ffe6702f79
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 9a7c1a97a0eb52fa0b0b0b704ccb756e28121aad
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/gdd/crop-item-data.md f3ba66184d4e93e3abf4674d3368a0b2295853e6
+Reviewed-Content-Hash: design/quick-specs/opening-guidance-2026-12-19.md 2206b22d3633cd0503008afbf15071719f6c3494
+Reviewed-Content-Hash: design/art/opening-guidance-visual-2026-12-19.md 1eb553ab183261bc502ea9eb64a809dcdcd80a4e
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: production/qa/evidence/opening-hints/evidence.md 1f5f7882310b6882af540501ee621ee25a4973d2
