@@ -29,6 +29,8 @@
 [ext_resource type="Texture2D" path="res://src/world/maps/Props/Trees/Sprites/tree_11.png" id="27_k7cfm"]
 [ext_resource type="Script" path="res://src/world/player.gd" id="28_jetpf"]
 [ext_resource type="Texture2D" path="res://src/world/maps/Characters/Farm/farm_walk_01_16x20.png" id="29_kptna"]
+[ext_resource type="Texture2D" path="res://src/world/maps/Props/Signs/Sprites/price_board_24x28.png" id="30_prcbd"]
+[ext_resource type="Texture2D" path="res://src/world/maps/Characters/stall_vendor_front_16x20.png" id="31_vendr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mvtxy"]
 size = Vector2(10, 8)
@@ -244,6 +246,16 @@ offset = Vector2(0, -15)
 position = Vector2(616, 176)
 texture = ExtResource("27_k7cfm")
 offset = Vector2(0, -22.5)
+
+[node name="price_board_22_11" type="Sprite2D" parent="Props" unique_id=1847203911]
+position = Vector2(360, 176)
+texture = ExtResource("30_prcbd")
+offset = Vector2(0, -14)
+
+[node name="stall_vendor_23_9" type="Sprite2D" parent="Props" unique_id=1847203912]
+position = Vector2(368, 148)
+texture = ExtResource("31_vendr")
+offset = Vector2(0, -6)
 
 [node name="Player" type="CharacterBody2D" parent="Props" unique_id=57271266]
 position = Vector2(312, 360)

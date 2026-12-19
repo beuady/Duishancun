@@ -1,0 +1,33 @@
+ready=true
+seed basket baicai=6 money=50 day=1 market_day=false
+entered scene=res://src/world/maps/map_market.tscn pos=(32.0, 264.0)
+PASS price board at (360.0, 176.0) tex=res://src/world/maps/Props/Signs/Sprites/price_board_24x28.png
+PASS vendor at (368.0, 148.0) tex=res://src/world/maps/Characters/stall_vendor_front_16x20.png children=0
+markers=Spawn SellPoint StallNorth StallSouth ExitToFarm
+PASS no vendor/board collision nodes
+sellpoint=(344.0, 200.0) board_dist=28.8 vendor_dist=57.3
+midpath zone= hint='' panel=0
+shot 01-market-board-vendor err=0 size=1280x720
+at sellpoint zone=market dist_board=28.8
+open panel=2
+shot 02-sellpoint-panel err=0 size=1280x720
+cursor on baicai row 0
+sold msg=卖出白菜 × 1（单价7文），入账 7 文！（下份6文） money 50 -> 57 ratio 1000 -> 920 price 7 -> 6
+PASS sold at SellPoint
+PASS price drop still applies
+shot 03-after-sell-price-drop err=0 size=1280x720
+after 2 overnights day=3 market_day=true hot=[2, 6, 7]
+entered scene=res://src/world/maps/map_market.tscn pos=(620.0, 264.0)
+cursor on baicai row 0
+market-day panel=2 baicai_hot=true unit=11 hint_day=true
+shot 04-market-day-panel err=0 size=1280x720
+near vendor pos=(368.0, 192.0) drift_to_vendor=44.0 zone= hint=''
+near vendor after E panel=0 msg=走近农田、堆山、水井、我家或大平镇菜市场再按 E。
+shot 05-near-vendor-no-panel err=0 size=1280x720
+PASS SellPoint still reachable
+stand on board pos=(360.0, 176.0) dist_sell=28.8 zone=
+walk east from path pos=(338.6669, 200.0) zone=market
+PASS walking path to SellPoint open
+panel modes yard/market only; current=0
+PASS no seed or dialogue panel mode
+fails=0
