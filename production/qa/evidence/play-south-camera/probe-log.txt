@@ -1,0 +1,36 @@
+ready=true engine=4.7.2-stable (official)
+spawn player=(120.0, 120.0) cam_center=(213.3333, 153.0) cam_rect=[P: (0.000015, 33.0), S: (426.6667, 240.0)] cam_pos=(0.0, 33.0) zoom=(3.0, 3.0) screen=(1280.0, 720.0)
+spawn south plot 6 crop=-1 tile_screen=[P: (287.9999, 573.0), S: (48.0, 48.0)] plot_screen=[P: (290.9999, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 7 crop=-1 tile_screen=[P: (383.9999, 573.0), S: (48.0, 48.0)] plot_screen=[P: (386.9999, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 8 crop=-1 tile_screen=[P: (479.9999, 573.0), S: (48.0, 48.0)] plot_screen=[P: (482.9999, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 13 crop=-1 tile_screen=[P: (95.99995, 573.0), S: (48.0, 48.0)] plot_screen=[P: (98.99995, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+spawn south plot 14 crop=-1 tile_screen=[P: (192.0, 573.0), S: (48.0, 48.0)] plot_screen=[P: (195.0, 576.0), S: (42.0, 42.0)] tile_bottom=621.0 hud_top=624.0 clear=true
+shot 01-spawn err=0 size=(1280, 720)
+plant plot 7 crop=2 msg=播下白菜（-3文，-1体力）。
+plant plot 13 crop=2 msg=播下白菜（-3文，-1体力）。
+02-west-south player=(136.0, 232.0) cam_center=(213.3333, 232.0) cam_rect=[P: (0.000015, 112.0), S: (426.6667, 240.0)] cam_pos=(0.0, 0.0) zoom=(3.0, 3.0) screen=(1280.0, 720.0)
+02-west-south south plot 6 crop=-1 tile_screen=[P: (287.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (290.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+02-west-south south plot 7 crop=2 tile_screen=[P: (383.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (386.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+02-west-south south plot 8 crop=-1 tile_screen=[P: (479.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (482.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+02-west-south south plot 13 crop=2 tile_screen=[P: (95.99995, 336.0), S: (48.0, 48.0)] plot_screen=[P: (98.99995, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+02-west-south south plot 14 crop=-1 tile_screen=[P: (192.0, 336.0), S: (48.0, 48.0)] plot_screen=[P: (195.0, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+02-west-south hint=按 E 浇水（-1体力，加速生长｜肥力3）
+shot 02-west-south err=0 size=(1280, 720)
+03-east-south player=(40.0, 232.0) cam_center=(213.3333, 232.0) cam_rect=[P: (0.000015, 112.0), S: (426.6667, 240.0)] cam_pos=(0.0, 0.0) zoom=(3.0, 3.0) screen=(1280.0, 720.0)
+03-east-south south plot 6 crop=-1 tile_screen=[P: (287.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (290.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+03-east-south south plot 7 crop=2 tile_screen=[P: (383.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (386.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+03-east-south south plot 8 crop=-1 tile_screen=[P: (479.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (482.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+03-east-south south plot 13 crop=2 tile_screen=[P: (95.99995, 336.0), S: (48.0, 48.0)] plot_screen=[P: (98.99995, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+03-east-south south plot 14 crop=-1 tile_screen=[P: (192.0, 336.0), S: (48.0, 48.0)] plot_screen=[P: (195.0, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+03-east-south hint=按 E 浇水（-1体力，加速生长｜肥力3）
+shot 03-east-south err=0 size=(1280, 720)
+04-west-south-empty player=(168.0, 232.0) cam_center=(213.3333, 232.0) cam_rect=[P: (0.000015, 112.0), S: (426.6667, 240.0)] cam_pos=(0.0, 0.0) zoom=(3.0, 3.0) screen=(1280.0, 720.0)
+04-west-south-empty south plot 6 crop=-1 tile_screen=[P: (287.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (290.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+04-west-south-empty south plot 7 crop=2 tile_screen=[P: (383.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (386.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+04-west-south-empty south plot 8 crop=-1 tile_screen=[P: (479.9999, 336.0), S: (48.0, 48.0)] plot_screen=[P: (482.9999, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+04-west-south-empty south plot 13 crop=2 tile_screen=[P: (95.99995, 336.0), S: (48.0, 48.0)] plot_screen=[P: (98.99995, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+04-west-south-empty south plot 14 crop=-1 tile_screen=[P: (192.0, 336.0), S: (48.0, 48.0)] plot_screen=[P: (195.0, 339.0), S: (42.0, 42.0)] tile_bottom=384.0 hud_top=624.0 clear=true
+04-west-south-empty hint=按 E 播种 白菜（3文，-1体力，3天熟｜肥力3）
+shot 04-west-south-empty err=0 size=(1280, 720)
+market scene=res://src/world/maps/map_market.tscn cam_pos=(0.0, 0.0) cam_center=(213.3333, 264.0) zoom=(3.0, 3.0)
+failed=false
