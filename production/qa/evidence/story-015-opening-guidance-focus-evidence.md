@@ -16,9 +16,9 @@
 | `opening-guidance/04-wasd-before-plot.png` | 从 `Spawn` 向下走出一步到 `(120, 124)`，距最近田心 `46.819`，描边、箭头、行动句仍在 | AC-V16 |
 | `opening-guidance/02-spawn-e.png` | 站在 `Spawn` 按 E，拒绝短消息出现，描边与箭头仍在，未播种、未开面板 | AC-V19 |
 | `opening-guidance/03-spawn-t.png` | 站在 `Spawn` 按 T，拒绝短消息出现，天数仍第 1 天，描边与箭头仍在 | AC-V19 |
-| `opening-guidance/08-after-r.png` | 重开后回到 `Spawn`，开局焦点再次成立 | AC-V20 |
-| `opening-guidance/09-after-r-spawn-e.png` | 重开后仍站在 `Spawn` 按 E，描边与箭头仍在 | AC-V20 |
-| `opening-guidance/10-after-r-spawn-t.png` | 重开后仍站在 `Spawn` 按 T，描边与箭头仍在 | AC-V20 |
+| `opening-guidance/08-after-r.png` | 按 R 重开后回到 `Spawn`，开局焦点再次成立 | AC-V20 |
+| `opening-guidance/09-after-r-spawn-e.png` | 按 R 之后仍站在 `Spawn` 按 E，描边与箭头仍在 | AC-V20 |
+| `opening-guidance/10-after-r-spawn-t.png` | 按 R 之后仍站在 `Spawn` 按 T，描边与箭头仍在 | AC-V20 |
 
 旧图 `02`、`03`、`08`、`09`、`10` 拍于 story 014 收口前，当时没有描边和箭头，本故事不沿用。实现代理在 `598bd9d` 之前拍的 `01`、`04` 与呼吸帧也不沿用。本目录上述九张均为本次独立实机重拍。
 
@@ -37,7 +37,7 @@
 | AC-V15 慢呼吸可读 | 通过 | 两帧间隔 `698` ms；alpha `0.7003` 与 `0.9931`，落在 `0.70`–`1.00`；描边与箭头包围盒同为 `(246, 371)–(435, 432)`，位置不跳、线宽不变、未扫过南排。工程无减弱动效开关，按 1.2 秒慢呼吸验收 |
 | AC-V16 走路时焦点仍在 | 通过 | `04-wasd-before-plot.png`：走出一步后行动句、暖金描边、箭头仍在，距田心仍 `≥ 32` |
 
-实现说明中的 AC-V19、AC-V20 一并核对：`02`/`03` 按 E / 按 T 后描边与箭头仍在，未播种、未开面板、未过夜；`08`/`09`/`10` 重开后开局焦点再次成立。近田同帧收起、院内面板、首次播种后消失、红砖楼短句属 story 016，本故事不核。
+实现说明中的 AC-V19、AC-V20 一并核对：`02`/`03` 按 E / 按 T 后描边与箭头仍在，未播种、未开面板、未过夜；`08`/`09`/`10` 均在实机按下 R 之后重拍，开局焦点再次成立。近田同帧收起、院内面板、首次播种后消失、红砖楼短句属 story 016，本故事不核。
 
 ## 签收
 
