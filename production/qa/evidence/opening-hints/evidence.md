@@ -1,5 +1,7 @@
 # 开局三行提示实机验收
 
+> **状态（2026-12-19）**：本目录截图与断言按旧口径验收——左上三行目的、做出第一个动作后消失。该口径已被 `design/quick-specs/opening-guidance-2026-12-19.md` 作废。下列文件内容保持原样，**不能沿用为新开局引导的验收证据**。实现新引导后，须按该规格 §5 在 `production/qa/evidence/opening-guidance/` 重拍。
+
 > **Evidence folder**: `production/qa/evidence/opening-hints/`
 > **Date**: 2026-12-19
 > **Build**: Godot 4.7.2，`/Applications/Godot.app/Contents/MacOS/Godot --path . --windowed --resolution 1280x720`
