@@ -121,3 +121,107 @@ Reviewed-Content-Hash: production/audio/duishancun/direction.md 2d27086b1de7e4e3
 Reviewed-Content-Hash: production/audio/duishancun/sfx-spec.md f48ac9bbc0be7cfdfec6cfbd91077ecef75ead2d
 Reviewed-Content-Hash: production/audio/duishancun/integration-notes.md 18e9d07a63d34b439a2ecccdec6e81a0628259ab
 Reviewed-Content-Hash: production/audio/duishancun/accessibility.md c3ca92139433ef7268708dac5616234f59d0bf2d
+
+## Review — 2026-12-19 — Verdict: APPROVED
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 0 | Recommended: 2
+Summary: 复审提交 `32ca014` 上按上一轮意见改过的同一套声音设计：短规格 `design/quick-specs/audio-bgm-2026-12-19.md`、声音圣经 `design/audio/sound-bible.md`、事件清单 `design/audio/audio-duishancun.md`，并对照 `production/audio/duishancun/` 四份工作底稿。三份审核状态仍是待审；主人要求做音效和 BGM，不等于本次复审通过，本次是按正文核对后给出结论。上一轮三条阻塞均已收口：R 重开只在真正生效时播重开音、停本局曲子并起第 1 天家园晴曲，确认框打开或取消都不播也不重开；雨声共用 `amb_weather_rain_loop`、缺钱/背篓满/过夜地点不对不另做拒绝音、赶集日不加市井层，都已写进正文；胜负面板出现后 BGM 停掉，面板上真正重开时重开音仍能听见。主人新口径也已写上：6 条 BGM 全部新作，`morning_loop.wav` 不得作为任何一条或候选；短音可复用清单写清了复用、不复用和原因，仓库仍无拷入音频。workflow 为 minimal，缺 8 节 GDD 章节不作为失败理由。本次不改规格正文、GDD 和代码。
+Prior verdict resolved: Yes
+
+### Completeness
+workflow 为 `minimal`，本套文件不是 GDD，不要求 8 节。`gdd-structure-check.sh` 对短规格报 PRESENT: Overview, Tuning Knobs, Acceptance Criteria；ABSENT: Player Fantasy, Detailed Rules, Formulas, Edge Cases, Dependencies。对 `sound-bible.md` 与 `audio-duishancun.md` 报 8 节均 ABSENT，因为这两份用的是声音圣经和事件清单标题，不是 GDD 标题。按任务约定视为预期，不据此判失败。短规格自有 Overview、Core Rules、Tuning Knobs、Acceptance Criteria；事件清单自有范围、BGM、音效事件、画面兜底、混音、资产估计、已收口结论、可复用资产；圣经自有 Audio Vision、Music Direction、Sound Effects、Mixing、Technical Specifications、Accessibility。
+
+当前分支 `dev/1.0.0`，HEAD 为 `32ca014`。新鲜度：三份目标文件与四份工作底稿均为 CHANGED，registry、本技能、简报、相关 GDD、叙事、雨丝故事、代码与配置均为 UNCHANGED，故做全文复审。上一轮结论 NEEDS REVISION（`b58aed6`）。
+
+### Dependency Graph
+本文无 GDD 式 Dependencies 节。点名对照文件均存在：
+- ✓ design/game-brief.md
+- ✓ design/gdd/systems-index.md
+- ✓ design/gdd/calendar-weather.md
+- ✓ design/gdd/hud-feedback.md
+- ✓ design/gdd/world-map.md
+- ✓ design/gdd/farming-soil.md
+- ✓ design/gdd/stamina-day-cycle.md
+- ✓ design/gdd/market-pricing.md
+- ✓ design/gdd/food-processing.md
+- ✓ design/gdd/homestead-progression.md
+- ✓ design/gdd/movement-interaction.md
+- ✓ design/narrative/world-rules.md
+- ✓ design/narrative/narrative-brief.md
+- ✓ production/epics/duishancun/story-019-rain-fall-wrap.md
+- ✓ production/epics/duishancun/story-020-rain-layers-maps.md
+- ✓ src/main/main.gd（现行仍是按 R 立刻 `_reset()`）
+- ✓ src/world/farm_world.gd
+- ✓ src/world/map_router.gd（`PORTAL_COOLDOWN` `0.35`）
+- ✓ data/config.json（`stamina_max` `12`，`rain_chance` `0.28`，修院 `200`，红砖楼 `500`）
+- ✓ production/audio/duishancun/ 四份工作底稿
+
+短规格 Affected Systems 点名的世界地图、日程天气、移动互动、体力过夜、农耕、市场、加工、家园、HUD，对应 GDD 都在。
+
+### Registry Values
+检索了 registry 全部 `name`，以及体力、修院花费、红砖楼花费、下雨概率等键。三份声音稿没有改写作物、地力、产量或房屋数值。事件清单写到的播种扣 1 点体力、单块浇水 1 点、挑井水 2 点、采山货 3 点、腌菜 2 点体力和 2 份原料，与 `farming-soil.md`、`food-processing.md`、`stamina-day-cycle.md`、registry 的加工体力/原料份数及 `data/config.json` 的 `action_costs` 一致。画面兜底表写 `体力 当前/12`，与 `stamina_max` `12` 一致。未发现改写注册表数值。
+
+### 对照结论（任务指定项）
+1. **R 重开。** 短规格 Core Rules 第 6 条、AC、事件清单事件 11 与 §2.2、圣经 Adaptive Music 与 SFX Rules、工作底稿 `sfx-spec.md` 与 `integration-notes.md` 都写成：只有重开真正生效才播重开音、才停本局曲子并起第 1 天家园晴曲。确认框打开或取消都不播、也不重开。事件名是「R 重开」。正文写明现行代码仍是按 R 立刻 `_reset()`，这是对照现行实现，声音触发跟重开真正生效，不跟第一次按 R。未再写「本规格不新增确认面板」。与体验优化规格「按 R 先出确认，Enter 确认，Esc 取消」同向。本条已收口。
+2. **开放问题。** 事件清单 §8 已改为「已收口结论」。雨声共用一条 `amb_weather_rain_loop`、缺钱/背篓满/过夜地点不对这版本不另做拒绝音、赶集日不加市井层，分别写进短规格 Core Rules 第 3、4、10 条、事件清单范围/§2.2/§3.2/§3.3、圣经 Music/SFX，以及工作底稿。程序员不必再猜。本条已收口。
+3. **胜负后 BGM。** 圣经 Adaptive Music「胜负面板」、Music Rules、Mixing Rules，事件清单 §2.2 与事件 19/20，短规格 Core Rules 第 2 条与 AC，工作底稿，都写胜负面板出现后 BGM 停掉，不再写「很轻或停」。面板上真正重开时，重开音仍要能听见，圣经优先级把这一声放在第 1 档。本条已收口。
+4. **BGM 全部新作。** 短规格、圣经、事件清单和工作底稿都写 6 条全新；`morning_loop.wav` 只出现在「不得作为任何一条，也不得写成候选」和「明确不复用」。未把它写成任何一条堆山村 BGM 或候选。
+5. **短音复用清单。** 事件清单第 9 节列出早点现有 8 个文件、可复用 5 条（卖菜 `coin.wav`、开面板 `open.wav`、过夜 `settle.wav`、胜利收束 `goal.wav`、关面板 `tick.wav`）及理由，明确不复用 `morning_loop.wav`、`leave.wav`、`protect.wav` 及原因，并写明其余必做事件全部新做。对照 `/Users/lespark/项目/simulated-experience-game/assets/audio/`，时长与格式与表内一致。本步仓库无 wav/ogg/mp3，无 `assets/audio/`，`32ca014` 未拷入这些文件。
+6. **建议项。** 文首已把规格所在提交与对照代码提交 `bc3efef` 分开写。AC 已补同一雨天换曲、过夜后换次日曲、关掉声音仍能判断晴雨。短规格 Core Rules 第 8 条写明本小系统实现包含雨声和三张地图底噪。圣经 Mixing 已把峰值 dBFS 与综合响度 LUFS 分开。没体力画面兜底已改成「顶栏体力数字和拒绝提示仍写出所需与剩余」，不再锁死「黄字」。这些建议项都已改，未改也不单独作为失败理由。
+7. **本步范围。** `git show --name-only 32ca014` 只有三份声音设计和四份工作底稿。简报 Out of scope 仍写「音效」。系统索引仍把音效放在 Full Vision。各 GDD 音效 Cut 与雨丝故事「没有雨声 / 不加雨声」仍在。`src/` 无 `AudioStream`。三份审核状态仍是待审。
+
+### Required Before Implementation
+无。
+
+### Recommended Revisions
+1. [RECOMMENDED] 短规格文首「规格所在提交：本修订提交」仍未写出提交号。声音修订现已落在 `32ca014`，对照代码仍是 `bc3efef`。宜把规格提交写成明确哈希，避免以后再对不上。不挡住实现。
+2. [RECOMMENDED] 事件清单 §2 BGM 表里，菜市场与堆山仍写「若仍在该图但跨日变天，按新天气换曲」。现行过夜只发生在家园院内三点，跨日变天时人应已在家园。§2.1 已写过夜后起家园晴曲或家园雨曲。表内这句宜改成与 §2.1 同一口径，避免实现时去接一条现行到不了的跨日换曲。不挡住实现。
+
+### Specialist Disagreements
+solo 模式，未召专项代理。
+
+### Nice-to-Have
+1. 工作底稿 `sfx-spec.md` 过夜触发仍写「院内按 T 且过夜成功」，正式事件清单写的是走近屋门、米缸或腌菜缸后按 T。实现以正式清单为准即可。
+2. 短规格 Systems Index 建议通过后把本系统列入 Presentation / Polish。通过后改索引，这一句可以保留。三份正文的「待审」也宜在主人确认通过后再改，本次不改正文。
+
+### Scope Signal
+Rough scope signal: M（producer should verify before sprint planning）
+
+依赖世界地图、日程天气、移动互动、体力过夜和 HUD，公式少，但 6 条新作 BGM 加十余条音效，且要通过后才改范围正文。
+
+### Verdict: APPROVED（通过）
+
+Findings:
+- [RECOMMENDED] 文首基线: 「规格所在提交」仍写「本修订提交」，未写出 `32ca014`。
+- [RECOMMENDED] BGM 表: 菜市场与堆山仍写跨日变天换曲，与过夜只在家园不完全同口径。
+Reviewed-Content-Hash: design/quick-specs/audio-bgm-2026-12-19.md c7b1f63443db0b07fec6467064d55ba1ffc8e44c
+Reviewed-Content-Hash: design/audio/sound-bible.md a672cdbd9a0a8b97d5638718d62c24e8696b9e5c
+Reviewed-Content-Hash: design/audio/audio-duishancun.md 89dafad47dc0d92ec018c7fe4e518ffda6ca187f
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/game-brief.md 95fbab021634367bc469ee2ecd70464dc333cc82
+Reviewed-Content-Hash: design/gdd/systems-index.md 2d59273ceea59032ff7bed01569bc10e2785e970
+Reviewed-Content-Hash: design/gdd/calendar-weather.md 3cdd3d0126e58e8d3516f01d3d019cd14e552367
+Reviewed-Content-Hash: design/gdd/hud-feedback.md b9100e94e0c1d34bb1f25c4f85787e9e1fd644a0
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/gdd/farming-soil.md e8f39f8df865c8cf1aea0cc6fc7d63a822e28147
+Reviewed-Content-Hash: design/gdd/stamina-day-cycle.md 3925fc37d1aaa831db0c558afc011fa8f8f54048
+Reviewed-Content-Hash: design/gdd/market-pricing.md 008d051eda9ae81596923a2e2a73053e13ee09a7
+Reviewed-Content-Hash: design/gdd/food-processing.md facecd9f5de5fa3e7444ba94bfd2b89f078e7e12
+Reviewed-Content-Hash: design/gdd/homestead-progression.md bcdbfa43fc029085d791734b335ff3ffe6702f79
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 38b97a15d8c6dbfffa64788fcbf91541123cc052
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: production/epics/duishancun/story-019-rain-fall-wrap.md 364a0e9e4ccc28aa8041f93f677bdea07e5f9819
+Reviewed-Content-Hash: production/epics/duishancun/story-020-rain-layers-maps.md c178aa203c6b859b855e6d185d83f2be8c0aaeb1
+Reviewed-Content-Hash: src/main/main.gd b3142790810c6b5b97ef522f00b85427c7d9041e
+Reviewed-Content-Hash: src/world/farm_world.gd 7b218fe5f81f316ea8a2c0382eab73514b0b81dc
+Reviewed-Content-Hash: src/world/map_router.gd c0a46683470fe2216105868e9dce3095006c715d
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+Reviewed-Content-Hash: production/audio/duishancun/direction.md bdde39a0b6545b9cb7f5855b1c0f12365e1a7793
+Reviewed-Content-Hash: production/audio/duishancun/sfx-spec.md d7a6ae0d19d33131b49e42bae22aee7f18b929c1
+Reviewed-Content-Hash: production/audio/duishancun/integration-notes.md ebdc24f506b7de37624ca1feba47358bcdaf30a0
+Reviewed-Content-Hash: production/audio/duishancun/accessibility.md 4cdcd01d57eadcb6cd7d13c4e372d20c5fec09d2
+
