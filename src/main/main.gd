@@ -212,6 +212,14 @@ func _ready() -> void:
 		var audio_probe := Node.new()
 		audio_probe.set_script(load("res://src/main/audio_probe.gd"))
 		add_child(audio_probe)
+	if OS.get_cmdline_user_args().has("--audio-listen"):
+		var listen_probe := Node.new()
+		listen_probe.set_script(load("res://src/main/audio_listen_probe.gd"))
+		add_child(listen_probe)
+	if OS.get_cmdline_user_args().has("--audio-listen-gap"):
+		var listen_gap := Node.new()
+		listen_gap.set_script(load("res://src/main/audio_listen_gap.gd"))
+		add_child(listen_gap)
 
 
 func _build_view() -> void:

@@ -1,0 +1,88 @@
+map ready: true
+config boot rain_chance=0.28 rain_from_day=2 stamina_max=12 music=-8.0 sfx=0.0 amb=-6.0 rain_db=-4.0
+master limiter found=true ceiling_db=-1.0 effects=1
+audio opening ok=true snap={ "bgm": "farm_clear", "bgm_path": "res://assets/audio/bgm_farm_clear.ogg", "amb": "farm", "amb_path": "res://assets/audio/amb_map_farm_loop.ogg", "rain_playing": false, "rain_path": "", "map_id": "farm", "is_rainy": false, "panel_open": false, "outcome_hold": false, "bgm_stopped": false, "last_sfx": "", "last_sfx_path": "", "sfx_log": [], "music_peak_db": -37.4827423095703, "sfx_peak_db": -200.0, "ambient_peak_db": -49.9356994628906, "music_bus_db": -8.0 } master_peak=-37.8977851867676
+shot 027-01-opening-clear err=0 size=1280x720
+record start bus=0
+record save /Users/lespark/项目/Duishancun/production/qa/evidence/audio-bgm/027-mix-opening.wav err=0
+yard panel=1
+audio yard-open ok=true snap={ "bgm": "farm_clear", "bgm_path": "res://assets/audio/bgm_farm_clear.ogg", "amb": "farm", "amb_path": "res://assets/audio/amb_map_farm_loop.ogg", "rain_playing": false, "rain_path": "", "map_id": "farm", "is_rainy": false, "panel_open": true, "outcome_hold": false, "bgm_stopped": false, "last_sfx": "panel_open", "last_sfx_path": "res://assets/audio/sfx_ui_panel_open.wav", "sfx_log": ["panel_open"], "music_peak_db": -32.789665222168, "sfx_peak_db": -7.76808738708496, "ambient_peak_db": -46.6523475646973, "music_bus_db": -12.0 } master_peak=-10.5933313369751
+panel duck music_bus_db=-12.0
+shot 027-02-yard-panel err=0 size=1280x720
+panel restore music_bus_db=-8.0
+sfx contains plant -> true log=["plant"]
+mix clear-plant music_max=-30.10 sfx_max=-4.59 amb_max=-43.86 master_max=-4.26 sfx_over_music=true sfx_over_amb=true
+plant crop=2 cue=1
+shot 027-03-plant-success err=0 size=1280x720
+sfx contains water -> true log=["water"]
+mix clear-water music_max=-28.13 sfx_max=-7.94 amb_max=-45.25 master_max=-7.87 sfx_over_music=true sfx_over_amb=true
+water watered=true cue=2
+stamina-deny stamina=0 cue=9 msg=播种要 1 点体力，今天只剩 0 点。回家按 T 过夜。
+sfx contains deny_stamina -> true log=["deny_stamina"]
+shot 027-03b-stamina-deny err=0 size=1280x720
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMarket now res://src/world/maps/map_market.tscn day=1 stamina=12
+audio market-clear ok=true snap={ "bgm": "market_clear", "bgm_path": "res://assets/audio/bgm_market_clear.ogg", "amb": "market", "amb_path": "res://assets/audio/amb_map_market_loop.ogg", "rain_playing": false, "rain_path": "", "map_id": "market", "is_rainy": false, "panel_open": false, "outcome_hold": false, "bgm_stopped": false, "last_sfx": "map_change", "last_sfx_path": "res://assets/audio/sfx_map_change.wav", "sfx_log": ["map_change"], "music_peak_db": -33.4814033508301, "sfx_peak_db": -199.999984741211, "ambient_peak_db": -35.640739440918, "music_bus_db": -8.0 } master_peak=-30.9691123962402
+shot 027-04-market-clear err=0 size=1280x720
+market panel=2 duck=-12.0
+mix clear-sell music_max=-40.88 sfx_max=-2.06 amb_max=-31.23 master_max=-2.03 sfx_over_music=true sfx_over_amb=true
+sell money 47 -> 64 cue=6 msg=卖出糙米 × 1（单价17文），入账 17 文！（下份16文）
+sfx contains sell -> true log=["sell"]
+shot 027-05-market-sell err=0 size=1280x720
+portal from res://src/world/maps/map_market.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn day=1 stamina=12
+audio farm-return ok=true snap={ "bgm": "farm_clear", "bgm_path": "res://assets/audio/bgm_farm_clear.ogg", "amb": "farm", "amb_path": "res://assets/audio/amb_map_farm_loop.ogg", "rain_playing": false, "rain_path": "", "map_id": "farm", "is_rainy": false, "panel_open": false, "outcome_hold": false, "bgm_stopped": false, "last_sfx": "map_change", "last_sfx_path": "res://assets/audio/sfx_map_change.wav", "sfx_log": ["map_change"], "music_peak_db": -34.8134078979492, "sfx_peak_db": -199.999984741211, "ambient_peak_db": -44.2915191650391, "music_bus_db": -8.0 } master_peak=-35.2063102722168
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn day=1 stamina=12
+audio mountain-clear ok=true snap={ "bgm": "mountain_clear", "bgm_path": "res://assets/audio/bgm_mountain_clear.ogg", "amb": "mountain", "amb_path": "res://assets/audio/amb_map_mountain_loop.ogg", "rain_playing": false, "rain_path": "", "map_id": "mountain", "is_rainy": false, "panel_open": false, "outcome_hold": false, "bgm_stopped": false, "last_sfx": "map_change", "last_sfx_path": "res://assets/audio/sfx_map_change.wav", "sfx_log": ["map_change"], "music_peak_db": -50.1388931274414, "sfx_peak_db": -199.999984741211, "ambient_peak_db": -34.5933532714844, "music_bus_db": -8.0 } master_peak=-34.4851188659668
+shot 027-06-mountain-clear err=0 size=1280x720
+portal from res://src/world/maps/map_mountain.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn day=1 stamina=12
+overnight day 1 -> 2 rainy=true stamina=12 report=第1天结算：第1天晚饭一家4口吃饱（米缸余0份口粮，安居+4）；熟了0块地。今日下雨（全田自动浇水）
+sfx contains overnight -> true log=["panel_close", "overnight"]
+rain_chance restored to 0.28
+audio after-rain-overnight ok=true snap={ "bgm": "farm_rain", "bgm_path": "res://assets/audio/bgm_farm_rain.ogg", "amb": "farm", "amb_path": "res://assets/audio/amb_map_farm_loop.ogg", "rain_playing": true, "rain_path": "res://assets/audio/amb_weather_rain_loop.ogg", "map_id": "farm", "is_rainy": true, "panel_open": false, "outcome_hold": false, "bgm_stopped": false, "last_sfx": "overnight", "last_sfx_path": "res://assets/audio/sfx_day_overnight.wav", "sfx_log": ["panel_close", "overnight"], "music_peak_db": -38.7983779907227, "sfx_peak_db": -199.999984741211, "ambient_peak_db": -36.5518379211426, "music_bus_db": -8.0 } master_peak=-33.8164138793945
+shot 027-07-rain-farm err=0 size=1280x720
+record start bus=0
+record save /Users/lespark/项目/Duishancun/production/qa/evidence/audio-bgm/027-mix-rain-bed.wav err=0
+sfx contains plant -> true log=["plant"]
+mix rain-plant music_max=-27.67 sfx_max=-8.00 amb_max=-29.48 master_max=-8.27 sfx_over_music=true sfx_over_amb=true
+rain plant crop=2 watered=true
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMarket now res://src/world/maps/map_market.tscn day=2 stamina=11
+audio rain-market ok=true snap={ "bgm": "market_rain", "bgm_path": "res://assets/audio/bgm_market_rain.ogg", "amb": "market", "amb_path": "res://assets/audio/amb_map_market_loop.ogg", "rain_playing": true, "rain_path": "res://assets/audio/amb_weather_rain_loop.ogg", "map_id": "market", "is_rainy": true, "panel_open": false, "outcome_hold": false, "bgm_stopped": false, "last_sfx": "map_change", "last_sfx_path": "res://assets/audio/sfx_map_change.wav", "sfx_log": ["map_change"], "music_peak_db": -34.6211700439453, "sfx_peak_db": -199.999984741211, "ambient_peak_db": -30.5490036010742, "music_bus_db": -8.0 } master_peak=-27.7304058074951
+rain path farm=res://assets/audio/amb_weather_rain_loop.ogg market=res://assets/audio/amb_weather_rain_loop.ogg same=true
+shot 027-08-rain-market err=0 size=1280x720
+portal from res://src/world/maps/map_market.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn day=2 stamina=11
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn day=2 stamina=11
+audio rain-mountain ok=true snap={ "bgm": "mountain_rain", "bgm_path": "res://assets/audio/bgm_mountain_rain.ogg", "amb": "mountain", "amb_path": "res://assets/audio/amb_map_mountain_loop.ogg", "rain_playing": true, "rain_path": "res://assets/audio/amb_weather_rain_loop.ogg", "map_id": "mountain", "is_rainy": true, "panel_open": false, "outcome_hold": false, "bgm_stopped": false, "last_sfx": "map_change", "last_sfx_path": "res://assets/audio/sfx_map_change.wav", "sfx_log": ["map_change"], "music_peak_db": -44.716236114502, "sfx_peak_db": -199.999984741211, "ambient_peak_db": -30.9414291381836, "music_bus_db": -8.0 } master_peak=-31.2417621612549
+shot 027-09-rain-mountain err=0 size=1280x720
+portal from res://src/world/maps/map_mountain.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn day=2 stamina=11
+ending shown=true panel=5
+shot 027-10-ending err=0 size=1280x720
+audio ending ok=true snap={ "bgm": "", "bgm_path": "", "amb": "", "amb_path": "", "rain_playing": false, "rain_path": "", "map_id": "farm", "is_rainy": false, "panel_open": false, "outcome_hold": true, "bgm_stopped": true, "last_sfx": "end_win", "last_sfx_path": "res://assets/audio/sfx_end_win.wav", "sfx_log": ["overnight", "end_win"], "music_peak_db": -199.999984741211, "sfx_peak_db": -7.2281665802002, "ambient_peak_db": -199.999984741211, "music_bus_db": -8.0 } master_peak=-7.66006422042847
+sfx contains restart -> true log=["restart"]
+audio restart-from-ending ok=true snap={ "bgm": "farm_clear", "bgm_path": "res://assets/audio/bgm_farm_clear.ogg", "amb": "farm", "amb_path": "res://assets/audio/amb_map_farm_loop.ogg", "rain_playing": false, "rain_path": "", "map_id": "farm", "is_rainy": false, "panel_open": false, "outcome_hold": false, "bgm_stopped": false, "last_sfx": "restart", "last_sfx_path": "res://assets/audio/sfx_day_restart.wav", "sfx_log": ["restart"], "music_peak_db": -35.7370147705078, "sfx_peak_db": -20.5900707244873, "ambient_peak_db": -46.5988388061523, "music_bus_db": -8.0 } master_peak=-19.9295482635498
+shot 027-11-restart-from-ending err=0 size=1280x720
+game over=true panel=4 welfare=0.0
+shot 027-12-game-over err=0 size=1280x720
+audio game-over ok=true snap={ "bgm": "", "bgm_path": "", "amb": "", "amb_path": "", "rain_playing": false, "rain_path": "", "map_id": "farm", "is_rainy": false, "panel_open": false, "outcome_hold": true, "bgm_stopped": true, "last_sfx": "end_fail", "last_sfx_path": "res://assets/audio/sfx_end_fail.wav", "sfx_log": ["overnight", "end_fail"], "music_peak_db": -199.999984741211, "sfx_peak_db": -7.48174858093262, "ambient_peak_db": -199.999984741211, "music_bus_db": -8.0 } master_peak=-7.48174858093262
+sfx contains restart -> true log=["restart"]
+audio restart-from-fail ok=true snap={ "bgm": "farm_clear", "bgm_path": "res://assets/audio/bgm_farm_clear.ogg", "amb": "farm", "amb_path": "res://assets/audio/amb_map_farm_loop.ogg", "rain_playing": false, "rain_path": "", "map_id": "farm", "is_rainy": false, "panel_open": false, "outcome_hold": false, "bgm_stopped": false, "last_sfx": "restart", "last_sfx_path": "res://assets/audio/sfx_day_restart.wav", "sfx_log": ["restart"], "music_peak_db": -35.3689117431641, "sfx_peak_db": -17.4069309234619, "ambient_peak_db": -48.3150444030762, "music_bus_db": -8.0 } master_peak=-18.199104309082
+shot 027-13-restart-from-fail err=0 size=1280x720
+sfx contains restart -> true log=["restart", "restart"]
+plain R restart cue, day=1 rainy=false bgm=farm_clear
+shot 027-14-plain-restart err=0 size=1280x720
+master muted=true
+shot 027-15-muted-opening-clear err=0 size=1280x720
+overnight day 1 -> 2 rainy=true stamina=12 report=第1天结算：第1天晚饭一家4口吃饱（米缸余0份口粮，安居+4）；熟了0块地。今日下雨（全田自动浇水）
+sfx contains overnight -> true log=["panel_close", "overnight"]
+muted rain day=2 rainy=true report=第1天结算：第1天晚饭一家4口吃饱（米缸余0份口粮，安居+4）；熟了0块地。今日下雨（全田自动浇水）
+shot 027-16-muted-rain-overnight err=0 size=1280x720
+muted stamina-deny stamina=0 msg=播种要 1 点体力，今天只剩 0 点。回家按 T 过夜。
+shot 027-17-muted-stamina-deny err=0 size=1280x720
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMarket now res://src/world/maps/map_market.tscn day=2 stamina=12
+muted sell money 50 -> 67 msg=卖出糙米 × 1（单价17文），入账 17 文！（下份16文） free_slots=23
+shot 027-18-muted-market-sell err=0 size=1280x720
+portal from res://src/world/maps/map_market.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn day=2 stamina=12
+ending shown=true panel=5
+shot 027-19-muted-ending err=0 size=1280x720
+game over=true panel=4 welfare=0.0
+shot 027-20-muted-game-over err=0 size=1280x720
+master unmuted
+config end rain_chance=0.28 rain_from_day=2 stamina_max=12 music=-8.0 sfx=0.0 amb=-6.0 rain_db=-4.0

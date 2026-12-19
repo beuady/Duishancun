@@ -1,0 +1,25 @@
+map ready: true
+config boot rain_chance=0.28 rain_from_day=2 stamina_max=12
+record save /Users/lespark/项目/Duishancun/production/qa/evidence/audio-bgm/027-mix-plant.wav err=0
+mix 027-mix-plant music_max=-32.27 sfx_max=-8.00 amb_max=-44.97 master_max=-7.83 sfx_over_music=true sfx_over_amb=true
+plant cue=1 crop=2
+record save /Users/lespark/项目/Duishancun/production/qa/evidence/audio-bgm/027-mix-water.wav err=0
+mix 027-mix-water music_max=-31.54 sfx_max=-7.94 amb_max=-38.95 master_max=-7.68 sfx_over_music=true sfx_over_amb=true
+water cue=2 watered=true
+portal now res://src/world/maps/map_market.tscn day=1
+record save /Users/lespark/项目/Duishancun/production/qa/evidence/audio-bgm/027-mix-sell.wav err=0
+mix 027-mix-sell music_max=-41.44 sfx_max=-2.73 amb_max=-31.23 master_max=-2.69 sfx_over_music=true sfx_over_amb=true
+sell money 47 -> 64 cue=6
+portal now res://src/world/maps/map_farm_home.tscn day=1
+overnight day=2 rainy=true market=false
+rain_chance restored to 0.28 rainy=true
+record save /Users/lespark/项目/Duishancun/production/qa/evidence/audio-bgm/027-mix-rain-plant.wav err=0
+mix 027-mix-rain-plant music_max=-30.97 sfx_max=-8.00 amb_max=-31.50 master_max=-7.57 sfx_over_music=true sfx_over_amb=true
+rain plant cue=1 amb_peak=-33.9561729431152
+overnight day=2 rainy=false market=false
+overnight day=3 rainy=false market=true
+market day reached=true day=3
+portal now res://src/world/maps/map_market.tscn day=3
+market-day bgm=market_clear rain=false map=market
+shot 027-21-market-day err=0 size=1280x720
+config end rain_chance=0.28 rain_from_day=2 stamina_max=12

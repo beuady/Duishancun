@@ -45,6 +45,8 @@ const SFX_PATHS := {
 
 const SILENT_DB := -80.0
 const SFX_POOL_SIZE := 6
+## Bible: Master true peak stays at or below -1 dBTP, with a limiter and no clip.
+const MASTER_CEILING_DB := -1.0
 
 var _config: GameConfig
 var _bgm_players: Array[AudioStreamPlayer] = []
@@ -74,6 +76,7 @@ var _streams: Dictionary = {}
 func boot(config: GameConfig) -> void:
 	_config = config
 	_ensure_buses()
+	_ensure_master_limiter()
 	_apply_bus_volumes()
 	for _i in 2:
 		_bgm_players.append(_make_player(BUS_MUSIC))
@@ -293,6 +296,20 @@ func _ensure_bus(bus_name: StringName) -> void:
 	var index := AudioServer.bus_count - 1
 	AudioServer.set_bus_name(index, bus_name)
 	AudioServer.set_bus_send(index, &"Master")
+
+
+## Caps Master so summed BGM, beds and cues cannot clip at 0 dBFS.
+func _ensure_master_limiter() -> void:
+	var master := AudioServer.get_bus_index(&"Master")
+	if master < 0:
+		return
+	for i in AudioServer.get_bus_effect_count(master):
+		if AudioServer.get_bus_effect(master, i) is AudioEffectHardLimiter:
+			return
+	var limiter := AudioEffectHardLimiter.new()
+	limiter.ceiling_db = MASTER_CEILING_DB
+	limiter.pre_gain_db = 0.0
+	AudioServer.add_bus_effect(master, limiter)
 
 
 func _apply_bus_volumes() -> void:

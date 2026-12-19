@@ -1,7 +1,7 @@
 # Story 027: 听辨验收：混音让路、画面兜底与规格全文收口
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Polish
 > **Type**: Visual/Feel
 > **Estimate**: M
@@ -69,8 +69,11 @@
 
 ## Files
 
+- `src/audio/audio_director.gd`
+- `src/main/main.gd`
+- `src/main/audio_listen_probe.gd`
+- `src/main/audio_listen_gap.gd`
 - `production/qa/evidence/audio-bgm/`
-- 若混音电平需微调：音频数据或声音脚本（不改玩法数值）
 
 （`qa.level: minimal` — 不写测试文件）
 

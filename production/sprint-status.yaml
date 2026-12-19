@@ -63,3 +63,12 @@ stories:
     estimate_days: 3
     blocker: ""
     completed: "2026-12-19"
+
+  - id: "027"
+    name: "听辨验收：混音让路、画面兜底与规格全文收口"
+    file: "production/epics/duishancun/story-027-audio-listen-accept.md"
+    priority: must-have
+    status: in-progress
+    owner: "gameplay-programmer"
+    estimate_days: 1
+    blocker: ""
