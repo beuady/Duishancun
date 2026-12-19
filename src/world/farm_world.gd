@@ -23,6 +23,10 @@ class Plot extends RefCounted:
 	var crop_index := -1
 	var days := 0
 	var watered := false
+	var fertility := 3
+	var last_crop := -1
+	var harvested_today := false
+	var rested := false
 
 
 var config: GameConfig
@@ -34,6 +38,8 @@ var rice_jar: RiceJar
 var basket: Basket
 ## Selling counter at 大平镇菜市场; sells ONLY from the basket.
 var market_stall: MarketStall
+## Soil fertility and harvest yield rules.
+var soil: Soil
 
 var day: int
 var plots: Array[Plot] = []
@@ -67,6 +73,12 @@ func _init(config_data: GameConfig) -> void:
 	rice_jar = RiceJar.new(config.crops.size())
 	basket = Basket.new()
 	market_stall = MarketStall.new(config)
+	soil = Soil.new(
+		config.soil_fertility_start,
+		config.soil_fertility_min,
+		config.soil_fertility_max,
+		config.soil_yield_by_fertility
+	)
 	_rng.randomize()
 	reset()
 
@@ -81,7 +93,9 @@ func reset() -> void:
 	welfare = config.welfare_start
 	plots.clear()
 	for _cell in range(config.plot_cols * config.plot_rows):
-		plots.append(Plot.new())
+		var plot := Plot.new()
+		plot.fertility = config.soil_fertility_start
+		plots.append(plot)
 	basket.reset(config.crops.size(), config.basket_capacity)
 	for crop_id in config.start_basket:
 		var crop_index: int = config.crop_index_by_id[crop_id]
@@ -234,16 +248,19 @@ func hint_text(zone: String, position: Vector2, crop_index: int) -> String:
 	if plot_index < 0:
 		return ""
 	var plot: Plot = plots[plot_index]
+	var fert_tag := "肥力%d·休" % plot.fertility if plot.fertility <= config.soil_fertility_min else "肥力%d" % plot.fertility
 	if plot.crop_index < 0:
 		var crop: CropType = config.crops[crop_index]
-		return "按 E 播种 %s（%d文，-%d体力，%d天熟）" % [
-			crop.display_name, crop.seed_cost, budget.cost_of(DayBudget.ACTION_PLANT), crop.days]
+		return "按 E 播种 %s（%d文，-%d体力，%d天熟｜%s）" % [
+			crop.display_name, crop.seed_cost, budget.cost_of(DayBudget.ACTION_PLANT), crop.days, fert_tag]
 	var grown: CropType = config.crops[plot.crop_index]
 	if plot.days >= grown.days:
-		return "按 E 收获 %s（进背篓）" % grown.display_name
+		var preview := soil.preview_harvest(plot.fertility, plot.last_crop, plot.crop_index, plot.rested)
+		return "按 E 收获 %s（肥力→%d，可得%d份，进背篓）" % [
+			grown.display_name, int(preview["new_fertility"]), int(preview["yield"])]
 	if not plot.watered:
-		return "按 E 浇水（-%d体力，加速生长）" % budget.cost_of(DayBudget.ACTION_WATER_PLOT)
-	return "%s 生长中（已浇水 %d/%d天）" % [grown.display_name, plot.days, grown.days]
+		return "按 E 浇水（-%d体力，加速生长｜%s）" % [budget.cost_of(DayBudget.ACTION_WATER_PLOT), fert_tag]
+	return "%s 生长中（已浇水 %d/%d天｜%s）" % [grown.display_name, plot.days, grown.days, fert_tag]
 
 
 # --- Field actions ---------------------------------------------------------
@@ -253,6 +270,8 @@ func hint_text(zone: String, position: Vector2, crop_index: int) -> String:
 func plant_at(plot_index: int, crop_index: int) -> String:
 	if is_game_over:
 		return _game_over_message()
+	if plot_index < 0 or plot_index >= plots.size():
+		return "无效的地块。"
 	var crop: CropType = config.crops[crop_index]
 	if not budget.can_afford(DayBudget.ACTION_PLANT):
 		return _short_of_stamina(DayBudget.ACTION_PLANT, "播种")
@@ -269,21 +288,42 @@ func plant_at(plot_index: int, crop_index: int) -> String:
 
 
 ## Harvests a ripe plot into the basket (背篓). Harvesting costs no stamina.
-## Refuses the whole yield when the basket cannot hold it: the plot stays ripe.
+## Yield and resulting fertility come from Soil; refuses the whole yield when
+## the basket cannot hold it, leaving the plot and its fertility unchanged.
 func harvest_at(plot_index: int) -> String:
 	if is_game_over:
 		return _game_over_message()
+	if plot_index < 0 or plot_index >= plots.size():
+		return "无效的地块。"
 	var plot: Plot = plots[plot_index]
+	if plot.crop_index < 0:
+		return "这块地还是空的。"
 	var crop: CropType = config.crops[plot.crop_index]
-	if not basket.can_accept(config.harvest_yield):
-		return _basket_short_message(config.harvest_yield)
+	if plot.days < crop.days:
+		return "%s还没成熟（%d/%d天）。" % [crop.display_name, plot.days, crop.days]
+	var preview := soil.preview_harvest(plot.fertility, plot.last_crop, plot.crop_index, plot.rested)
+	var amount: int = int(preview["yield"])
+	if not basket.can_accept(amount):
+		return _basket_short_message(amount)
 	var nights := config.wilt_shelf_nights if crop.wilts else 0
-	basket.add_fresh(plot.crop_index, config.harvest_yield, nights)
+	basket.add_fresh(plot.crop_index, amount, nights)
+	var new_fertility: int = int(preview["new_fertility"])
+	plot.fertility = new_fertility
+	plot.last_crop = plot.crop_index
+	plot.rested = false
+	plot.harvested_today = true
 	plot.crop_index = -1
 	plot.days = 0
 	plot.watered = false
 	var soon := "（隔夜会变蔫）" if crop.wilts else ""
-	return "收获了%s × %d，放进背篓%s！" % [crop.display_name, config.harvest_yield, soon]
+	var soil_note := ""
+	if preview["needs_rest"]:
+		soil_note = " 地力降至%d，这块地该休耕了！" % new_fertility
+	elif preview["is_monocrop"]:
+		soil_note = " 连作使肥力降至%d（换种或休耕可恢复）。" % new_fertility
+	elif preview["is_rotation"]:
+		soil_note = " 轮作养地，肥力升至%d。" % new_fertility
+	return "收获了%s × %d，放进背篓%s！%s" % [crop.display_name, amount, soon, soil_note]
 
 
 ## Waters one plot. Refuses without spending anything when stamina is short.
@@ -689,20 +729,25 @@ func _advance_day() -> int:
 	return spoiled
 
 
-## Grows every planted crop by the watered or dry amount and clears the watering
-## flag; returns how many plots ripened overnight.
+## Grows every planted crop by the watered or dry amount, settles fallow
+## fertility recovery on empty plots not harvested today, clears watering and
+## `harvested_today`; returns how many plots ripened overnight.
 func _grow_crops() -> int:
 	var matured := 0
 	for plot in plots:
-		if plot.crop_index < 0:
-			continue
-		var crop: CropType = config.crops[plot.crop_index]
-		if plot.days < crop.days:
-			var growth := config.growth_watered_days if plot.watered else config.growth_dry_days
-			plot.days = mini(crop.days, plot.days + growth)
-			if plot.days >= crop.days:
-				matured += 1
-		plot.watered = false
+		if plot.crop_index >= 0:
+			var crop: CropType = config.crops[plot.crop_index]
+			if plot.days < crop.days:
+				var growth := config.growth_watered_days if plot.watered else config.growth_dry_days
+				plot.days = mini(crop.days, plot.days + growth)
+				if plot.days >= crop.days:
+					matured += 1
+			plot.watered = false
+		else:
+			var fallow := soil.settle_fallow(plot.fertility, true, plot.harvested_today, plot.rested)
+			plot.fertility = int(fallow["fertility"])
+			plot.rested = bool(fallow["rested"])
+		plot.harvested_today = false
 	return matured
 
 
@@ -746,7 +791,7 @@ func _roll_day_conditions() -> void:
 			pool.remove_at(chosen)
 	if is_rainy:
 		for plot in plots:
-			if plot.crop_index >= 0:
+			if plot.crop_index >= 0 and plot.days < config.crops[plot.crop_index].days:
 				plot.watered = true
 
 

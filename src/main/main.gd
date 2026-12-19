@@ -37,7 +37,12 @@ const PANEL_BACKDROP := Color(0.08, 0.07, 0.05, 0.92)
 const PANEL_ROW_SELECTED := Color(0.28, 0.38, 0.22, 0.75)
 const SOIL_DRY := Color(0.48, 0.34, 0.22)
 const SOIL_WET := Color(0.36, 0.24, 0.15)
+const SOIL_FERTILITY_3 := Color(0.42, 0.28, 0.17)
+const SOIL_FERTILITY_2 := Color(0.54, 0.40, 0.27)
+const SOIL_FERTILITY_1 := Color(0.66, 0.56, 0.43)
 const SOIL_EDGE := Color(0.24, 0.17, 0.10)
+const FERTILITY_TEXT := Color(1.0, 0.96, 0.85)
+const FERTILITY_LOW_TEXT := Color(1.0, 0.72, 0.42)
 const EMPTY_PLOT_TEXT := Color(0.82, 0.76, 0.66)
 const PLAYER_BODY := Color(0.16, 0.30, 0.66)
 const PLAYER_HEAD := Color(0.95, 0.80, 0.65)
@@ -457,7 +462,14 @@ func draw_plots(canvas: CanvasItem) -> void:
 func _draw_plot(index: int) -> void:
 	var rect := _world.plot_rect(index)
 	var plot := _world.plots[index]
-	_canvas.draw_rect(rect, SOIL_WET if plot.watered else SOIL_DRY)
+	var soil_color := SOIL_FERTILITY_3
+	if plot.fertility == 2:
+		soil_color = SOIL_FERTILITY_2
+	elif plot.fertility <= 1:
+		soil_color = SOIL_FERTILITY_1
+	if plot.watered:
+		soil_color = soil_color.darkened(0.22)
+	_canvas.draw_rect(rect, soil_color)
 	if plot.crop_index >= 0:
 		var crop: CropType = _config.crops[plot.crop_index]
 		var ratio := clampf(float(plot.days) / float(maxi(crop.days, 1)), 0.0, 1.0)
@@ -468,6 +480,10 @@ func _draw_plot(index: int) -> void:
 			Color.YELLOW if ratio >= 1.0 else Color.WHITE)
 		if plot.watered:
 			_canvas.draw_circle(rect.position + Vector2(2, 2), 1.5, WATER_DOT)
+	var fert_label := "1休" if plot.fertility <= 1 else str(plot.fertility)
+	var fert_color := FERTILITY_LOW_TEXT if plot.fertility <= 1 else FERTILITY_TEXT
+	_canvas.draw_string(_font, rect.position + Vector2(1, rect.size.y - 2), fert_label,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 6, fert_color)
 	_canvas.draw_rect(rect, SOIL_EDGE, false, 1.0)
 
 
