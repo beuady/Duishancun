@@ -20,7 +20,7 @@
 **Intent:** 有明确结局（安居乐业），不是无限经营。*(inferred (strong))*
 
 ## Look and references
-- Look: 沿用原型的色块画法——北面堆山、村口水井与土路、老瓦房→修院→两层红砖楼、东头大平镇菜市场，雨天斜雨丝。（2026-12-16 更新：新底图改用 SuperRetroWorld 像素瓦片与素材，见 `prototypes/duishancun-concept/Scenes/map_*.tscn`）
+- Look: 北面堆山、房子与田之间的水井、土路、老瓦房→修院→两层红砖楼、东头大平镇菜市场，雨天斜雨丝。底图用 SuperRetroWorld 像素瓦片，场景在 `src/world/maps/map_*.tscn`。
 - References: （本轮未说）
 - View: 2D · Camera: 固定俯视。原型主屏仍为一屏；新加的底图（农田家园等）允许滚动，Camera2D zoom 3。
 

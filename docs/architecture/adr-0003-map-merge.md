@@ -45,7 +45,7 @@ Accepted
 
 ### Problem Statement
 
-`world-map.md` 把三张 640×400 的像素底图定为地图契约，星型连通，以农田为中心，切图不重置天数、体力、背篓、米缸、田块和金钱，可种地维持 15。主工程今天是一屏色块。原型在另一个 Godot 工程 `prototypes/duishancun-concept/` 里，用 `get_tree().change_scene_to_file` 切换 `res://Scenes/map_*.tscn`，玩家脚本找 `/root/MapRouter`。
+`world-map.md` 把三张 640×400 的像素底图定为地图契约，星型连通，以农田为中心，切图不重置天数、体力、背篓、米缸、田块和金钱，可种地维持 15。决定当时主工程是一屏色块，原型在另一个 Godot 工程 `prototypes/duishancun-concept/` 里。2026-12-19 起底图在 `src/world/maps/`，由 `MapRouter` 换图，原型工程已删除。
 
 ### Current State
 
@@ -187,4 +187,4 @@ FarmField.plot_count() -> int  # 恒为 15
 - ADR-0002 是状态留在根上的原因。
 - ADR-0004 定义 `TRANSITIONING`。
 - `design/gdd/world-map.md`、`production/levels/农田家园/layout.md`。
-- 原型参考：`prototypes/duishancun-concept/Scenes/map_router.gd` 与三张 `map_*.tscn`。
+- 落地场景：`src/world/maps/map_farm_home.tscn`、`map_market.tscn`、`map_mountain.tscn`，路由在 `src/world/map_router.gd`。素材授权：`src/world/maps/Custom_Commercial_License.txt`。

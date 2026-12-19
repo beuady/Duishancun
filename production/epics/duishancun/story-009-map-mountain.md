@@ -23,7 +23,7 @@
 **Control Manifest Rules (this layer)**:
 - N/A (minimal — no control manifest)
 
-**Design source**: 本故事没有单独的布局文档。场景构建脚本中的山上区域与标记为准（`prototypes/duishancun-concept/Scenes/map_mountain.tscn`）。
+**Design source**: 本故事没有单独的布局文档。场景以 `src/world/maps/map_mountain.tscn` 为准。
 
 ---
 
@@ -39,7 +39,7 @@
 
 ## Implementation Notes
 
-- 场景：`prototypes/duishancun-concept/Scenes/map_mountain.tscn`，由 `/tmp` 构建脚本生成（不入库）；后续手改以场景文件为准。
+- 场景：`src/world/maps/map_mountain.tscn`。第 12 行是一条坡，南口第 22–24 行是土路。后续手改以这个文件为准。
 - 碰撞与角色：沿用农田家园的 `player.gd` 与碰撞写法，角色挂在 `Props` 下（如需要，本故事再加）。
 - 采集逻辑（竹笋、干柴的拾取与数量）不在本故事范围内。
 
@@ -57,7 +57,7 @@
 
 ## Files
 
-- `src/world/maps/map_mountain.tscn`（合拢自原型 `prototypes/duishancun-concept/Scenes/map_mountain.tscn`）
+- `src/world/maps/map_mountain.tscn`
 - `src/world/player.gd`
 
 ## QA Test Cases

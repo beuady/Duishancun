@@ -41,10 +41,10 @@
 
 ## Implementation Notes
 
-- 场景：`prototypes/duishancun-concept/Scenes/map_farm_home.tscn`，由 `/tmp` 构建脚本生成（不入库）；后续手改以场景文件为准。
+- 场景：`src/world/maps/map_farm_home.tscn`。后续手改以这个文件为准。
 - 角色：`Scenes/player.gd`（CharacterBody2D，WASD / 方向键），挂在 `Props` 下，`Camera2D` 为其子节点。
 - 碰撞：`Collision`（StaticBody2D）覆盖老瓦房、塘与地图四边外沿。
-- 水井为木桶占位（素材包无井），首版仅作视觉地标，不做打水机制。
+- 水井在 `(8, 8)`，用素材里的石井，脚下有碰撞。按 `E` 浇全田，不是打水。
 - 塘为纯视觉地标，不做钓鱼或灌溉。
 
 ---
@@ -61,7 +61,7 @@
 
 ## Files
 
-- `src/world/maps/map_farm_home.tscn`（合拢自原型 `prototypes/duishancun-concept/Scenes/map_farm_home.tscn`）
+- `src/world/maps/map_farm_home.tscn`
 - `src/world/player.gd`
 
 ## QA Test Cases

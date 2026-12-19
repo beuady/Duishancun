@@ -23,7 +23,7 @@
 **Control Manifest Rules (this layer)**:
 - N/A (minimal — no control manifest)
 
-**Design source**: 本故事没有单独的布局文档。场景构建脚本中的菜市场区域与标记为准（`prototypes/duishancun-concept/Scenes/map_market.tscn`）。
+**Design source**: 本故事没有单独的布局文档。场景以 `src/world/maps/map_market.tscn` 为准。
 
 ---
 
@@ -39,7 +39,7 @@
 
 ## Implementation Notes
 
-- 场景：`prototypes/duishancun-concept/Scenes/map_market.tscn`，由 `/tmp` 构建脚本生成（不入库）；后续手改以场景文件为准。
+- 场景：`src/world/maps/map_market.tscn`。西口 `(0..2, 16..17)` 与农田横贯土路同一条土。后续手改以这个文件为准。
 - 碰撞与角色：沿用农田家园的 `player.gd` 与碰撞写法，角色挂在 `Props` 下（如需要，本故事再加）。
 - 菜市场不做交易逻辑，卖菜归 Story 003 / 004。
 
@@ -57,7 +57,7 @@
 
 ## Files
 
-- `src/world/maps/map_market.tscn`（合拢自原型 `prototypes/duishancun-concept/Scenes/map_market.tscn`）
+- `src/world/maps/map_market.tscn`
 - `src/world/player.gd`
 
 ---

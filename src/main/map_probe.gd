@@ -323,7 +323,7 @@ func _forage() -> void:
 
 
 func _well() -> void:
-	_player().global_position = Vector2(56, 296)
+	_player().global_position = Vector2(136, 136)
 	_router().cooldown_left = 10.0
 	_main._active_panel = _main.PanelMode.NONE
 	await get_tree().physics_frame
