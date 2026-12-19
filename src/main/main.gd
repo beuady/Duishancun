@@ -23,6 +23,40 @@ const OPENING_ACTION_PAD_X := 8.0
 const OPENING_ACTION_PAD_Y := 4.0
 const OPENING_ACTION_COLOR := Color("#fff6d8")
 const OPENING_ACTION_BORDER := Color("#f0c14a")
+## Opening focus: west-north plots (6, 10) and (8, 10) are FieldWest Plot00 / Plot01.
+const OPENING_FOCUS_PLOT_INDICES: Array[int] = [0, 1]
+const OPENING_FOCUS_GOLD := Color("#f0c14a")
+const OPENING_FOCUS_INK := Color("#1f1812")
+const OPENING_FOCUS_CORE := Color("#fff3c4")
+const OPENING_FOCUS_EXPAND_SCREEN := 2.0
+const OPENING_FOCUS_WIDTH_SCREEN := 2.0
+const OPENING_FOCUS_INK_SCREEN := 1.0
+const OPENING_BREATH_PERIOD := 1.2
+const OPENING_BREATH_MIN := 0.70
+const OPENING_BREATH_MAX := 1.00
+const CAMERA_ZOOM := 3.0
+## Grass cell (5, 10), world center. Arrow is 16×16 world px, tip down and slightly right.
+const OPENING_ARROW_CENTER := Vector2(88, 168)
+const OPENING_ARROW_ART := 16
+## 0 empty, 1 ink, 2 gold, 3 core. Tip leans right toward the two outlined plots.
+const OPENING_ARROW_PIXELS: Array[String] = [
+	".11111111111111.",
+	".12222222222221.",
+	".12333333333321.",
+	".12333333333321.",
+	".12333333333321.",
+	".12333333333321.",
+	".12333333333321.",
+	".12333333333321.",
+	"..122222222221..",
+	"...1222222221...",
+	"....12222221....",
+	".....1222221....",
+	"......12221.....",
+	".......1221.....",
+	"........121.....",
+	".........11.....",
+]
 const TOP_HUD_HEIGHT := 54.0
 ## West-field north row is FieldWest Plot00–Plot02.
 const WEST_NORTH_PLOT_INDICES: Array[int] = [0, 1, 2]
@@ -588,6 +622,7 @@ func draw_plots(canvas: CanvasItem) -> void:
 		_draw_plot(index)
 		if index == near:
 			_canvas.draw_rect(_world.plot_rect(index).grow(1.0), Color.YELLOW, false, 1.0)
+	_draw_opening_focus()
 	var stage_label := Homestead.stage_name(_world.house_stage)
 	var stage_color := Color(1.0, 0.95, 0.80)
 	match _world.house_stage:
@@ -620,6 +655,79 @@ func _draw_plot(index: int) -> void:
 	_canvas.draw_string(_font, rect.position + Vector2(1, rect.size.y - 2), fert_label,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 6, fert_color)
 	_canvas.draw_rect(rect, SOIL_EDGE, false, 1.0)
+
+
+## Opening gold frames and the grass-cell arrow. Hidden with the action line.
+## Does not reuse the near-plot yellow highlight.
+func _draw_opening_focus() -> void:
+	if not _should_draw_opening_action():
+		return
+	var alpha := _opening_breath_alpha()
+	var gold := OPENING_FOCUS_GOLD
+	gold.a = alpha
+	var ink := OPENING_FOCUS_INK
+	ink.a = alpha
+	var core := OPENING_FOCUS_CORE
+	core.a = alpha
+	for index in OPENING_FOCUS_PLOT_INDICES:
+		_draw_opening_plot_outline(index, gold, ink)
+	_draw_opening_arrow(gold, ink, core)
+
+
+func _opening_breath_alpha() -> float:
+	var seconds := float(Time.get_ticks_msec()) / 1000.0
+	var wave := 0.5 + 0.5 * sin(TAU * seconds / OPENING_BREATH_PERIOD)
+	return OPENING_BREATH_MIN + (OPENING_BREATH_MAX - OPENING_BREATH_MIN) * wave
+
+
+func _screen_px_to_world(screen_px: float) -> float:
+	return screen_px / CAMERA_ZOOM
+
+
+## 16×16 plantable cell. Outline sits outside this edge so fertility digits stay clear.
+func _plot_cell_world_rect(index: int) -> Rect2:
+	var center: Vector2 = _world.plot_centers[index]
+	var half := Vector2(PLANTABLE_CELL, PLANTABLE_CELL) * 0.5
+	return Rect2(center - half, Vector2(PLANTABLE_CELL, PLANTABLE_CELL))
+
+
+func _draw_opening_plot_outline(index: int, gold: Color, ink: Color) -> void:
+	if index < 0 or index >= _world.plot_centers.size():
+		return
+	var cell := _plot_cell_world_rect(index)
+	var expand := _screen_px_to_world(OPENING_FOCUS_EXPAND_SCREEN)
+	var gold_w := _screen_px_to_world(OPENING_FOCUS_WIDTH_SCREEN)
+	var ink_w := _screen_px_to_world(OPENING_FOCUS_INK_SCREEN)
+	var gold_inner := cell.grow(expand)
+	_draw_world_ring(gold_inner, gold_w, gold)
+	_draw_world_ring(gold_inner.grow(gold_w), ink_w, ink)
+
+
+## Axis-aligned ring outside `inner`, thickness `width`, drawn as four filled bands.
+func _draw_world_ring(inner: Rect2, width: float, color: Color) -> void:
+	var outer := inner.grow(width)
+	_canvas.draw_rect(Rect2(outer.position, Vector2(outer.size.x, width)), color)
+	_canvas.draw_rect(Rect2(Vector2(outer.position.x, inner.end.y), Vector2(outer.size.x, width)), color)
+	_canvas.draw_rect(Rect2(Vector2(outer.position.x, inner.position.y), Vector2(width, inner.size.y)), color)
+	_canvas.draw_rect(Rect2(Vector2(inner.end.x, inner.position.y), Vector2(width, inner.size.y)), color)
+
+
+func _draw_opening_arrow(gold: Color, ink: Color, core: Color) -> void:
+	var origin := OPENING_ARROW_CENTER - Vector2(OPENING_ARROW_ART, OPENING_ARROW_ART) * 0.5
+	for y in range(OPENING_ARROW_ART):
+		var row := OPENING_ARROW_PIXELS[y]
+		for x in range(OPENING_ARROW_ART):
+			var mark := row.substr(x, 1)
+			var color := Color(0, 0, 0, 0)
+			if mark == "1":
+				color = ink
+			elif mark == "2":
+				color = gold
+			elif mark == "3":
+				color = core
+			else:
+				continue
+			_canvas.draw_rect(Rect2(origin + Vector2(x, y), Vector2.ONE), color)
 
 
 ## Pixel crop on a planted plot. Empty plots never call this.

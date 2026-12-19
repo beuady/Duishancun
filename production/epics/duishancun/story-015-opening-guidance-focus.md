@@ -1,11 +1,11 @@
 # Story 015: 开局视觉焦点：西田北排描边与向下箭头
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Presentation
 > **Type**: Visual/Feel
 > **Estimate**: M
-> **Manifest Version**: N/A (minimal — no control manifest)
+> **Manifest Version**: 2026-12-17
 > **Last Updated**: 2026-12-19
 
 ## Context
@@ -72,12 +72,8 @@
 
 ## Files
 
-*计划改动；`/dev-story` 换成实际列表。`qa.level: minimal` 不写测试文件。*
-
 - `src/main/main.gd`
 - `src/world/plot_overlay.gd`
-- 可选：`src/main/opening_guidance.gd`
-- 可选资产：`ui_guide_chevron_down_16.png`（不强制）
 
 ---
 

@@ -1,2 +1,2 @@
-Reviewed-Content-Hash: src/main/main.gd 9daa3776dcd5b2c8211dda03e759b3fafa538c00
-Reviewed-Content-Hash: src/world/player.gd 683c651a4d9ae8ea9bedc7a9cb0c2fa86ac0f6d6
+Reviewed-Content-Hash: src/main/main.gd 8068ca13aa715e585515367e0e9d086a6af2fdab
+Reviewed-Content-Hash: src/world/plot_overlay.gd 85141618b1d06ca09a84699e1e1d8099cba49555
