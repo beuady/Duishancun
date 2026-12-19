@@ -1,0 +1,39 @@
+map ready: true
+entered mountain scene=res://src/world/maps/map_mountain.tscn pos=(248.0, 368.0)
+mountain land dist=0.0 expected=(248.0, 368.0)
+after north walk pos=(248.0, 343.9998)
+shot 01-mountain-entrance err=0 size=(1280, 720)
+ground old_patch=0 cliff=126 pond=15
+path south=(24, 25) stair=(60, 1)
+sprite forage_bamboo_01 pos=(232.0, 232.0) tex=(res://src/world/maps/Props/Forage/forage_anchor_24x20.png):<CompressedTexture2D#-9223371938758388852>
+sprite forage_bamboo_02 pos=(408.0, 248.0) tex=(res://src/world/maps/Props/Forage/forage_anchor_24x20.png):<CompressedTexture2D#-9223371938758388852>
+sprite forage_drywood_01 pos=(136.0, 168.0) tex=(res://src/world/maps/Props/Forage/forage_anchor_24x20.png):<CompressedTexture2D#-9223371938758388852>
+sprite forage_drywood_02 pos=(488.0, 376.0) tex=(res://src/world/maps/Props/Forage/forage_anchor_24x20.png):<CompressedTexture2D#-9223371938758388852>
+marker Forage_Bamboo_01 (232.0, 232.0)
+marker Forage_Bamboo_02 (408.0, 248.0)
+marker Forage_DryWood_01 (136.0, 168.0)
+marker Forage_DryWood_02 (488.0, 376.0)
+path climb pos=(248.0, 161.3329)
+shot 02-ridge-stairs err=0 size=(1280, 720)
+shot 03-forage-bamboo-01 err=0 size=(1280, 720)
+zone at Forage_Bamboo_01 = mountain
+shot 04-forage-bamboo-02 err=0 size=(1280, 720)
+zone at Forage_Bamboo_02 = mountain
+shot 05-forage-drywood-01 err=0 size=(1280, 720)
+zone at Forage_DryWood_01 = mountain
+shot 06-forage-drywood-02 err=0 size=(1280, 720)
+zone at Forage_DryWood_02 = mountain
+forage A msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！ stamina 12 -> 9 wild 0 -> 1
+shot 07-forage-first err=0 size=(1280, 720)
+forage B msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！ stamina 9 -> 6 wild 1 -> 2
+shot 08-forage-second-shared err=0 size=(1280, 720)
+shared zone Forage_Bamboo_02 = mountain hint=按 E 上堆山采山货（-3体力，进背篓，可卖或拨进米缸）
+shared zone Forage_DryWood_01 = mountain hint=按 E 上堆山采山货（-3体力，进背篓，可卖或拨进米缸）
+reach Spawn drift=0.0
+reach Summit drift=0.0
+reach ExitToFarm drift=0.0
+reach Forage_Bamboo_01 drift=0.0
+reach Forage_Bamboo_02 drift=0.0
+reach Forage_DryWood_01 drift=0.0
+reach Forage_DryWood_02 drift=0.0
+RESULT PASS
