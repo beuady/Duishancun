@@ -23,6 +23,10 @@ class Plot extends RefCounted:
 	var crop_index := -1
 	var days := 0
 	var watered := false
+	var fertility := 3
+	var last_crop := -1
+	var harvested_today := false
+	var rested := false
 
 
 var config: GameConfig
@@ -36,6 +40,10 @@ var basket: Basket
 var market_stall: MarketStall
 ## Yard food processing rules (腌菜 / 干菜).
 var preserves: Preserves
+## Soil fertility and harvest yield rules.
+var soil: Soil
+## Homestead upgrade tiers and win-condition rules.
+var homestead: Homestead
 
 var day: int
 var plots: Array[Plot] = []
@@ -70,6 +78,22 @@ func _init(config_data: GameConfig) -> void:
 	basket = Basket.new()
 	market_stall = MarketStall.new(config)
 	preserves = Preserves.new(config)
+	soil = Soil.new(
+		config.soil_fertility_start,
+		config.soil_fertility_min,
+		config.soil_fertility_max,
+		config.soil_yield_by_fertility
+	)
+	homestead = Homestead.new(
+		config.house_stage2_cost,
+		config.house_stage2_family,
+		config.house_stage2_welfare_gain,
+		config.house_stage3_cost,
+		config.house_stage3_family,
+		config.house_stage3_welfare_gain,
+		config.welfare_max,
+		config.welfare_ending_threshold
+	)
 	_rng.randomize()
 	reset()
 
@@ -84,7 +108,9 @@ func reset() -> void:
 	welfare = config.welfare_start
 	plots.clear()
 	for _cell in range(config.plot_cols * config.plot_rows):
-		plots.append(Plot.new())
+		var plot := Plot.new()
+		plot.fertility = config.soil_fertility_start
+		plots.append(plot)
 	basket.reset(config.crops.size(), config.basket_capacity)
 	for crop_id in config.start_basket:
 		var crop_index: int = config.crop_index_by_id[crop_id]
@@ -177,12 +203,22 @@ func is_in_market_zone(position: Vector2) -> bool:
 
 # --- Interaction -----------------------------------------------------------
 
+## True once the run has reached either failure or 「安居乐业」.
+func is_ended() -> bool:
+	return is_game_over or ending_shown
+
+
+## Yard panel status line for the house upgrade / ending readiness row.
+func yard_house_line() -> String:
+	return homestead.yard_status_line(house_stage, money, welfare)
+
+
 ## Runs the one interaction (E) for the zone Main resolved from map markers.
 ## `zone` is market, mountain, house, well, or "" for the nearest plot.
 ## Yard and market panels are opened by Main before this is called.
 func interact(zone: String, position: Vector2, crop_index: int) -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
 	if zone == "market":
 		return "大平镇菜市场：请挑选背篓里的作物与份数出售（米缸口粮不会被卖）。"
 	if zone == "mountain":
@@ -200,13 +236,15 @@ func interact(zone: String, position: Vector2, crop_index: int) -> String:
 ## Ends the day, but only inside 自家院内. Pressed anywhere else it explains why
 ## and changes nothing: no day advance, no stamina refill.
 func try_end_day(in_yard: bool) -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
 	if not in_yard:
 		return "只有回到自家院内才能按 T 过夜；田间、堆山、集市都过不了夜。"
 	var spoiled := _advance_day()
 	if is_game_over:
 		return "安居归零，一家挨饿散伙！本局结束，按 R 重开。"
+	if ending_shown:
+		return "达成「安居乐业」！本局结束，按 R 重开。"
 	var wilt_note := ""
 	if spoiled > 0:
 		wilt_note = "背篓里 %d 份速生菜变蔫了。" % spoiled
@@ -218,6 +256,8 @@ func try_end_day(in_yard: bool) -> String:
 func hint_text(zone: String, position: Vector2, crop_index: int) -> String:
 	if is_game_over:
 		return "一家挨饿散伙，本局已结束（按 R 重开）"
+	if ending_shown:
+		return "安居乐业，本局已结束（按 R 重开）"
 	if zone == "market":
 		if is_market_day:
 			return "按 E 在大平镇菜市场挑菜出售（今日赶集 %s 倍价！只卖背篓）" % config.hot_multiplier
@@ -225,29 +265,26 @@ func hint_text(zone: String, position: Vector2, crop_index: int) -> String:
 	if zone == "mountain":
 		return "按 E 上堆山采山货（-%d体力，进背篓，可卖或拨进米缸）" % budget.cost_of(DayBudget.ACTION_FORAGE)
 	if zone == "house":
-		match house_stage:
-			1:
-				return "按 E 拨菜进出米缸 / 腌菜 / 修院（需 %d 文）｜按 T 过夜" % config.house_stage2_cost
-			2:
-				return "按 E 拨菜进出米缸 / 腌菜 / 盖红砖楼（需 %d 文）｜按 T 过夜" % config.house_stage3_cost
-			_:
-				return "按 E 拨菜进出米缸 / 腌菜（红砖两层楼已建成）｜按 T 过夜"
+		return homestead.house_hint_line(house_stage, money, welfare)
 	if zone == "well":
 		return "按 E 挑井水浇透全田（-%d体力）" % budget.cost_of(DayBudget.ACTION_WATER_FIELD)
 	var plot_index := nearest_plot_index(position)
 	if plot_index < 0:
 		return ""
 	var plot: Plot = plots[plot_index]
+	var fert_tag := "肥力%d·休" % plot.fertility if plot.fertility <= config.soil_fertility_min else "肥力%d" % plot.fertility
 	if plot.crop_index < 0:
 		var crop: CropType = config.crops[crop_index]
-		return "按 E 播种 %s（%d文，-%d体力，%d天熟）" % [
-			crop.display_name, crop.seed_cost, budget.cost_of(DayBudget.ACTION_PLANT), crop.days]
+		return "按 E 播种 %s（%d文，-%d体力，%d天熟｜%s）" % [
+			crop.display_name, crop.seed_cost, budget.cost_of(DayBudget.ACTION_PLANT), crop.days, fert_tag]
 	var grown: CropType = config.crops[plot.crop_index]
 	if plot.days >= grown.days:
-		return "按 E 收获 %s（进背篓）" % grown.display_name
+		var preview := soil.preview_harvest(plot.fertility, plot.last_crop, plot.crop_index, plot.rested)
+		return "按 E 收获 %s（肥力→%d，可得%d份，进背篓）" % [
+			grown.display_name, int(preview["new_fertility"]), int(preview["yield"])]
 	if not plot.watered:
-		return "按 E 浇水（-%d体力，加速生长）" % budget.cost_of(DayBudget.ACTION_WATER_PLOT)
-	return "%s 生长中（已浇水 %d/%d天）" % [grown.display_name, plot.days, grown.days]
+		return "按 E 浇水（-%d体力，加速生长｜%s）" % [budget.cost_of(DayBudget.ACTION_WATER_PLOT), fert_tag]
+	return "%s 生长中（已浇水 %d/%d天｜%s）" % [grown.display_name, plot.days, grown.days, fert_tag]
 
 
 # --- Field actions ---------------------------------------------------------
@@ -255,8 +292,10 @@ func hint_text(zone: String, position: Vector2, crop_index: int) -> String:
 ## Plants the chosen seed on an empty plot. Refuses without spending anything
 ## when the day's stamina or the family's money falls short.
 func plant_at(plot_index: int, crop_index: int) -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
+	if plot_index < 0 or plot_index >= plots.size():
+		return "无效的地块。"
 	var crop: CropType = config.crops[crop_index]
 	if not budget.can_afford(DayBudget.ACTION_PLANT):
 		return _short_of_stamina(DayBudget.ACTION_PLANT, "播种")
@@ -273,27 +312,48 @@ func plant_at(plot_index: int, crop_index: int) -> String:
 
 
 ## Harvests a ripe plot into the basket (背篓). Harvesting costs no stamina.
-## Refuses the whole yield when the basket cannot hold it: the plot stays ripe.
+## Yield and resulting fertility come from Soil; refuses the whole yield when
+## the basket cannot hold it, leaving the plot and its fertility unchanged.
 func harvest_at(plot_index: int) -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
+	if plot_index < 0 or plot_index >= plots.size():
+		return "无效的地块。"
 	var plot: Plot = plots[plot_index]
+	if plot.crop_index < 0:
+		return "这块地还是空的。"
 	var crop: CropType = config.crops[plot.crop_index]
-	if not basket.can_accept(config.harvest_yield):
-		return _basket_short_message(config.harvest_yield)
+	if plot.days < crop.days:
+		return "%s还没成熟（%d/%d天）。" % [crop.display_name, plot.days, crop.days]
+	var preview := soil.preview_harvest(plot.fertility, plot.last_crop, plot.crop_index, plot.rested)
+	var amount: int = int(preview["yield"])
+	if not basket.can_accept(amount):
+		return _basket_short_message(amount)
 	var nights := config.wilt_shelf_nights if crop.wilts else 0
-	basket.add_fresh(plot.crop_index, config.harvest_yield, nights)
+	basket.add_fresh(plot.crop_index, amount, nights)
+	var new_fertility: int = int(preview["new_fertility"])
+	plot.fertility = new_fertility
+	plot.last_crop = plot.crop_index
+	plot.rested = false
+	plot.harvested_today = true
 	plot.crop_index = -1
 	plot.days = 0
 	plot.watered = false
 	var soon := "（隔夜会变蔫）" if crop.wilts else ""
-	return "收获了%s × %d，放进背篓%s！" % [crop.display_name, config.harvest_yield, soon]
+	var soil_note := ""
+	if preview["needs_rest"]:
+		soil_note = " 地力降至%d，这块地该休耕了！" % new_fertility
+	elif preview["is_monocrop"]:
+		soil_note = " 连作使肥力降至%d（换种或休耕可恢复）。" % new_fertility
+	elif preview["is_rotation"]:
+		soil_note = " 轮作养地，肥力升至%d。" % new_fertility
+	return "收获了%s × %d，放进背篓%s！%s" % [crop.display_name, amount, soon, soil_note]
 
 
 ## Waters one plot. Refuses without spending anything when stamina is short.
 func water_plot(plot_index: int) -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
 	var plot: Plot = plots[plot_index]
 	if plot.watered:
 		return "这块地已经浇过水了，等它长成。"
@@ -307,8 +367,8 @@ func water_plot(plot_index: int) -> String:
 ## Carries well water over every planted plot at once. Refuses without spending
 ## anything when stamina is short.
 func water_field() -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
 	var thirsty := 0
 	for plot in plots:
 		if _needs_water(plot):
@@ -330,8 +390,8 @@ func water_field() -> String:
 ## One trip up 堆山 for a bundle of wild goods into the basket. Refuses without
 ## spending anything when stamina is short.
 func forage() -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
 	if not basket.can_accept(1):
 		return _basket_short_message(1)
 	if not budget.can_afford(DayBudget.ACTION_FORAGE):
@@ -369,8 +429,8 @@ func food_per_unit(crop_index: int, wilted: bool) -> int:
 ## Sells `count` fresh or wilted units of `crop_index` from the basket.
 ## Never touches the rice jar.
 func sell_crop(crop_index: int, count: int, wilted: bool = false) -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
 	if crop_index < 0 or crop_index >= config.crops.size():
 		return "无效的作物选择。"
 	var crop: CropType = config.crops[crop_index]
@@ -413,8 +473,8 @@ func sell_crop_all(crop_index: int, wilted: bool = false) -> String:
 
 ## Sells `count` bundles of wild goods from the basket. Never touches the rice jar.
 func sell_wild_goods(count: int) -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
 	if basket.wild_goods <= 0:
 		return "背篓里没有山货可卖（米缸里的存粮不会出售）。"
 	var result := market_stall.sell_wild_goods(basket.wild_goods, count, is_market_day)
@@ -438,10 +498,8 @@ func sell_wild_goods_all() -> String:
 ## Sells `count` processed units of `(crop_index, unit_price)` from the basket.
 ## Never reads or mutates `price_board`, and never applies the market-day 1.6x.
 func sell_processed(crop_index: int, unit_price: int, count: int) -> String:
-	if is_game_over:
-		return _game_over_message()
-	if ending_shown:
-		return _ending_locked_message()
+	if is_ended():
+		return _locked_message()
 	if crop_index < 0 or crop_index >= config.crops.size():
 		return "无效的加工品选择。"
 	var crop: CropType = config.crops[crop_index]
@@ -474,10 +532,8 @@ func sell_processed_all(crop_index: int, unit_price: int) -> String:
 ## Atomic: refuses without spending stamina or removing inputs on any failure.
 ## Never auto-deposits into the rice jar and never auto-sells.
 func process_crop(crop_index: int, prefer_wilted: bool = false) -> String:
-	if is_game_over:
-		return _game_over_message()
-	if ending_shown:
-		return _ending_locked_message()
+	if is_ended():
+		return _locked_message()
 	if crop_index < 0 or crop_index >= config.crops.size():
 		return "这种东西不能加工（只有背篓里的作物可以腌制）。"
 	var crop: CropType = config.crops[crop_index]
@@ -529,10 +585,8 @@ func process_crop(crop_index: int, prefer_wilted: bool = false) -> String:
 
 ## Moves up to `count` processed units from the basket into the rice jar.
 func transfer_processed_to_jar(crop_index: int, unit_price: int, count: int) -> String:
-	if is_game_over:
-		return _game_over_message()
-	if ending_shown:
-		return _ending_locked_message()
+	if is_ended():
+		return _locked_message()
 	if crop_index < 0 or crop_index >= config.crops.size():
 		return "无效的加工品。"
 	var crop: CropType = config.crops[crop_index]
@@ -550,10 +604,8 @@ func transfer_processed_to_jar(crop_index: int, unit_price: int, count: int) -> 
 ## Moves up to `count` processed units from the rice jar back into the basket.
 ## Processed goods never wilt on return.
 func transfer_processed_to_basket(crop_index: int, unit_price: int, count: int) -> String:
-	if is_game_over:
-		return _game_over_message()
-	if ending_shown:
-		return _ending_locked_message()
+	if is_ended():
+		return _locked_message()
 	if crop_index < 0 or crop_index >= config.crops.size():
 		return "无效的加工品。"
 	var crop: CropType = config.crops[crop_index]
@@ -577,8 +629,8 @@ func transfer_processed_to_basket(crop_index: int, unit_price: int, count: int) 
 ## The jar does not spoil them further. A wilting crop keeps its mark: pulling
 ## it back out makes that portion wilted immediately.
 func transfer_crop_to_jar(crop_index: int, count: int, wilted: bool = false) -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
 	if crop_index < 0 or crop_index >= config.crops.size():
 		return "无效的作物。"
 	var crop: CropType = config.crops[crop_index]
@@ -602,8 +654,8 @@ func transfer_crop_to_jar(crop_index: int, count: int, wilted: bool = false) -> 
 ## wilted, lands in the basket as wilted. Other crops and the count that does
 ## not fit stay put.
 func transfer_crop_to_basket(crop_index: int, count: int, from_wilted: bool = false) -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
 	if crop_index < 0 or crop_index >= config.crops.size():
 		return "无效的作物。"
 	var crop: CropType = config.crops[crop_index]
@@ -638,8 +690,8 @@ func transfer_crop_to_basket(crop_index: int, count: int, from_wilted: bool = fa
 
 ## Moves up to `count` bundles of wild goods from the basket into the rice jar.
 func transfer_wild_to_jar(count: int) -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
 	var moved := mini(maxi(0, count), basket.wild_goods)
 	if moved <= 0:
 		return "背篓里没有山货可拨进米缸。"
@@ -652,8 +704,8 @@ func transfer_wild_to_jar(count: int) -> String:
 ## Moves up to `count` bundles of wild goods from the rice jar back to the basket.
 ## Wild goods do not wilt on the way back. Extra units stay in the jar.
 func transfer_wild_to_basket(count: int) -> String:
-	if is_game_over:
-		return _game_over_message()
+	if is_ended():
+		return _locked_message()
 	if rice_jar.wild_goods <= 0:
 		return "米缸里没有山货可拨回背篓。"
 	if basket.free_slots() <= 0:
@@ -676,10 +728,8 @@ func transfer_wild_to_basket(count: int) -> String:
 ## 2. Within a tier, highest food/price ratio first; tie-break by lower price,
 ##    then crop index < wild goods < processed.
 func fill_jar_for_dinner() -> String:
-	if is_game_over:
-		return _game_over_message()
-	if ending_shown:
-		return _ending_locked_message()
+	if is_ended():
+		return _locked_message()
 	var need := dinner_need()
 	var deficit := need - rice_jar_food_value()
 	if deficit <= 0:
@@ -786,32 +836,37 @@ func _pick_next_dinner_item() -> Dictionary:
 
 
 ## Repairs the yard or builds the brick house when the family can afford it;
-## otherwise explains what the next milestone costs.
+## otherwise explains what the next milestone costs. Never triggers the ending
+## directly — win evaluation runs at overnight step 7.
 func upgrade_house() -> String:
-	if is_game_over:
-		return _game_over_message()
-	if house_stage == 1:
-		if money >= config.house_stage2_cost:
-			money -= config.house_stage2_cost
-			house_stage = 2
-			family = config.house_stage2_family
-			welfare = minf(config.welfare_max, welfare + config.house_stage2_welfare_gain)
-			milestones.append("第%d天：攒够%d文修缮院子，大娃热热闹闹成了婚！" % [day, config.house_stage2_cost])
-			return "喜事！大娃成婚了，院子修缮一新，家里剩 %d 口人吃饭。" % family
-		return "「修院+大娃成婚」需 %d 文（差 %d 文）。" % [
-			config.house_stage2_cost, config.house_stage2_cost - money]
-	if house_stage == 2:
-		if money >= config.house_stage3_cost:
-			money -= config.house_stage3_cost
-			house_stage = 3
-			family = config.house_stage3_family
-			welfare = minf(config.welfare_max, welfare + config.house_stage3_welfare_gain)
-			milestones.append("第%d天：攒够%d文盖起两层红砖楼，二娃也成了家！" % [day, config.house_stage3_cost])
-			_check_ending()
-			return "红砖两层楼落成！两个娃都成家立业，家里 %d 口人安居乐业！" % family
-		return "「盖两层红砖楼+二娃成婚」需 %d 文（差 %d 文）。" % [
-			config.house_stage3_cost, config.house_stage3_cost - money]
-	return "红砖两层楼已建成，按 T 过夜继续种地享受田园。"
+	if is_ended():
+		return _locked_message()
+	var result := homestead.try_upgrade(house_stage, money, welfare)
+	if bool(result["at_max"]):
+		var gap := homestead.welfare_gap(welfare)
+		if gap > 0:
+			return "两层红砖楼已建成。当前安居 %d，还差 %d 才能安居乐业。" % [int(welfare), gap]
+		return "两层红砖楼已建成，安居已达标（%d/%d），今晚过夜时结算结局。" % [
+			int(welfare), int(config.welfare_ending_threshold)]
+	if not bool(result["upgraded"]):
+		return "「%s」需 %d 文（差 %d 文）。" % [
+			String(result["label"]), int(result["cost"]), int(result["shortfall"])]
+	money = int(result["new_money"])
+	house_stage = int(result["new_stage"])
+	family = int(result["new_family"])
+	welfare = float(result["new_welfare"])
+	var cost: int = int(result["cost"])
+	var gain: int = int(result["welfare_gain"])
+	if house_stage == Homestead.STAGE_YARD:
+		milestones.append("第%d天：攒够%d文修缮院子，大娃热热闹闹成了婚！" % [day, cost])
+		return "喜事！大娃成婚了，院子修缮一新，家里剩 %d 口人，安居+%d。" % [family, gain]
+	milestones.append("第%d天：攒够%d文盖起两层红砖楼，二娃也成了家！" % [day, cost])
+	var gap := homestead.welfare_gap(welfare)
+	if gap > 0:
+		return "两层红砖楼落成！二娃也成了家，家里剩 %d 口人，安居+%d；还差 %d 安居才能安居乐业。" % [
+			family, gain, gap]
+	return "两层红砖楼落成！二娃也成了家，家里剩 %d 口人，安居+%d；今晚过夜时结算结局。" % [
+		family, gain]
 
 
 # --- Plot dispatch ---------------------------------------------------------
@@ -838,12 +893,10 @@ func _short_of_stamina(action: StringName, label: String) -> String:
 		label, budget.cost_of(action), budget.stamina()]
 
 
-func _game_over_message() -> String:
-	return "一家已经挨饿散伙，本局结束。按 R 重开。"
-
-
-func _ending_locked_message() -> String:
-	return "本局已达成「安居乐业」，请按 R 重开新局。"
+func _locked_message() -> String:
+	if is_game_over:
+		return "一家已经挨饿散伙，本局结束。按 R 重开。"
+	return "已达成「安居乐业」，本局结束。按 R 重开。"
 
 
 ## Dinner portions one basket or jar unit is worth. Wilted units use the
@@ -905,25 +958,30 @@ func _advance_day() -> int:
 		spoil_note = "；背篓 %d 份速生菜变蔫" % spoiled
 	daily_report = "第%d天结算：%s；熟了%d块地%s。%s%s" % [
 		closed_day, food_note, matured, spoil_note, weather_note, market_note]
-	_check_ending()
+	_check_ending(closed_day)
 	_settling = false
 	return spoiled
 
 
-## Grows every planted crop by the watered or dry amount and clears the watering
-## flag; returns how many plots ripened overnight.
+## Grows every planted crop by the watered or dry amount, settles fallow
+## fertility recovery on empty plots not harvested today, clears watering and
+## `harvested_today`; returns how many plots ripened overnight.
 func _grow_crops() -> int:
 	var matured := 0
 	for plot in plots:
-		if plot.crop_index < 0:
-			continue
-		var crop: CropType = config.crops[plot.crop_index]
-		if plot.days < crop.days:
-			var growth := config.growth_watered_days if plot.watered else config.growth_dry_days
-			plot.days = mini(crop.days, plot.days + growth)
-			if plot.days >= crop.days:
-				matured += 1
-		plot.watered = false
+		if plot.crop_index >= 0:
+			var crop: CropType = config.crops[plot.crop_index]
+			if plot.days < crop.days:
+				var growth := config.growth_watered_days if plot.watered else config.growth_dry_days
+				plot.days = mini(crop.days, plot.days + growth)
+				if plot.days >= crop.days:
+					matured += 1
+			plot.watered = false
+		else:
+			var fallow := soil.settle_fallow(plot.fertility, true, plot.harvested_today, plot.rested)
+			plot.fertility = int(fallow["fertility"])
+			plot.rested = bool(fallow["rested"])
+		plot.harvested_today = false
 	return matured
 
 
@@ -967,11 +1025,11 @@ func _roll_day_conditions() -> void:
 			pool.remove_at(chosen)
 	if is_rainy:
 		for plot in plots:
-			if plot.crop_index >= 0:
+			if plot.crop_index >= 0 and plot.days < config.crops[plot.crop_index].days:
 				plot.watered = true
 
 
-func _check_ending() -> void:
-	if not is_game_over and house_stage >= 3 and welfare >= config.welfare_ending_threshold and not ending_shown:
+func _check_ending(closed_day: int) -> void:
+	if homestead.should_trigger_ending(house_stage, welfare, is_game_over, ending_shown):
 		ending_shown = true
-		milestones.append("第%d天：达成「安居乐业」，累计卖菜 %d 文。" % [day, total_earned])
+		milestones.append("第%d天：达成「安居乐业」，累计卖菜 %d 文。" % [closed_day, total_earned])

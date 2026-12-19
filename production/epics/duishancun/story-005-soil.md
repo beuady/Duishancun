@@ -1,12 +1,12 @@
 # Story 005: 地会累：连作减产、轮作休耕恢复
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Feature
 > **Type**: Logic
 > **Estimate**: M
 > **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: [set by /dev-story when implementation begins]
+> **Last Updated**: 2026-12-19
 
 ## Context
 
@@ -62,11 +62,11 @@
 
 ## Files
 
-*计划中的文件；`/dev-story` 会用实际改动的文件替换本表。*
-
 - `src/farm/soil.gd`
-
-（`qa.level: minimal` — 不写测试文件）
+- `src/config/game_config.gd`
+- `src/world/farm_world.gd`
+- `src/main/main.gd`
+- `data/config.json`
 
 ---
 
@@ -89,3 +89,15 @@
 
 - Depends on: `production/epics/duishancun/story-001-day-budget.md`
 - Unlocks: None
+
+---
+
+## Completion Notes
+**Completed**: 2026-12-19
+**Criteria**: 6/6 passing
+**Deviations**: None
+**Test Evidence**: waived at qa.level minimal（实机 1280×720 截图与验收记录见 `production/qa/evidence/story-005-soil/evidence.md`）
+**Reviewed by**: self, no independent review
+
+## Calls beyond the design
+- none beyond the design

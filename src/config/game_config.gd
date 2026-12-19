@@ -46,6 +46,13 @@ var harvest_yield: int
 var growth_watered_days: int
 var growth_dry_days: int
 
+# --- Soil fertility --------------------------------------------------------
+var soil_fertility_start: int
+var soil_fertility_min: int
+var soil_fertility_max: int
+## Fertility level (int) -> harvest yield (int).
+var soil_yield_by_fertility: Dictionary
+
 # --- Basket ----------------------------------------------------------------
 ## Maximum units the basket holds.
 var basket_capacity: int
@@ -168,6 +175,23 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	config.growth_watered_days = int(harvest_data["growth_watered_days"])
 	config.growth_dry_days = int(harvest_data["growth_dry_days"])
 
+	assert(data.has("soil"), "GameConfig: data/config.json is missing soil")
+	var soil_data: Dictionary = data["soil"]
+	config.soil_fertility_start = int(soil_data["fertility_start"])
+	config.soil_fertility_min = int(soil_data["fertility_min"])
+	config.soil_fertility_max = int(soil_data["fertility_max"])
+	assert(config.soil_fertility_min >= 1, "GameConfig: soil.fertility_min must be >= 1")
+	assert(config.soil_fertility_start >= config.soil_fertility_min and config.soil_fertility_start <= config.soil_fertility_max,
+		"GameConfig: soil.fertility_start must be within [fertility_min, fertility_max]")
+	var raw_yield: Dictionary = soil_data["yield_by_fertility"]
+	config.soil_yield_by_fertility = {}
+	for level in range(config.soil_fertility_min, config.soil_fertility_max + 1):
+		var key := str(level)
+		assert(raw_yield.has(key), "GameConfig: soil.yield_by_fertility missing level %s" % key)
+		var amount := int(raw_yield[key])
+		assert(amount >= 1, "GameConfig: soil.yield_by_fertility[%s] must be >= 1" % key)
+		config.soil_yield_by_fertility[level] = amount
+
 	assert(data.has("basket"), "GameConfig: data/config.json is missing basket")
 	var basket_data: Dictionary = data["basket"]
 	config.basket_capacity = int(basket_data["capacity"])
@@ -192,6 +216,7 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	assert(config.processing_price_multiplier > 0.0, "GameConfig: processing.price_multiplier must be > 0")
 	assert(config.processing_wilted_input_ratio > 0.0, "GameConfig: processing.wilted_input_ratio must be > 0")
 
+	assert(data.has("house"), "GameConfig: data/config.json is missing house")
 	var house_data: Dictionary = data["house"]
 	config.house_stage2_cost = int(house_data["stage2_cost"])
 	config.house_stage2_family = int(house_data["stage2_family"])
@@ -199,6 +224,10 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	config.house_stage3_cost = int(house_data["stage3_cost"])
 	config.house_stage3_family = int(house_data["stage3_family"])
 	config.house_stage3_welfare_gain = float(house_data["stage3_welfare_gain"])
+	assert(config.house_stage2_cost > 0 and config.house_stage3_cost > 0,
+		"GameConfig: house upgrade costs must be > 0")
+	assert(config.house_stage2_family > 0 and config.house_stage3_family > 0,
+		"GameConfig: house family sizes must be > 0")
 
 	var food_data: Dictionary = data["food"]
 	config.food_portions_per_person = int(food_data["portions_per_person"])

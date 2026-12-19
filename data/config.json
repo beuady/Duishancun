@@ -48,6 +48,16 @@
     "growth_watered_days": 2,
     "growth_dry_days": 1
   },
+  "soil": {
+    "fertility_start": 3,
+    "fertility_max": 3,
+    "fertility_min": 1,
+    "yield_by_fertility": {
+      "3": 2,
+      "2": 1,
+      "1": 1
+    }
+  },
   "basket": {
     "capacity": 24,
     "wilt_shelf_nights": 1,
