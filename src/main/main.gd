@@ -68,6 +68,7 @@ var _message_left := 0.0
 var _active_panel := PanelMode.NONE
 var _panel_cursor := 0
 var _market_sell_count := 1
+var _show_opening_hints := false
 
 
 func _ready() -> void:
@@ -113,9 +114,14 @@ func _reset() -> void:
 	_active_panel = PanelMode.NONE
 	_panel_cursor = 0
 	_market_sell_count = 1
+	_show_opening_hints = true
 	_show_message("WASD移动 | E互动(院内拨米缸/集市挑菜) | [ ]选种 | T回家过夜 | R重开")
 	if _router != null:
 		_router.force_farm()
+
+
+func dismiss_opening_hints() -> void:
+	_show_opening_hints = false
 
 
 func _process(delta: float) -> void:
@@ -205,6 +211,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_E, KEY_SPACE:
 				_trigger_interact()
 			KEY_T:
+				dismiss_opening_hints()
 				_show_message(_world.try_end_day(_zone_at(_player_position()) == "house"))
 				_sync_outcome_mode()
 			KEY_BRACKETLEFT:
@@ -225,6 +232,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _trigger_interact() -> void:
+	dismiss_opening_hints()
 	var position := _player_position()
 	var zone := _zone_at(position)
 	if zone == "house":
@@ -630,6 +638,8 @@ func _draw_hud() -> void:
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, CONTROLS_TEXT)
 
 	if _active_panel == PanelMode.NONE:
+		if _show_opening_hints:
+			_draw_opening_hints()
 		var hint := _world.hint_text(_zone_at(_player_position()), _player_position(), _selected_crop)
 		if hint != "":
 			_canvas.draw_string(_font, Vector2(340, height - HINT_BASELINE), hint,
@@ -637,6 +647,20 @@ func _draw_hud() -> void:
 	if _message_left > 0.0 and _active_panel != PanelMode.GAME_OVER and _active_panel != PanelMode.ENDING:
 		_canvas.draw_string(_font, Vector2(340, height - MESSAGE_BASELINE), _message,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, MESSAGE_FONT_SIZE, Color.YELLOW)
+
+
+func _draw_opening_hints() -> void:
+	var box := Rect2(14, 64, 240, 86)
+	_canvas.draw_rect(box, HUD_BACKDROP)
+	_canvas.draw_rect(box, Color(0.85, 0.78, 0.55, 0.75), false, 1.5)
+	var lines: Array[String] = [
+		"今天有 %d 体力" % _world.budget.stamina(),
+		"米缸还有 %d 份口粮" % _world.rice_jar_food_value(),
+		"按 T 在家过夜",
+	]
+	for i in range(lines.size()):
+		_canvas.draw_string(_font, Vector2(26, 88 + i * 24), lines[i],
+			HORIZONTAL_ALIGNMENT_LEFT, 216, 15, REPORT_TEXT)
 
 
 func _draw_yard_panel() -> void:
