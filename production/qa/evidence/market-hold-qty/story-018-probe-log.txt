@@ -1,0 +1,178 @@
+map ready: true
+plant plot 0 msg=播下白菜（-3文，-1体力）。
+plant plot 1 msg=播下白菜（-3文，-1体力）。
+plant plot 2 msg=播下白菜（-3文，-1体力）。
+water well msg=从水井挑水，一口气浇透了 3 块田！（-2体力）
+overnight day 1 -> 2 jar=0 msg=第2天到了！体力已回满。 welfare=69.0
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+forage wild=1 stam=9 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=2 stam=6 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=3 stam=3 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=4 stam=0 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+portal from res://src/world/maps/map_mountain.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+yard mode=1
+PASS opened yard
+overnight day 2 -> 3 jar=0 msg=第3天到了！体力已回满。 welfare=73.0
+harvest plot 0 msg=收获了白菜 × 2，放进背篓！ baicai=2
+harvest plot 1 msg=收获了白菜 × 2，放进背篓！ baicai=4
+harvest plot 2 msg=收获了白菜 × 2，放进背篓！ baicai=6
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+forage wild=5 stam=9 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=6 stam=6 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=7 stam=3 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=8 stam=0 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+portal from res://src/world/maps/map_mountain.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+yard mode=1
+PASS opened yard
+overnight day 3 -> 4 jar=0 msg=第4天到了！体力已回满。 welfare=77.0
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+forage wild=9 stam=9 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=10 stam=6 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=11 stam=3 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=12 stam=0 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+portal from res://src/world/maps/map_mountain.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+yard mode=1
+PASS opened yard
+overnight day 4 -> 5 jar=0 msg=第5天到了！体力已回满。 welfare=81.0
+prepared day=5 baicai=2 wild=12 caomi=0 money=41 market_day=false hot=[] welfare=81.0
+PASS kept fresh baicai >= 2
+PASS kept wild >= 12
+PASS test day is not market day
+PASS family still alive
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMarket now res://src/world/maps/map_market.tscn
+market mode=2 qty=1 rows=2
+PASS opened market
+PASS cursor at 0
+PASS cabbage open qty 1
+PASS cabbage qty 2
+PASS cabbage 2 quote 13
+PASS cabbage unpressed ratio 1000
+shot 29-cabbage-2-for-13 err=0 size=1280x720 qty=2 money=41 panel=2
+portal from res://src/world/maps/map_market.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMarket now res://src/world/maps/map_market.tscn
+market mode=2 qty=1 rows=2
+PASS opened market
+PASS open qty is 1
+PASS at least two market rows
+PASS cursor at 1
+PASS wild available >= 8 got 12
+PASS tap D -> 2
+PASS tap A -> 1
+PASS cursor at 1
+PASS qty is 3 got 3 available=12
+PASS S moved row
+PASS S resets qty to 1 got 1
+shot 24-key-row-reset err=0 size=1280x720 qty=1 money=41 panel=2
+PASS cursor at 1
+PASS qty is 3 got 3 available=12
+PASS W resets qty to 1
+PASS cursor at 1
+PASS qty is 3 got 3 available=12
+PASS Up resets qty to 1
+PASS cursor at 1
+PASS qty is 3 got 3 available=12
+PASS Down resets qty to 1
+PASS hold S moved at most one step 0 -> 1
+PASS cursor at 1
+PASS qty is 1 got 1 available=12
+PASS D press before row change -> 2
+PASS row change while holding D resets to 1
+PASS still holding D after row change stays 1 got 1
+shot 25-row-hold-d-stays-1 err=0 size=1280x720 qty=1 money=41 panel=2
+PASS repress D after row change -> 2
+PASS cursor at 1
+PASS qty is 3 got 3 available=12
+PASS wheel resets qty to 1 got 1
+shot 26-wheel-row-reset err=0 size=1280x720 qty=1 money=41 panel=2
+PASS cursor at 1
+PASS qty is 1 got 1 available=12
+PASS D press before wheel -> 2
+PASS wheel while holding D resets to 1
+PASS still holding D after wheel stays 1 got 1
+shot 27-wheel-hold-d-stays-1 err=0 size=1280x720 qty=1 money=41 panel=2
+PASS cursor at 1
+PASS qty is 1 got 1 available=12
+PASS hold D before close reached 4
+PASS Esc closed market
+market mode=2 qty=1 rows=2
+PASS opened market
+PASS reopen qty is 1 got 1
+shot 28-reopen-qty-1 err=0 size=1280x720 qty=1 money=41 panel=2
+PASS cursor at 1
+PASS qty is 3 got 3 available=12
+PASS Q closed market
+market mode=2 qty=1 rows=2
+PASS opened market
+PASS reopen after Q qty is 1
+PASS cursor at 1
+PASS qty is 1 got 1 available=12
+PASS hold D before sell reached 4
+PASS sell stops hold, qty stays 4 got 4
+PASS sell during hold sold once
+shot 22-sell-stops-hold err=0 size=1280x720 qty=4 money=97 panel=2
+PASS repress D after sell steps once
+PASS cursor at 1
+PASS qty is 2 got 2 available=8
+PASS hold E sold 2 wild 8 -> 6
+PASS hold E money +28 got 97 -> 125
+PASS hold E remaining available 6
+shot 21-hold-e-once err=0 size=1280x720 qty=2 money=125 panel=2
+PASS cursor at 1
+PASS qty is 2 got 2 available=6
+PASS hold Space sold 2
+PASS hold Space money once
+PASS cursor at 1
+PASS qty is 2 got 2 available=4
+PASS hold Enter sold 2
+PASS hold Enter money once
+PASS cursor at 1
+PASS hold F sold all wild 2 -> 0
+PASS hold F money once
+PASS hold F removed only current row
+shot 23-hold-f-once err=0 size=1280x720 qty=2 money=209 panel=2
+portal from res://src/world/maps/map_market.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS walk hold D moved
+PASS walk hold D kept walking
+shot 30-walk-hold-d err=0 size=1280x720 qty=2 money=209 panel=0
+yard mode=1
+PASS opened yard
+PASS yard tap D moved 1
+PASS yard hold D moved only 1 more 1 -> 0
+shot 31-yard-hold-d-once err=0 size=1280x720 qty=2 money=209 panel=1
+FAIL hold U stage stays 1
+FAIL hold U money stays
+overnight day 5 -> 6 jar=0 msg=第6天到了！体力已回满。 welfare=100.0
+after yard overnight day=6
+PASS hold T overnight once 6 -> 7
+shot 32-hold-t-once err=0 size=1280x720 qty=2 money=9 panel=0
+PASS hold R reset to day 1 from 7 got 1
+PASS R closed panels
+shot 33-hold-r-once err=0 size=1280x720 qty=1 money=50 panel=0
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+forage wild=1 stam=9 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=2 stam=6 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=3 stam=3 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=4 stam=0 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+portal from res://src/world/maps/map_mountain.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+overnight day 1 -> 2 jar=0 msg=第2天到了！体力已回满。 welfare=69.0
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+forage wild=5 stam=9 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=6 stam=6 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=7 stam=3 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild=8 stam=0 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+portal from res://src/world/maps/map_mountain.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+portal from res://src/world/maps/map_farm_home.tscn via ExitToMarket now res://src/world/maps/map_market.tscn
+market mode=2 qty=1 rows=2
+PASS opened market
+PASS cursor at 1
+PASS 017 reopen qty 1
+PASS 017 tap D -> 2
+PASS 017 tap A -> 1
+PASS 017 hold D pause stays 2 got 2
+PASS 017 hold D saw at least 5 got 6
+PASS 017 release D stays
+PASS qty is 1 got 1 available=8
+PASS 017 hold Right pause stays 2
+PASS 017 hold Right continues got 6
+017 regression qty=6 money=50 wild=8
+failed=2

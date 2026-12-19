@@ -1,0 +1,370 @@
+map ready: true
+PASS opened yard
+fed jar=10 baicai=0 wild=0
+overnight day 1 -> 2 jar=6 welfare=69.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=3
+overnight day 2 -> 3 jar=2 welfare=73.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=7 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=3 wild=7
+overnight day 3 -> 4 jar=4 welfare=77.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=11 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=1 wild=11
+overnight day 4 -> 5 jar=4 welfare=81.0
+PASS overnight advanced
+PASS family still alive
+prepared day=5 baicai=1 wild=11 money=41 market_day=false
+PASS day 5
+PASS wild >= 8
+PASS alive
+walk open road start=(280.0, 264.0) mid=(316.0003, 264.0) later=(352.0005, 264.0)
+PASS walk hold D moved
+PASS walk hold D kept walking
+shot live-30-walk-hold-d err=0 size=1280x720 money=41 panel=0 day=5 stage=1
+PASS opened yard
+fed jar=8 baicai=0 wild=10
+hold T day 5 -> 6
+PASS hold T overnight once
+PASS hold T did not skip two days
+shot live-32-hold-t-once err=0 size=1280x720 money=41 panel=0 day=6 stage=1
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=14 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+before F hold qty=4 wild=14
+after F wild 14 -> 0 money 41 -> 293 qty=0 rows=0 cursor=0
+PASS F sold out wild once
+still holding D after sell-out min=0 max=0 synced=0
+PASS sell-out stops hold
+shot live-23b-sellout-stops-hold err=0 size=1280x720 money=293 panel=2 day=6 stage=1
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=4 baicai=0 wild=0
+PASS opened yard
+fed jar=4 baicai=0 wild=0
+overnight day 6 -> 7 jar=0 welfare=89.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=293 day=7 wild=4 jar=0 welfare=89.0
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 7 -> 8 jar=4 welfare=93.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=293 day=8 wild=4 jar=4 welfare=93.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=321 market_day=false
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 8 -> 9 jar=4 welfare=97.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=321 day=9 wild=4 jar=4 welfare=97.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=357 market_day=true
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 9 -> 10 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=357 day=10 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=385 market_day=false
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 10 -> 11 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=385 day=11 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=413 market_day=false
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 11 -> 12 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=413 day=12 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=449 market_day=true
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 12 -> 13 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=449 day=13 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=477 market_day=false
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 13 -> 14 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=477 day=14 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=505 market_day=false
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 14 -> 15 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=505 day=15 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=541 market_day=true
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 15 -> 16 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=541 day=16 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=569 market_day=false
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 16 -> 17 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=569 day=17 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=597 market_day=false
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 17 -> 18 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=597 day=18 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=633 market_day=true
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 18 -> 19 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=633 day=19 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=661 market_day=false
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 19 -> 20 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=661 day=20 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=689 market_day=false
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 20 -> 21 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=689 day=21 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+portal via ExitToMarket now res://src/world/maps/map_market.tscn
+PASS portal res://src/world/maps/map_market.tscn
+PASS opened market
+sold wild money=725 market_day=true
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+PASS opened yard
+fed jar=8 baicai=0 wild=0
+overnight day 21 -> 22 jar=4 welfare=100.0
+PASS overnight advanced
+PASS family still alive
+portal via ExitToMountain now res://src/world/maps/map_mountain.tscn
+PASS portal res://src/world/maps/map_mountain.tscn
+forage wild=4 stam=0
+portal via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+PASS portal res://src/world/maps/map_farm_home.tscn
+earn loop money=725 day=22 wild=4 jar=4 welfare=100.0
+PASS opened yard
+fed jar=8 baicai=0 wild=2
+PASS money >= 700 got 725
+PASS alive before U
+PASS opened yard
+hold U stage 1 -> 2 money 725 -> 525 msg=喜事！大娃成婚了，院子修缮一新，家里剩 3 口人，安居+15。
+PASS hold U upgraded once
+PASS hold U spent 200 once
+PASS hold U did not jump to brick
+PASS hold U did not spend 500
+shot live-32-hold-u-once err=0 size=1280x720 money=525 panel=1 day=22 stage=2
+failed=0

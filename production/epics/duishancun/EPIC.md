@@ -51,3 +51,5 @@ brief 的 6 条 Features：
 | 16 | 12 HUD 与可读性反馈 | 014 开局收字与一条行动句 | Presentation | UI | Complete | N/A |
 | 17 | 12 HUD 与可读性反馈 | 015 开局视觉焦点：西田北排描边与向下箭头 | Presentation | Visual/Feel | Complete | N/A |
 | 18 | 12 HUD 与可读性反馈 | 016 引导收起、分步露出与红砖楼短句 | Presentation | Integration | Complete | N/A |
+| 19 | 4 移动与互动 | 017 市场拟卖份数点按与长按连调 | Core | Integration | Complete | N/A |
+| 20 | 4 移动与互动 | 018 市场长按停调、换行复位与卖出键回归 | Core | Integration | Complete | N/A |

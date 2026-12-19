@@ -144,3 +144,36 @@ Reviewed-Content-Hash: src/world/maps/map_farm_home.tscn fa27a3003982e9459a87bd6
 Reviewed-Content-Hash: design/quick-specs/opening-guidance-2026-12-19.md 2206b22d3633cd0503008afbf15071719f6c3494
 Reviewed-Content-Hash: design/art/opening-guidance-visual-2026-12-19.md 1eb553ab183261bc502ea9eb64a809dcdcd80a4e
 Reviewed-Content-Hash: production/qa/evidence/opening-hints/evidence.md 1f5f7882310b6882af540501ee621ee25a4973d2
+
+## Review — 2026-12-19 — Verdict: APPROVED
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 0 | Recommended: 6
+Summary: 独立复审提交 `660a719` 对 `movement-interaction.md` 的市场长按调份数同步。Core Rules 第 4 条已写明 `MARKET` 的 `A/D`、`←/→` 仍钳在 `[1, available]`，点一下立刻 ±1，按住先停 `0.40` 秒，等待结束后第一次连调立刻发生，之后每隔 `0.08` 秒连调，松手即停，换行仍复位为 `1`；卖出、卖空、换行、关面板时尚未松开的调份数键立刻停止连调。第 5 条保留全局忽略 `event.echo`，唯一例外由面板按住计时驱动，不把 echo 当调份数输入，也不走 echo 连卖。院内 `A/D` 仍一次拨 1 份。`market-pricing.md` 与 `hud-feedback.md` 未被这次同步改掉，计价和预览仍走原条款。规格「GDD Update Required」要求补的点一下、按住连加、按住 `E` 不连卖三条验收可实机判定。workflow 为 minimal，缺 Player Fantasy / Formulas / Tuning Knobs 不阻塞。互动文档已与已通过规格及本轮两条已定口径对齐。
+Prior verdict resolved: Yes
+Findings:
+- [RECOMMENDED] States and Transitions: `MARKET` 允许输入仍只写 `A/D` 调份数，未写 `←/→` 与按住连调。
+- [RECOMMENDED] Acceptance Criteria: 按住连加写「`D`（或 `→`）」，未要求方向键单独再测；未单列按住连减、到头停住、松手停住、换行时仍按住不得连加、按住 `F` 不连卖、院内按住 `D` 仍只拨 1 份。
+- [RECOMMENDED] Acceptance Criteria: 按住连加要求核对每隔 `0.08` 秒，实机肉眼难判；规格验收用「能看到 `3`、`4`、`5` 依次出现」。
+- [RECOMMENDED] Core Rules #4 MARKET: 未写入规格边界（同时按加减、`A` 与 `←` 同向、空列表无操作、打开面板拟卖为 `1`）。
+- [RECOMMENDED] Core Rules #4: `YARD` 面板 `T` 仍写「关闭面板并立即在院内过夜」，未复述三点 `≤ 18.0`。
+- [RECOMMENDED] Game Feel: 仍写「喂饱一家四口只需 1 次按键」，修院 / 红砖楼后人口会变成 3 / 2。
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 38b97a15d8c6dbfffa64788fcbf91541123cc052
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: /Users/lespark/项目/Duishancun/.claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/quick-specs/market-hold-qty-2026-12-19.md f9d56e09a884e35f0a75a22f8004758e0bd06f48
+Reviewed-Content-Hash: design/gdd/reviews/market-hold-qty-2026-12-19-review-log.md 42e17079a30db3a04c10f071658f74814fd2e773
+Reviewed-Content-Hash: design/gdd/market-pricing.md 008d051eda9ae81596923a2e2a73053e13ee09a7
+Reviewed-Content-Hash: design/gdd/hud-feedback.md 79b8511ba059141a362e90ab608129a9cf1a96f3
+Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5977a23df33af667e
+Reviewed-Content-Hash: design/gdd/farming-soil.md e8f39f8df865c8cf1aea0cc6fc7d63a822e28147
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/gdd/crop-item-data.md f3ba66184d4e93e3abf4674d3368a0b2295853e6
+Reviewed-Content-Hash: design/gdd/stamina-day-cycle.md 3925fc37d1aaa831db0c558afc011fa8f8f54048
+Reviewed-Content-Hash: design/gdd/food-processing.md facecd9f5de5fa3e7444ba94bfd2b89f078e7e12
+Reviewed-Content-Hash: design/gdd/homestead-progression.md bcdbfa43fc029085d791734b335ff3ffe6702f79
+Reviewed-Content-Hash: design/game-brief.md 95fbab021634367bc469ee2ecd70464dc333cc82
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: design/gdd/basket-inventory.md 730c0804ff96255baea8d4de79390203da8c6e3d

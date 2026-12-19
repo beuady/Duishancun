@@ -125,6 +125,10 @@ const JAR_SHORT_TEXT := Color(1.0, 0.62, 0.45)
 ## Wilted basket and jar rows. A dull yellow-brown so （蔫） is visible by color too.
 const WILTED_TEXT := Color(0.72, 0.55, 0.28)
 const PANEL_MAX_ROWS := 8
+## MARKET qty hold: tap steps at once; after this delay the first repeat fires.
+const MARKET_QTY_HOLD_DELAY := 0.40
+## After the first hold repeat, one more portion every this many seconds.
+const MARKET_QTY_HOLD_INTERVAL := 0.08
 
 var _config: GameConfig
 var _world: FarmWorld
@@ -138,6 +142,12 @@ var _message_left := 0.0
 var _active_panel := PanelMode.NONE
 var _panel_cursor := 0
 var _market_sell_count := 1
+## -1 decrease, +1 increase, 0 idle. Driven by hold timing, never by event.echo.
+var _market_qty_hold_dir := 0
+var _market_qty_hold_elapsed := 0.0
+var _market_qty_repeating := false
+## Physical qty keys currently down, so A+Left count as one decrease direction.
+var _market_qty_keys_down: Dictionary = {}
 var _show_opening_action := false
 ## Latched after the first successful plant this run. Harvesting does not clear it.
 var _opening_first_plant_done := false
@@ -190,6 +200,8 @@ func _reset() -> void:
 	_active_panel = PanelMode.NONE
 	_panel_cursor = 0
 	_market_sell_count = 1
+	_clear_market_qty_hold()
+	_market_qty_keys_down.clear()
 	_show_opening_action = true
 	_opening_first_plant_done = false
 	_brick_goal_shown = false
@@ -238,6 +250,7 @@ func _default_crop_index() -> int:
 
 func _process(delta: float) -> void:
 	_sync_opening_progress()
+	_tick_market_qty_hold(delta)
 	if _message_left > 0.0:
 		_message_left -= delta
 
@@ -311,13 +324,32 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif _active_panel == PanelMode.YARD or _active_panel == PanelMode.MARKET:
 			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 				_move_panel_cursor(-1)
+				if _active_panel == PanelMode.MARKET:
+					_reset_market_qty_on_row_change()
 			elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 				_move_panel_cursor(1)
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_R:
+				if _active_panel == PanelMode.MARKET:
+					_reset_market_qty_on_row_change()
+	if event is InputEventKey:
+		## Global echo gate stays. MARKET qty never treats echo as a step.
+		if event.echo:
+			return
+		if event.keycode == KEY_R and event.pressed:
 			_reset()
 			return
 		if _active_panel == PanelMode.GAME_OVER or _active_panel == PanelMode.ENDING or _active_panel == PanelMode.TRANSITIONING:
+			if not event.pressed:
+				_end_market_qty_hold(event.keycode)
+			return
+		## MARKET qty keys: press starts a tap+hold; release must be visible here.
+		if _market_qty_dir_for(event.keycode) != 0 and _active_panel == PanelMode.MARKET:
+			if event.pressed:
+				_begin_market_qty_hold(event.keycode)
+			else:
+				_end_market_qty_hold(event.keycode)
+			return
+		if not event.pressed:
+			_end_market_qty_hold(event.keycode)
 			return
 		if _active_panel == PanelMode.YARD:
 			_handle_yard_input(event.keycode)
@@ -359,6 +391,8 @@ func _trigger_interact() -> void:
 		_active_panel = PanelMode.MARKET
 		_panel_cursor = 0
 		_market_sell_count = 1
+		_clear_market_qty_hold()
+		_market_qty_keys_down.clear()
 		_sync_market_sell_count()
 		return
 	_show_message(_world.interact(zone, position, _selected_crop))
@@ -549,26 +583,121 @@ func _sync_market_sell_count() -> void:
 	_market_sell_count = clampi(maxi(1, _market_sell_count), 1, available)
 
 
+## A / Left decrease; D / Right increase. Other keys are not qty keys.
+func _market_qty_dir_for(keycode: Key) -> int:
+	match keycode:
+		KEY_A, KEY_LEFT:
+			return -1
+		KEY_D, KEY_RIGHT:
+			return 1
+		_:
+			return 0
+
+
+func _market_qty_input_allowed() -> bool:
+	return (
+		_active_panel == PanelMode.MARKET
+		and _world != null
+		and not _world.is_game_over
+		and not _world.ending_shown
+	)
+
+
+func _clear_market_qty_hold() -> void:
+	_market_qty_hold_dir = 0
+	_market_qty_hold_elapsed = 0.0
+	_market_qty_repeating = false
+
+
+## Sell, sell-out, row change, wheel, and close: stop the still-held qty key.
+## A new hold starts only after that key is released and pressed again.
+func _stop_market_qty_hold() -> void:
+	_clear_market_qty_hold()
+
+
+## Keyboard or wheel row change: qty back to 1, then clamp, and stop hold.
+func _reset_market_qty_on_row_change() -> void:
+	_stop_market_qty_hold()
+	_market_sell_count = 1
+	_sync_market_sell_count()
+
+
+## One tap or one hold repeat. Clamped to [1, available]. Never sells.
+func _nudge_market_sell_count(step: int) -> void:
+	var rows := _market_rows()
+	if rows.is_empty():
+		return
+	_panel_cursor = clampi(_panel_cursor, 0, rows.size() - 1)
+	if step < 0:
+		_market_sell_count = maxi(1, _market_sell_count - 1)
+	elif step > 0:
+		var available := _market_available_for(rows[_panel_cursor])
+		_market_sell_count = mini(available, _market_sell_count + 1)
+
+
+## Press: same direction already held does not double-step. Opposite last press wins.
+func _begin_market_qty_hold(keycode: Key) -> void:
+	var dir := _market_qty_dir_for(keycode)
+	if dir == 0:
+		return
+	_market_qty_keys_down[keycode] = true
+	if not _market_qty_input_allowed():
+		return
+	if _market_rows().is_empty():
+		return
+	if _market_qty_hold_dir == dir:
+		return
+	_market_qty_hold_dir = dir
+	_market_qty_hold_elapsed = 0.0
+	_market_qty_repeating = false
+	_nudge_market_sell_count(dir)
+
+
+## Release stops this direction. The earlier opposite key does not resume.
+func _end_market_qty_hold(keycode: Key) -> void:
+	if not _market_qty_keys_down.has(keycode):
+		return
+	_market_qty_keys_down.erase(keycode)
+	var dir := _market_qty_dir_for(keycode)
+	if dir == 0 or _market_qty_hold_dir != dir:
+		return
+	for held in _market_qty_keys_down.keys():
+		if _market_qty_dir_for(held) == dir:
+			return
+	_clear_market_qty_hold()
+
+
+## After 0.40s the first repeat fires at once, then every 0.08s while held.
+func _tick_market_qty_hold(delta: float) -> void:
+	if _market_qty_hold_dir == 0:
+		return
+	if not _market_qty_input_allowed() or _market_rows().is_empty():
+		_clear_market_qty_hold()
+		return
+	_market_qty_hold_elapsed += delta
+	if not _market_qty_repeating:
+		if _market_qty_hold_elapsed < MARKET_QTY_HOLD_DELAY:
+			return
+		_market_qty_repeating = true
+		_nudge_market_sell_count(_market_qty_hold_dir)
+		_market_qty_hold_elapsed -= MARKET_QTY_HOLD_DELAY
+	while _market_qty_repeating and _market_qty_hold_elapsed >= MARKET_QTY_HOLD_INTERVAL:
+		_market_qty_hold_elapsed -= MARKET_QTY_HOLD_INTERVAL
+		_nudge_market_sell_count(_market_qty_hold_dir)
+
+
 func _handle_market_input(keycode: Key) -> void:
 	var rows := _market_rows()
 	match keycode:
 		KEY_ESCAPE, KEY_Q:
+			_stop_market_qty_hold()
 			_active_panel = PanelMode.NONE
 		KEY_W, KEY_UP:
 			_move_panel_cursor(-1)
-			_market_sell_count = 1
-			_sync_market_sell_count()
+			_reset_market_qty_on_row_change()
 		KEY_S, KEY_DOWN:
 			_move_panel_cursor(1)
-			_market_sell_count = 1
-			_sync_market_sell_count()
-		KEY_A, KEY_LEFT:
-			if rows.size() > 0:
-				_market_sell_count = maxi(1, _market_sell_count - 1)
-		KEY_D, KEY_RIGHT:
-			if rows.size() > 0:
-				var available := _market_available_for(rows[_panel_cursor])
-				_market_sell_count = mini(available, _market_sell_count + 1)
+			_reset_market_qty_on_row_change()
 		KEY_E, KEY_SPACE, KEY_ENTER:
 			if rows.size() > 0:
 				var row: Dictionary = rows[_panel_cursor]
@@ -581,6 +710,7 @@ func _handle_market_input(keycode: Key) -> void:
 				else:
 					_show_message(_world.sell_crop(crop_index, _market_sell_count, row["wilted"]))
 				_sync_market_sell_count()
+				_stop_market_qty_hold()
 		KEY_F:
 			if rows.size() > 0:
 				var row: Dictionary = rows[_panel_cursor]
@@ -593,6 +723,7 @@ func _handle_market_input(keycode: Key) -> void:
 				else:
 					_show_message(_world.sell_crop_all(crop_index, row["wilted"]))
 				_sync_market_sell_count()
+				_stop_market_qty_hold()
 
 
 func _move_panel_cursor(step: int) -> void:

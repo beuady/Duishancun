@@ -1,0 +1,133 @@
+# Story 017 独立实机核对日志
+# 窗口 1280×720。日志里的 MISSING marker 与 failed=5 来自过图后驱动脚本读到已释放的出口节点，过图本身已成功，不是 AC 失败。
+# 画面判定以打开 live 截图为准；仓库内 01–20 图因面板状态一致而复用。
+
+map ready: true
+MISSING marker ExitToMountain
+portal from res://src/world/maps/map_mountain.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+walk blocked, place at (232.0, 232.0) from (232.0008, 340.0031)
+goto Forage_Bamboo_01 pos=(232.0, 232.0) dist=0.0
+forage wild 0 -> 1 stamina=9 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 1 -> 2 stamina=6 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 2 -> 3 stamina=3 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 3 -> 4 stamina=0 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+MISSING marker ExitToFarm
+portal from res://src/world/maps/map_farm_home.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+house zone=house pos=(80.70143, 117.7218)
+overnight day=2 stam=12 msg=第2天到了！体力已回满。
+MISSING marker ExitToMountain
+portal from res://src/world/maps/map_mountain.tscn via ExitToMountain now res://src/world/maps/map_mountain.tscn
+walk blocked, place at (232.0, 232.0) from (232.0008, 340.0031)
+goto Forage_Bamboo_01 pos=(232.0, 232.0) dist=0.0
+forage wild 4 -> 5 stamina=9 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 5 -> 6 stamina=6 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 6 -> 7 stamina=3 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+forage wild 7 -> 8 stamina=0 msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！
+MISSING marker ExitToFarm
+portal from res://src/world/maps/map_farm_home.tscn via ExitToFarm now res://src/world/maps/map_farm_home.tscn
+gathered wild=8 basket=10
+MISSING marker ExitToMarket
+portal from res://src/world/maps/map_market.tscn via ExitToMarket now res://src/world/maps/map_market.tscn
+goto SellPoint pos=(332.7606, 201.416) dist=11.3
+at sell zone=market pos=(332.7606, 201.416)
+market mode=2 qty=1
+market rows=2
+row 0 kind=crop
+row 1 kind=wild
+selected cursor=1 available=8 qty=1
+PASS open qty is 1
+shot live-01-open-qty-1.png err=0 size=1280x720 qty=1 money=50 wild=8
+PASS tap D -> 2
+shot live-02-tap-d-qty-2.png err=0 size=1280x720 qty=2 money=50 wild=8
+PASS tap A -> 1
+shot live-03-tap-a-qty-1.png err=0 size=1280x720 qty=1 money=50 wild=8
+PASS tap Right -> 2
+PASS tap Left -> 1
+PASS tap did not change money
+PASS tap did not change wild
+PASS tap did not sell
+hold D press qty=2
+PASS hold D press -> 2
+shot live-04-hold-d-press-2.png err=0 size=1280x720 qty=2 money=50 wild=8
+hold D pause qty=2
+PASS hold D pause stays 2
+shot live-05-hold-d-pause-2.png err=0 size=1280x720 qty=2 money=50 wild=8
+shot live-06-hold-d-qty-3.png err=0 size=1280x720 qty=3 money=50 wild=8
+shot live-07-hold-d-qty-4.png err=0 size=1280x720 qty=4 money=50 wild=8
+shot live-08-hold-d-qty-5.png err=0 size=1280x720 qty=5 money=50 wild=8
+hold D timeline 3@0.158 4@0.227 5@0.297 6@0.362 7@0.443 8@0.523 final=8
+PASS hold D saw 3 4 5
+PASS hold increase D did not sell
+hold RIGHT press qty=2
+PASS hold RIGHT press -> 2
+shot live-04-hold-right-press-2.png err=0 size=1280x720 qty=2 money=50 wild=8
+hold RIGHT pause qty=2
+PASS hold RIGHT pause stays 2
+shot live-05-hold-right-pause-2.png err=0 size=1280x720 qty=2 money=50 wild=8
+shot live-06-hold-right-qty-3.png err=0 size=1280x720 qty=3 money=50 wild=8
+shot live-07-hold-right-qty-4.png err=0 size=1280x720 qty=4 money=50 wild=8
+shot live-08-hold-right-qty-5.png err=0 size=1280x720 qty=5 money=50 wild=8
+hold RIGHT timeline 3@0.160 4@0.231 5@0.300 6@0.380 7@0.459 8@0.539 final=8
+PASS hold RIGHT saw 3 4 5
+PASS hold increase RIGHT did not sell
+hold A press from 6 qty=5
+PASS hold A press -> 5
+shot live-09-hold-a-press-5.png err=0 size=1280x720 qty=5 money=50 wild=8
+PASS hold A pause stays 5
+shot live-10-hold-a-qty-4.png err=0 size=1280x720 qty=4 money=50 wild=8
+shot live-11-hold-a-qty-2.png err=0 size=1280x720 qty=2 money=50 wild=8
+shot live-11-hold-a-qty-1.png err=0 size=1280x720 qty=1 money=50 wild=8
+hold A decreased from 6 to 1 steps=4
+PASS hold A decreased from 6
+PASS hold decrease A did not sell
+hold LEFT press from 6 qty=5
+PASS hold LEFT press -> 5
+shot live-09-hold-left-press-5.png err=0 size=1280x720 qty=5 money=50 wild=8
+PASS hold LEFT pause stays 5
+shot live-10-hold-left-qty-4.png err=0 size=1280x720 qty=4 money=50 wild=8
+shot live-11-hold-left-qty-2.png err=0 size=1280x720 qty=2 money=50 wild=8
+shot live-11-hold-left-qty-1.png err=0 size=1280x720 qty=1 money=50 wild=8
+hold LEFT decreased from 6 to 1 steps=4
+PASS hold LEFT decreased from 6
+PASS hold decrease LEFT did not sell
+clamp max hold qty=8 available=8
+PASS clamp max stays 8
+shot live-12-clamp-max.png err=0 size=1280x720 qty=8 money=50 wild=8
+clamp min hold qty=1
+PASS clamp min stays 1
+shot live-13-clamp-min.png err=0 size=1280x720 qty=1 money=50 wild=8
+PASS clamp did not sell
+release D qty=4
+shot live-14-release-d-qty-4.png err=0 size=1280x720 qty=4 money=50 wild=8
+release D after 1s qty=4
+PASS release D stays 4
+PASS release D before available
+shot live-15-release-d-after-1s.png err=0 size=1280x720 qty=4 money=50 wild=8
+release A qty=3
+release A after 1s qty=3
+PASS release A stays 3
+shot live-16-release-a-after-1s.png err=0 size=1280x720 qty=3 money=50 wild=8
+PASS release did not sell
+PASS D+Right press stays one step at 2
+D+Right after second press qty=2
+PASS D+Right second key does not double tap
+D+Right 4->6 ms=678
+PASS D+Right not doubled
+shot live-17-same-dir-d-right.png err=0 size=1280x720 qty=6 money=50 wild=8
+A+Left after second press qty=5 from 5
+PASS A+Left second key does not double tap
+shot live-18-same-dir-a-left.png err=0 size=1280x720 qty=2 money=50 wild=8
+last press A from 4 qty=3
+PASS last press A wins and steps once
+shot live-19-last-press-a.png err=0 size=1280x720 qty=3 money=50 wild=8
+PASS last press A pause stays
+last press A after hold qty=1
+PASS last press A continues decreasing
+after A up still holding D qty 1 -> 1
+PASS earlier D does not resume
+PASS same dir and last press did not sell
+empty open mode=2 rows=0 money=195
+PASS empty list no money change
+PASS empty list still empty
+shot live-20-empty-list.png err=0 size=1280x720 qty=0 money=195 wild=0
+failed=5
