@@ -148,3 +148,74 @@ Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8
 Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
 Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
 Reviewed-Content-Hash: production/qa/evidence/play-south-camera/results.md f3c08cc6151aaeeb1cb705d3a978b0c91476cfee
+
+## Review — 2026-12-19 — Verdict: NEEDS REVISION
+Review mode: solo · Workflow: minimal
+Scope signal: M
+Specialists: none (solo mode)
+Blocking items: 2 | Recommended: 4
+Summary: 独立复审提交 `22b5eef` 的视觉规格。方向 A、描边 `(6, 10)` 与 `(8, 10)`、箭头 `(5, 10)`、暖金 `#f0c14a` 与 1.2 秒慢呼吸、行动句全文，已写入正文与 AC-V1 至 AC-V5。上一轮阻塞未回潮：距离仍是 `50.596` / `50.596` / `67.882`；近田后行动句、描边、箭头必须同一帧收起。阻塞在两处：§4.3 与 §6 仍把已定的红砖楼出现时机写成待主人拍板；§4.4 把关面板后应恢复的行动句写成「去地里播种」，与玩法规格及已定全文打架。文首仍写玩法基线 `59d25af`，正文因此仍按上一轮待确认状态引用玩法 §7，已造成跨文档冲突。workflow 为 minimal，缺 8 节 GDD 章节不作为失败理由。
+Prior verdict resolved: No
+
+### Completeness
+workflow 为 `minimal`，本文件是视觉规格，不要求 8 节 GDD。`gdd-structure-check.sh` 报 8 节均 ABSENT，按任务约定视为预期，不据此判失败。本文自有 §0–§6，含焦点、文字层、指示、收起、验收与已确认项。
+
+### Dependency Graph
+本文无 GDD 式 Dependencies 节。点名对照文件均存在：
+- ✓ design/quick-specs/opening-guidance-2026-12-19.md（提交 `4acf250`）
+- ✓ design/game-brief.md
+- ✓ design/gdd/world-map.md
+- ✓ design/gdd/hud-feedback.md
+- ✓ design/gdd/movement-interaction.md
+- ✓ production/qa/evidence/play-features-full/01-spawn-empty.png
+- ✓ production/qa/evidence/play-south-camera/results.md
+
+### Registry Values
+检索了 registry 全部 `name` 及数值键。本文出现「糙米」，与开局背篓配置一致。未改作物价、天数、口粮值。玩法规格中的白菜种子价 3 文、肥力 `3`、米缸 4/4 仍与注册表及 `data/config.json` 一致。
+
+### 对照结论（任务指定项）
+- 已定口径：§0 采用方向 A。§1.1、§3.1、AC-V2 描边只框 `(6, 10)` 与 `(8, 10)`。§1.1、§3.2、AC-V3 箭头落在草地格 `(5, 10)`。§3.1、§3.2 写暖金 `#f0c14a` 与 1.2 秒慢呼吸。§0、§1.2、§3.3、AC-V1、AC-V5 写行动句「WASD 走到褐色的地里，按 E 播种。」AC-V11 写开局第一眼看不到「盖成红砖楼」。未再把方向、描边地块、颜色闪动写成候选。
+- 上一轮阻塞未回潮：按 16 px 格心复核，Spawn `(7,7)` 世界 `(120, 120)` 到 `(6, 10)`、`(8, 10)` 均为 `50.596443`，到 `(10, 10)` 为 `67.882251`。§1.1 表、§3.1、§6 与此一致。§3 近田硬规则、§3.1 至 §3.3、§4.1、AC-V17 都写行动句、暖金描边、向下箭头必须同一帧全部收起。
+- 与玩法规格：开局行动句全文、近田同一帧收起、描边地块与玩法「西田北排」同向。仍打架两处：玩法 `4acf250` 已写红砖楼第一次过夜与第一次打开院内面板先到先出现，本文 §4.3、§6 仍写待主人拍板；玩法 §2.3、§4、AC-13 要求关面板后行动句回到全文，本文 §4.4 写成「去地里播种」。
+- 玩法数值、互动半径、Spawn 规则：文首与 §4.5 写明不改。三块西田北排距 Spawn 都 `≥ 32`，开局不得画近身黄框。
+- 验收能否对着 1280×720 截图判定：AC-V1 至 AC-V14、AC-V16 至 AC-V21 都能对上表机位勾描边、箭头、句子、禁挡与收起。AC-V15 已要求两帧或不少于 1.2 秒短记录。AC-V17 的「同一帧」用单张 S4 只能看到三者都已消失。
+- 文首仍写玩法规格基线 `6982726`、审核修订提交 `59d25af`。玩法现已是 `4acf250`。这不只是过期标签：§4.3、§6 仍按 `59d25af` 时期的玩法 §7「待确认」来写，正文已与现行玩法规格冲突。§6 假设仍写 `59d25af` 已把近田收起写成硬规则，这一条本身仍成立，但红砖楼时机已过期。本次不改规格。
+
+### Required Before Implementation
+1. [BLOCKING] §4.3 / §6：已定口径是「盖成红砖楼」开局第一眼不得出现，第一次过夜与第一次打开院内面板先到的那一次出现。玩法规格 `4acf250` §2.2、§2.3、AC-9、S10、S11 已按此写死。本文 §4.3 写「何时再出现，跟玩法规格 §7，待主人拍板；本文不代选」；§6 假设写「何时再出现，跟玩法规格 §7，待主人拍板」。已定项不得再写成待确认。实现前须改成与玩法规格同一条时机，并删掉待拍板措辞。
+2. [BLOCKING] §4.4：关上院内面板后，行动句必须回到已定全文「WASD 走到褐色的地里，按 E 播种。」玩法规格 §2.3、§4、AC-13 已写这一全文。本文 §4.4 两处写成「去地里播种」。实现前须改成同一全文，否则关面板后的截图无法按同一句验收。
+
+### Recommended Revisions
+1. [RECOMMENDED] 文首与 §4.5、§6 仍引用玩法基线 `6982726` / `59d25af`。玩法现提交是 `4acf250`。改正文冲突后，宜把引用改到现行提交，避免继续按旧 §7 待确认来读。
+2. [RECOMMENDED] §3.1 把现行近身高亮写成「线宽 1、外扩 1 世界 px」，与现行 `main.gd` 一致；`movement-interaction.md` 仍写黄色边框 3 px。本文未改近身规则，但对照文档不一致，宜注明以何者为准。
+3. [RECOMMENDED] 玩法 AC-9 要求 S10、S11 能读到「盖成红砖楼」一行短句。本文 §4.3 未写这行短句的摆放与禁挡，§5 也未列入 S10、S11。补上后，红砖楼出现时机才能对着 1280×720 截图看位置。
+4. [RECOMMENDED] AC-V17 写「同一帧消失」。单张 S4 只能证明三者都已不在画面上。若要判定同一帧，宜补近田瞬间的连拍或短记录。
+
+### Specialist Disagreements
+solo 模式，未召专项代理。
+
+### Scope Signal
+Rough scope signal: M（producer should verify before sprint planning）
+
+### Verdict: NEEDS REVISION（需要修改）
+
+Findings:
+- [BLOCKING] §4.3 / §6: 「盖成红砖楼」出现时机仍写成待主人拍板，与已定口径及玩法规格冲突。
+- [BLOCKING] §4.4: 关面板后行动句写成「去地里播种」，不是已定全文。
+- [RECOMMENDED] 文首基线: 仍写玩法 `59d25af`，并连带把红砖楼时机留在旧待确认状态。
+- [RECOMMENDED] §3.1: 近身黄框线宽与 `movement-interaction.md` 的 3 px 不一致。
+- [RECOMMENDED] §4.3 / §5: 红砖楼短句未写摆放，也未列入 S10、S11。
+- [RECOMMENDED] AC-V17: 「同一帧」无法只用单张 S4 判定。
+Reviewed-Content-Hash: design/art/opening-guidance-visual-2026-12-19.md 344f050ebbf57b3c442d8172d6a2ebe42a2dd2f3
+Reviewed-Content-Hash: design/quick-specs/opening-guidance-2026-12-19.md 2206b22d3633cd0503008afbf15071719f6c3494
+Reviewed-Content-Hash: design/registry/entities.yaml 3478ace2e7794e6b753ea23bd1dadd4c490a72d2
+Reviewed-Content-Hash: .claude/skills/design-review/SKILL.md 4dcc8b81162613c757144532f1b72708ab3ba27f
+Reviewed-Content-Hash: design/game-brief.md ab1e8ef850fc70dbf5c8578f7e5a99bfd4b96bde
+Reviewed-Content-Hash: design/gdd/world-map.md 96e8e9a927d9e8d67c06c2237edc51ae60f1a9ba
+Reviewed-Content-Hash: design/gdd/hud-feedback.md d275079eb68a2499c28ddcca74b99ea69da7ffd2
+Reviewed-Content-Hash: design/gdd/movement-interaction.md 71269f0dcead3324927876d67f4a85ceae81d1a7
+Reviewed-Content-Hash: design/gdd/rice-jar-wellbeing.md 666d3248355acd70bf922cf5977a23df33af667e
+Reviewed-Content-Hash: design/narrative/world-rules.md b57fb4429c4cb7b297a4021f8ff0a49fc2fb2ebc
+Reviewed-Content-Hash: design/narrative/narrative-brief.md 94780edceb8fab03172f0fe46738e4878f6791ff
+Reviewed-Content-Hash: data/config.json 4c2fc4a90e333362147c959dae82a5f9634597ee
+Reviewed-Content-Hash: production/qa/evidence/play-south-camera/results.md f3c08cc6151aaeeb1cb705d3a978b0c91476cfee
