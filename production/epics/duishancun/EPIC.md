@@ -47,4 +47,4 @@ brief 的 6 条 Features：
 | 12 | 12 HUD 与可读性反馈 | 无独立 story（跨 story 收尾，见 Build order 第 4 步） | Presentation | — | — | N/A |
 | 13 | 12 HUD 与可读性反馈 | 014 开局收字与一条行动句 | Presentation | UI | Complete | N/A |
 | 14 | 12 HUD 与可读性反馈 | 015 开局视觉焦点：西田北排描边与向下箭头 | Presentation | Visual/Feel | Complete | N/A |
-| 15 | 12 HUD 与可读性反馈 | 016 引导收起、分步露出与红砖楼短句 | Presentation | Integration | Ready | N/A |
+| 15 | 12 HUD 与可读性反馈 | 016 引导收起、分步露出与红砖楼短句 | Presentation | Integration | Complete | N/A |

@@ -1,0 +1,50 @@
+story-016 independent verify 2026-12-19
+launch: godot-nofocus --path . --windowed --resolution 1280x720
+viewport 1280x720 zoom 3 current_scene=Main
+capture: game viewport get_viewport().get_texture()
+note: --script 启动时 PlotOverlay 读不到 current_scene，地块层未画；该轮截图作废，未入库。
+note: 07-yard-panel-open.png 与 11-first-yard-panel.png 为同一状态连拍：本局尚未过夜、第一次打开院内面板。两文件 MD5 均为 1bed1bb57b3d8ec180a79b5e4d5cf0bf。不是两张不同画面。
+note: 04-wasd-before-plot.png 已在 016 实现后重拍。走路一步后 pos=(120.0, 125.3333) min_plot=45.568。
+
+S0 01-spawn.png
+  开局无「盖成红砖楼」。行动句、暖金描边、箭头在。底栏键位暂隐。无「按 T 回家过夜」。
+
+S3 04-wasd-before-plot.png
+  走出一步且距田心仍 >= 32。行动句、描边、箭头仍在。
+
+S4 05a-just-before-near.png min_plot=34.913 near=-1
+  近田前一档：行动句、描边、箭头仍在，无近身黄框。
+S4 05-near-plot.png min_plot=30.639 near=0
+  行动句、描边、箭头同一帧消失。该块黄框，播种提示「按 E 播种 白菜（3文，-1体力，3天熟｜肥力3）」。
+  顶栏第二行仍暂隐，底栏键位仍暂隐，左上三行框不出现。顶栏状态、背篓、米缸够吃仍在。
+S4 05-near-plot-next.png 与 05-near-plot.png 同帧状态，三层仍收起。
+S4 05c-on-plot.png 随后按 E，crop0 变为已种。
+S4 05b-left-plot.png min_plot=44.322
+  近田后再走开：行动句、描边、箭头未唤回。
+
+S5 06-after-plant.png
+  已种下白菜。底栏恢复现行键位行。无开局行动句、描边、箭头。顶栏第二行开局长句仍不恢复。
+  未浇水地提示「按 E 浇水（-1体力，加速生长｜肥力3）」。
+
+S6/S10 07-yard-panel-open.png = 11-first-yard-panel.png
+  播种前第一次打开院内面板。行动句、描边、箭头藏起。右上可读「攒钱把老瓦房盖成红砖楼」。
+  白字 bbox x=1122..1260 y=62..72，满足顶边 y>=58、右缘 <=1264。未被面板盖住。无左上三行目的框。
+S6 07-yard-panel-closed.png
+  关掉面板后行动句、描边、箭头恢复。行动句全文「WASD 走到褐色的地里，按 E 播种。」
+  红砖楼短句仍在。未把拨缸写成当前第一步。
+
+S11 12-first-night.png
+  另一局未打开院内面板，第一次过夜后第2天。可读同一行红砖楼短句。
+  顶栏第二行是过夜结算战报，短句另起一行。无左上三行目的框。无「按 T 回家过夜」。
+
+AC
+  AC-7 PASS 05-near-plot.png / 05c-on-plot.png / 06-after-plant.png
+  AC-V17 PASS 05a-just-before-near.png / 05-near-plot.png / 05b-left-plot.png
+  AC-8 PASS 06-after-plant.png
+  AC-V18 PASS 06-after-plant.png
+  AC-13 PASS 07-yard-panel-closed.png
+  AC-V21 PASS 07-yard-panel-open.png / 07-yard-panel-closed.png
+  AC-9 PASS 01-spawn.png / 11-first-yard-panel.png / 12-first-night.png
+  AC-V22 PASS 01-spawn.png / 11-first-yard-panel.png / 12-first-night.png
+  AC-12 PASS 01-spawn.png / 04-wasd-before-plot.png / 05-near-plot.png / 06-after-plant.png
+  不做「按 T 回家过夜」 PASS 以上各张均无此句
