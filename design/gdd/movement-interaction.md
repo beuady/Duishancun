@@ -54,7 +54,7 @@
      - `F`：一键卖出当前所选物品的全部背篓存量
      - `Esc` / `Q`：关闭面板
 5. **全局快捷键**：
-   - `T`：在 `NONE` 或 `YARD` 状态下调用 `try_end_day(player_pos)`（仅院内有效）；在 `MARKET` 面板内不响应。
+   - `T`：在 `NONE` 或 `YARD` 状态下调用 `try_end_day(player_pos)`。过夜院内与开面板同一判定：走近 `HouseDoor` / `RiceJar` / `PickleJar`、距该点 `≤ 18.0 px`。站在 `Spawn` 按 `T` 不过夜。在 `MARKET` 面板内不响应。
    - `R`：任意时刻（含 `GAME_OVER` 与 `ending_shown` 状态）均可立即重开新局。
    - 按键均忽略长按系统自动连发（`not event.echo`），防止误触多次过夜、多次卖菜或多次修房。
 
@@ -128,9 +128,10 @@
 
 - **GIVEN** 角色处于 `NONE` 状态且未结束本局，**WHEN** 玩家同时按住 `W` 和 `D` 移动 1 秒，**THEN** 角色沿东北方向移动的距离约等于 `player.speed × 1s`（不超过直线速度），且不超出地图边界或穿过障碍。
 - **GIVEN** 角色处于 `NONE` 状态，**WHEN** 依次按下 `]`、`[`、数字键 `1`、`0`、`-`，**THEN** 当前选中作物分别正确循环切换或跳转到红苔菜（0）、大蒜（9）、南瓜（10）。
-- **GIVEN** 角色站在自家院内，**WHEN** 按下 `E`，**THEN** 打开 `YARD` 面板，此后按 `WASD` 不再移动角色，而是操作光标与拨菜；按 `Esc` 或 `Q` 返回 `NONE` 状态恢复移动。
+- **GIVEN** 角色走近 `HouseDoor`、`RiceJar` 或 `PickleJar`（距该点 `≤ 18.0 px`），**WHEN** 按下 `E`，**THEN** 打开 `YARD` 面板，此后按 `WASD` 不再移动角色，而是操作光标与拨菜；按 `Esc` 或 `Q` 返回 `NONE` 状态恢复移动。`Spawn` 不算这条。
 - **GIVEN** 角色站在开局点 `Spawn (7,7)`，**WHEN** 查看提示并按下 `E`，**THEN** 不出现播种/浇水/收获提示、地块不高亮，且不播种、不打开 `YARD` 面板。
-- **GIVEN** 角色走近 `HouseDoor` 或 `RiceJar`（距该点 `≤ 18.0 px`），**WHEN** 按下 `E`，**THEN** 仍打开 `YARD` 面板。
+- **GIVEN** 角色走近 `HouseDoor`、`RiceJar` 或 `PickleJar`（距该点 `≤ 18.0 px`），**WHEN** 按下 `E`，**THEN** 仍打开 `YARD` 面板。
+- **GIVEN** 角色站在开局点 `Spawn (7,7)`，**WHEN** 按下 `T`，**THEN** 不过夜，天数和体力不变。
 - **GIVEN** 角色距某田块中心 `< 32.0 px`，**WHEN** 查看提示、高亮并按下 `E`，**THEN** 该块提示、黄色高亮与播种/浇水/收获同时生效；距中心 `≥ 32.0 px` 时三者同时不生效。
 - **GIVEN** 角色站在 `Well (8,8)`，**WHEN** 按下 `E`，**THEN** 浇全田，且不出现单块地提示、不误触地块农活。
 - **GIVEN** 角色站在大平镇菜市场且背篓有 3 份白菜，**WHEN** 按 `E` 打开 `MARKET` 面板，按 `D` 一次将份数调为 `2` 再按 `E`，**THEN** 精确卖出 `2` 份白菜，背篓剩余 `1` 份，面板拟卖份数自动钳位为 `1`。
