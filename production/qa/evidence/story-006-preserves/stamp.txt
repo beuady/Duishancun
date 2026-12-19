@@ -1,0 +1,9 @@
+Reviewed-Content-Hash: data/config.json be469ca46e4eb5768489bd6bbe618efaceb9c8a7
+Reviewed-Content-Hash: src/config/game_config.gd 85420e2c3e1ceb3a1ba00baff9ba77bec7c052f0
+Reviewed-Content-Hash: src/day/day_budget.gd 3c3faaefd5549d89e7f1ff618059fdcc8d9225d7
+Reviewed-Content-Hash: src/craft/preserves.gd bdcd5a8293b499c24ce724ebbc130b4a53254fd7
+Reviewed-Content-Hash: src/inventory/basket.gd ba4868ffb8b2bb18b623d1b86dd16f23a8cf6fde
+Reviewed-Content-Hash: src/food/rice_jar.gd 5f75ffdc1bbb75af5aa8151c30f9a2fd2e408b19
+Reviewed-Content-Hash: src/market/market_stall.gd e4bf62f6ffd3b82d9bd55a6f0a59d1565c05bc11
+Reviewed-Content-Hash: src/world/farm_world.gd 311532ac43550974b5c7f6553a30097c19aa2ab6
+Reviewed-Content-Hash: src/main/main.gd 99dabef70a3136178a40bfee908c254ecd6ddc2f

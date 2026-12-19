@@ -42,6 +42,6 @@ brief 的 6 条 Features：
 | 7 | 8 米缸与安居度 | 002 米缸与背篓分开 | Core | Integration | Complete | N/A |
 | 8 | 9 市场与动态定价 | 004 市场会压价：卖多了跌价、隔天回涨 | Feature | Logic | Complete | N/A |
 | 9 | 6 农耕与地力 | 005 地会累：连作减产、轮作休耕恢复 | Feature | Logic | Ready | N/A |
-| 10 | 10 余粮加工 | 006 余粮加工：腌菜 / 干菜 | Feature | Integration | Ready | N/A |
+| 10 | 10 余粮加工 | 006 余粮加工：腌菜 / 干菜 | Feature | Integration | Complete | N/A |
 | 11 | 11 家园升级与胜负 | 010 家园升级与胜负：攒钱盖房、安居乐业或一家散伙 | Feature | Logic | Ready | N/A |
 | 12 | 12 HUD 与可读性反馈 | 无独立 story（跨 story 收尾，见 Build order 第 4 步） | Presentation | — | — | N/A |

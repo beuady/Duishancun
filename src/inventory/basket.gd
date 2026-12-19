@@ -29,26 +29,32 @@ class Stack extends RefCounted:
 
 
 var _stacks: Array[Stack] = []
+## Processed batches (腌菜) carried in the basket. They never wilt; batches
+## with different locked `unit_price` stay separate.
+var _processed: Array[Preserves.Batch] = []
 ## Bundles of mountain wild goods. They never wilt.
 var wild_goods := 0
-## Maximum units (crops + wild goods) the basket holds.
+## Maximum units (crops + wild goods + processed goods) the basket holds.
 var capacity := 0
 
 
 ## Empties the basket and sets how many crop slots and how much room it has.
 func reset(crop_count: int, new_capacity: int) -> void:
 	_stacks.clear()
+	_processed.clear()
 	wild_goods = 0
 	capacity = new_capacity
 	# crop_count keeps the call aligned with RiceJar.reset; stacks are sparse.
 	assert(crop_count >= 0)
 
 
-## Units currently carried, fresh and wilted crops plus wild goods.
+## Units currently carried: fresh and wilted crops, wild goods, and processed batches.
 func total_units() -> int:
 	var total := wild_goods
 	for stack in _stacks:
 		total += stack.count
+	for batch in _processed:
+		total += batch.count
 	return total
 
 
@@ -113,6 +119,56 @@ func add_wild_goods(count: int) -> void:
 	if count <= 0:
 		return
 	wild_goods += count
+
+
+## Units of processed `crop_index` at locked `unit_price` currently in the basket.
+func processed_count(crop_index: int, unit_price: int) -> int:
+	for batch in _processed:
+		if batch.crop_index == crop_index and batch.unit_price == unit_price:
+			return batch.count
+	return 0
+
+
+## Returns all non-empty processed batches, sorted by `crop_index` ascending
+## then `unit_price` descending.
+func processed_batches() -> Array[Preserves.Batch]:
+	var result: Array[Preserves.Batch] = []
+	for batch in _processed:
+		if batch.count > 0:
+			result.append(batch)
+	result.sort_custom(func(a: Preserves.Batch, b: Preserves.Batch) -> bool:
+		if a.crop_index != b.crop_index:
+			return a.crop_index < b.crop_index
+		return a.unit_price > b.unit_price
+	)
+	return result
+
+
+## Adds processed units. Merges only when `crop_index` and `unit_price` both match.
+func add_processed(crop_index: int, unit_price: int, count: int) -> void:
+	if count <= 0:
+		return
+	for batch in _processed:
+		if batch.crop_index == crop_index and batch.unit_price == unit_price:
+			batch.count += count
+			return
+	_processed.append(Preserves.Batch.new(crop_index, unit_price, count))
+
+
+## Removes up to `count` processed units matching `(crop_index, unit_price)` and
+## returns how many were removed.
+func take_processed(crop_index: int, unit_price: int, count: int) -> int:
+	if count <= 0:
+		return 0
+	for index in range(_processed.size()):
+		var batch := _processed[index]
+		if batch.crop_index == crop_index and batch.unit_price == unit_price:
+			var moved := mini(count, batch.count)
+			batch.count -= moved
+			if batch.count <= 0:
+				_processed.remove_at(index)
+			return moved
+	return 0
 
 
 ## Overnight step 4. Wilting crops lose one night; a pile that reaches zero

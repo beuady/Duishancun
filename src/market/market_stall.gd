@@ -107,3 +107,17 @@ func sell_wild_goods(available: int, count: int, is_market_day: bool) -> Diction
 		"unit_price": unit_price,
 		"revenue": sold * unit_price,
 	}
+
+
+## Sells up to `count` processed units at their batch's locked `unit_price`.
+## Processed goods never read or mutate any crop's `ratio_milli` and never
+## apply the market-day 1.6x hot multiplier.
+func sell_processed(available: int, count: int, unit_price: int) -> Dictionary:
+	if available <= 0 or count <= 0 or unit_price <= 0:
+		return { "sold": 0, "unit_price": unit_price, "revenue": 0 }
+	var sold := mini(count, available)
+	return {
+		"sold": sold,
+		"unit_price": unit_price,
+		"revenue": sold * unit_price,
+	}

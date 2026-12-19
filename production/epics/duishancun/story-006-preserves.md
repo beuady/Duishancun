@@ -1,12 +1,12 @@
 # Story 006: 余粮加工：腌菜 / 干菜
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: Complete
 > **Layer**: Feature
 > **Type**: Integration
 > **Estimate**: L
-> **Manifest Version**: N/A (minimal — no control manifest)
-> **Last Updated**: [set by /dev-story when implementation begins]
+> **Manifest Version**: 2026-12-17
+> **Last Updated**: 2026-12-19
 
 ## Context
 
@@ -30,12 +30,12 @@
 
 *From `design/game-brief.md`（Goal & fail state 与本条 Features 项）：*
 
-- [ ] 在自家院内新增「腌/晒」互动：消耗 2 体力 + 2 份同一种作物，产出 1 份加工品。
-- [ ] 加工品不再变蔫，永久保存，可放背篓也可放米缸。
-- [ ] 加工品可作口粮（食物值默认 2），进米缸后同样不腐坏。
-- [ ] 加工品的卖价高于同量原料的当日卖价（默认 1.5 倍），且不受该作物当日压价的直接影响。
-- [ ] 加工要花 2 体力，与种地、上山争夺同一天的预算；体力不足时动作被拒绝并提示。
-- [ ] 加工品不会自动进入任何流程——进米缸、去卖，都得玩家主动选。
+- [x] 在自家院内新增「腌/晒」互动：消耗 2 体力 + 2 份同一种作物，产出 1 份加工品。
+- [x] 加工品不再变蔫，永久保存，可放背篓也可放米缸。
+- [x] 加工品可作口粮（食物值默认 2），进米缸后同样不腐坏。
+- [x] 加工品的卖价高于同量原料的当日卖价（默认 1.5 倍），且不受该作物当日压价的直接影响。
+- [x] 加工要花 2 体力，与种地、上山争夺同一天的预算；体力不足时动作被拒绝并提示。
+- [x] 加工品不会自动进入任何流程——进米缸、去卖，都得玩家主动选。
 
 ---
 
@@ -63,9 +63,17 @@
 
 ## Files
 
-*计划中的文件；`/dev-story` 会用实际改动的文件替换本表。*
-
+- `data/config.json`
+- `src/config/game_config.gd`
+- `src/day/day_budget.gd`
 - `src/craft/preserves.gd`
+- `src/inventory/basket.gd`
+- `src/food/rice_jar.gd`
+- `src/market/market_stall.gd`
+- `src/world/farm_world.gd`
+- `src/main/main.gd`
+- `production/qa/evidence/story-006-preserves/evidence.md`
+- `production/qa/evidence/story-006-preserves/stamp.txt`
 
 （`qa.level: minimal` — 不写测试文件）
 
@@ -80,9 +88,9 @@
 ## Test Evidence
 
 **Story Type**: Integration
-**Required evidence**: `qa.level: minimal` — 测试豁免（advisory）；若要留证据，一份「卖原料 vs 加工后卖」的结算对照笔记即可。
+**Required evidence**: `qa.level: minimal` — 1280×720 窗口实机验证与「卖原料 vs 加工后卖」结算对照笔记（见 `production/qa/evidence/story-006-preserves/evidence.md` 与 7 张实机截图）。
 
-**Status**: [ ] Not yet created
+**Status**: [x] Complete (`production/qa/evidence/story-006-preserves/evidence.md`)
 
 ---
 

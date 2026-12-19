@@ -35,3 +35,12 @@ stories:
     estimate_days: 1
     blocker: ""
     completed: "2026-12-19"
+  - id: "006"
+    name: "余粮加工：腌菜 / 干菜"
+    file: "production/epics/duishancun/story-006-preserves.md"
+    priority: must-have
+    status: done
+    owner: "gameplay-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: "2026-12-19"

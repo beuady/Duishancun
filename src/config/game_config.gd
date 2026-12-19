@@ -60,6 +60,18 @@ var wilt_food_penalty: int
 ## Lowest food value of a wilted portion.
 var wilt_food_min: int
 
+# --- Processing (余粮加工) --------------------------------------------------
+## Raw units of one crop consumed per processing action.
+var processing_input_count: int
+## Processed units produced per processing action.
+var processing_output_count: int
+## Fixed dinner portions per processed unit.
+var processing_food: int
+## Multiplier applied to the sum of the two raw input valuations.
+var processing_price_multiplier: float
+## Base-price ratio used when a raw input unit is wilted.
+var processing_wilted_input_ratio: float
+
 # --- House upgrades --------------------------------------------------------
 var house_stage2_cost: int
 var house_stage2_family: int
@@ -129,6 +141,8 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	var day_data: Dictionary = data["day"]
 	config.stamina_max = int(day_data["stamina_max"])
 	config.action_costs = (day_data["action_costs"] as Dictionary).duplicate()
+	assert(config.action_costs.has("process"), "GameConfig: day.action_costs.process is required")
+	assert(int(config.action_costs["process"]) > 0, "GameConfig: day.action_costs.process must be > 0")
 
 	var crops_data: Array = data["crops"]
 	for crop_data in crops_data:
@@ -164,6 +178,19 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	config.wilt_food_min = int(basket_data["wilt_food_min"])
 	assert(config.basket_capacity > 0, "GameConfig: basket.capacity must be > 0")
 	assert(config.wilt_shelf_nights > 0, "GameConfig: basket.wilt_shelf_nights must be > 0")
+
+	assert(data.has("processing"), "GameConfig: data/config.json is missing processing")
+	var proc_data: Dictionary = data["processing"]
+	config.processing_input_count = int(proc_data["input_count"])
+	config.processing_output_count = int(proc_data["output_count"])
+	config.processing_food = int(proc_data["food"])
+	config.processing_price_multiplier = float(proc_data["price_multiplier"])
+	config.processing_wilted_input_ratio = float(proc_data["wilted_input_ratio"])
+	assert(config.processing_input_count > 0, "GameConfig: processing.input_count must be > 0")
+	assert(config.processing_output_count > 0, "GameConfig: processing.output_count must be > 0")
+	assert(config.processing_food > 0, "GameConfig: processing.food must be > 0")
+	assert(config.processing_price_multiplier > 0.0, "GameConfig: processing.price_multiplier must be > 0")
+	assert(config.processing_wilted_input_ratio > 0.0, "GameConfig: processing.wilted_input_ratio must be > 0")
 
 	var house_data: Dictionary = data["house"]
 	config.house_stage2_cost = int(house_data["stage2_cost"])

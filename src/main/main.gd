@@ -236,10 +236,24 @@ func _trigger_interact() -> void:
 	_sync_outcome_mode()
 
 
-# --- Yard panel (rice jar <-> basket & house upgrade) ----------------------
+# --- Yard panel (rice jar <-> basket, processing & house upgrade) ----------
 
 func _stock_row(crop_index: int, wilted: bool) -> Dictionary:
-	return {"crop_index": crop_index, "wilted": wilted}
+	return {
+		"kind": "wild" if crop_index == WILD_GOODS_ITEM_ID else "crop",
+		"crop_index": crop_index,
+		"wilted": wilted,
+		"unit_price": 0,
+	}
+
+
+func _processed_row(crop_index: int, unit_price: int) -> Dictionary:
+	return {
+		"kind": "processed",
+		"crop_index": crop_index,
+		"wilted": false,
+		"unit_price": unit_price,
+	}
 
 
 func _yard_rows() -> Array[Dictionary]:
@@ -251,6 +265,27 @@ func _yard_rows() -> Array[Dictionary]:
 			rows.append(_stock_row(crop_index, true))
 	if _world.basket.wild_goods > 0 or _world.rice_jar.wild_goods > 0:
 		rows.append(_stock_row(WILD_GOODS_ITEM_ID, false))
+	var seen_processed: Dictionary = {}
+	var processed_rows: Array[Dictionary] = []
+	for batch in _world.basket.processed_batches():
+		var key := "%d:%d" % [batch.crop_index, batch.unit_price]
+		if not seen_processed.has(key):
+			seen_processed[key] = true
+			processed_rows.append(_processed_row(batch.crop_index, batch.unit_price))
+	for batch in _world.rice_jar.processed:
+		if batch.count <= 0:
+			continue
+		var key := "%d:%d" % [batch.crop_index, batch.unit_price]
+		if not seen_processed.has(key):
+			seen_processed[key] = true
+			processed_rows.append(_processed_row(batch.crop_index, batch.unit_price))
+	processed_rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if int(a["crop_index"]) != int(b["crop_index"]):
+			return int(a["crop_index"]) < int(b["crop_index"])
+		return int(a["unit_price"]) > int(b["unit_price"])
+	)
+	for prow in processed_rows:
+		rows.append(prow)
 	return rows
 
 
@@ -286,7 +321,17 @@ func _handle_yard_input(keycode: Key) -> void:
 			if _router.current_map() != null:
 				_router._apply_house_look(_router.current_map())
 		KEY_P:
-			_show_message("加工不在腌菜缸上。这一局还没有加工。")
+			if rows.is_empty():
+				_show_message("背篓里没有可加工的作物。")
+			else:
+				var row: Dictionary = rows[_panel_cursor]
+				var kind: String = row["kind"]
+				if kind == "wild":
+					_show_message("山货不能加工，只有背篓里的作物可以腌制。")
+				elif kind == "processed":
+					_show_message("腌菜已经是加工品，不能再次加工。")
+				else:
+					_show_message(_world.process_crop(int(row["crop_index"]), bool(row["wilted"])))
 		KEY_T:
 			_active_panel = PanelMode.NONE
 			_show_message(_world.try_end_day(true))
@@ -294,13 +339,20 @@ func _handle_yard_input(keycode: Key) -> void:
 
 
 func _transfer_yard_item(row: Dictionary, to_jar: bool, count: int) -> void:
+	var kind: String = row["kind"]
 	var crop_index := int(row["crop_index"])
 	var wilted: bool = row["wilted"]
-	if crop_index == WILD_GOODS_ITEM_ID:
+	if kind == "wild":
 		if to_jar:
 			_show_message(_world.transfer_wild_to_jar(count))
 		else:
 			_show_message(_world.transfer_wild_to_basket(count))
+	elif kind == "processed":
+		var unit_price := int(row["unit_price"])
+		if to_jar:
+			_show_message(_world.transfer_processed_to_jar(crop_index, unit_price, count))
+		else:
+			_show_message(_world.transfer_processed_to_basket(crop_index, unit_price, count))
 	elif to_jar:
 		_show_message(_world.transfer_crop_to_jar(crop_index, count, wilted))
 	else:
@@ -318,13 +370,18 @@ func _market_rows() -> Array[Dictionary]:
 			rows.append(_stock_row(crop_index, true))
 	if _world.basket.wild_goods > 0:
 		rows.append(_stock_row(WILD_GOODS_ITEM_ID, false))
+	for batch in _world.basket.processed_batches():
+		rows.append(_processed_row(batch.crop_index, batch.unit_price))
 	return rows
 
 
 func _market_available_for(row: Dictionary) -> int:
+	var kind: String = row["kind"]
 	var crop_index := int(row["crop_index"])
-	if crop_index == WILD_GOODS_ITEM_ID:
+	if kind == "wild":
 		return _world.basket.wild_goods
+	if kind == "processed":
+		return _world.basket.processed_count(crop_index, int(row["unit_price"]))
 	if row["wilted"]:
 		return _world.basket.wilted_count(crop_index)
 	return _world.basket.fresh_count(crop_index)
@@ -364,18 +421,24 @@ func _handle_market_input(keycode: Key) -> void:
 		KEY_E, KEY_SPACE, KEY_ENTER:
 			if rows.size() > 0:
 				var row: Dictionary = rows[_panel_cursor]
+				var kind: String = row["kind"]
 				var crop_index := int(row["crop_index"])
-				if crop_index == WILD_GOODS_ITEM_ID:
+				if kind == "wild":
 					_show_message(_world.sell_wild_goods(_market_sell_count))
+				elif kind == "processed":
+					_show_message(_world.sell_processed(crop_index, int(row["unit_price"]), _market_sell_count))
 				else:
 					_show_message(_world.sell_crop(crop_index, _market_sell_count, row["wilted"]))
 				_sync_market_sell_count()
 		KEY_F:
 			if rows.size() > 0:
 				var row: Dictionary = rows[_panel_cursor]
+				var kind: String = row["kind"]
 				var crop_index := int(row["crop_index"])
-				if crop_index == WILD_GOODS_ITEM_ID:
+				if kind == "wild":
 					_show_message(_world.sell_wild_goods_all())
+				elif kind == "processed":
+					_show_message(_world.sell_processed_all(crop_index, int(row["unit_price"])))
 				else:
 					_show_message(_world.sell_crop_all(crop_index, row["wilted"]))
 				_sync_market_sell_count()
@@ -491,6 +554,9 @@ func _format_basket_items() -> String:
 		var wilted := _world.basket.wilted_count(crop_index)
 		if wilted > 0:
 			parts.append("%s(蔫)×%d" % [crop.display_name, wilted])
+	for batch in _world.basket.processed_batches():
+		var crop := _config.crops[batch.crop_index]
+		parts.append("%s(%d文)×%d" % [Preserves.display_name(crop), batch.unit_price, batch.count])
 	return "、".join(parts) if parts.size() > 0 else "空"
 
 
@@ -504,6 +570,11 @@ func _format_jar_items() -> String:
 			parts.append("%s×%d" % [crop_name, _world.rice_jar.crops[crop_index]])
 		if _world.rice_jar.wilted_crops[crop_index] > 0:
 			parts.append("%s(蔫)×%d" % [crop_name, _world.rice_jar.wilted_crops[crop_index]])
+	for batch in _world.rice_jar.processed:
+		if batch.count <= 0:
+			continue
+		var crop := _config.crops[batch.crop_index]
+		parts.append("%s(%d文)×%d" % [Preserves.display_name(crop), batch.unit_price, batch.count])
 	return "、".join(parts) if parts.size() > 0 else "空"
 
 
@@ -556,7 +627,7 @@ func _draw_yard_panel() -> void:
 	_canvas.draw_rect(panel_rect, PANEL_BACKDROP)
 	_canvas.draw_rect(panel_rect, Color(0.85, 0.75, 0.45), false, 3.0)
 
-	_canvas.draw_string(_font, Vector2(220, 138), "自家院内 · 米缸拨菜与修房",
+	_canvas.draw_string(_font, Vector2(220, 138), "自家院内 · 米缸拨菜、余粮加工与修房",
 		HORIZONTAL_ALIGNMENT_LEFT, 840, 22, Color(1.0, 0.94, 0.65))
 
 	var need := _world.dinner_need()
@@ -581,6 +652,7 @@ func _draw_yard_panel() -> void:
 			if row_index == _panel_cursor:
 				_canvas.draw_rect(Rect2(216, row_y - 20, 848, 28), PANEL_ROW_SELECTED)
 			var prefix := "▶ " if row_index == _panel_cursor else "   "
+			var kind: String = row["kind"]
 			var crop_index := int(row["crop_index"])
 			var wilted: bool = row["wilted"]
 			var item_name := ""
@@ -588,11 +660,20 @@ func _draw_yard_panel() -> void:
 			var basket_cnt := 0
 			var jar_cnt := 0
 			var line_color := Color.WHITE
-			if crop_index == WILD_GOODS_ITEM_ID:
+			var swatch_color := Color.TRANSPARENT
+			if kind == "wild":
 				item_name = "山货"
 				food_val = _config.wild_goods_food
 				basket_cnt = _world.basket.wild_goods
 				jar_cnt = _world.rice_jar.wild_goods
+			elif kind == "processed":
+				var crop: CropType = _config.crops[crop_index]
+				var unit_price := int(row["unit_price"])
+				item_name = "%s(%d文·不腐)" % [Preserves.display_name(crop), unit_price]
+				food_val = _config.processing_food
+				basket_cnt = _world.basket.processed_count(crop_index, unit_price)
+				jar_cnt = _world.rice_jar.processed_count(crop_index, unit_price)
+				swatch_color = crop.color
 			else:
 				var crop: CropType = _config.crops[crop_index]
 				item_name = "%s(蔫)" % crop.display_name if wilted else crop.display_name
@@ -603,10 +684,18 @@ func _draw_yard_panel() -> void:
 				jar_cnt = _world.rice_jar.wilted_crops[crop_index] if wilted else _world.rice_jar.crops[crop_index]
 				if wilted:
 					line_color = WILTED_TEXT
+			var text_x := 224.0
+			if swatch_color.a > 0.0:
+				_canvas.draw_rect(Rect2(246, row_y - 13, 12, 12), swatch_color)
+				_canvas.draw_rect(Rect2(246, row_y - 13, 12, 12), Color(0.15, 0.12, 0.08), false, 1.0)
+				_canvas.draw_string(_font, Vector2(224, row_y), prefix,
+					HORIZONTAL_ALIGNMENT_LEFT, 24, 16, line_color)
+				text_x = 264.0
+				prefix = ""
 			var line := "%s%s（每份顶%d口粮）    背篓: %d    ⇄    米缸: %d" % [
 				prefix, item_name, food_val, basket_cnt, jar_cnt]
-			_canvas.draw_string(_font, Vector2(224, row_y), line,
-				HORIZONTAL_ALIGNMENT_LEFT, 830, 16, line_color)
+			_canvas.draw_string(_font, Vector2(text_x, row_y), line,
+				HORIZONTAL_ALIGNMENT_LEFT, 1054.0 - text_x, 16, line_color)
 			row_y += 30.0
 
 	var house_line := ""
@@ -620,7 +709,8 @@ func _draw_yard_panel() -> void:
 	_canvas.draw_string(_font, Vector2(220, 468), house_line,
 		HORIZONTAL_ALIGNMENT_LEFT, 840, 15, Color(0.95, 0.90, 0.65))
 
-	var footer := "W/S选菜  D拨1进缸  E成组拨(%d)进缸  F一键凑够今晚  A拨1回背篓  X成组拨回  U修房  Esc关闭" % _config.food_transfer_batch_size
+	var footer := "W/S选菜  D/E拨进缸(%d)  F一键凑饭  A/X拨回  P腌菜(-%d体力,2换1)  U修房  Esc关" % [
+		_config.food_transfer_batch_size, _world.budget.cost_of(DayBudget.ACTION_PROCESS)]
 	_canvas.draw_string(_font, Vector2(220, 514), footer,
 		HORIZONTAL_ALIGNMENT_LEFT, 840, 14, CONTROLS_TEXT)
 
@@ -656,6 +746,7 @@ func _draw_market_panel() -> void:
 			if selected:
 				_canvas.draw_rect(Rect2(216, row_y - 20, 848, 28), PANEL_ROW_SELECTED)
 			var prefix := "▶ " if selected else "   "
+			var kind: String = row["kind"]
 			var crop_index := int(row["crop_index"])
 			var wilted: bool = row["wilted"]
 			var item_name := ""
@@ -665,14 +756,26 @@ func _draw_market_panel() -> void:
 			var hot_tag := ""
 			var price_str := ""
 			var line_color := Color.WHITE
+			var swatch_color := Color.TRANSPARENT
 			var qty := _market_sell_count if selected else 1
-			if crop_index == WILD_GOODS_ITEM_ID:
+			if kind == "wild":
 				item_name = "山货"
 				available = _world.basket.wild_goods
 				unit_price = _world.get_wild_goods_price()
 				revenue = unit_price * qty
 				hot_tag = "【赶集】" if _world.is_market_day else ""
 				price_str = "单价:%d文" % unit_price
+			elif kind == "processed":
+				var crop: CropType = _config.crops[crop_index]
+				item_name = Preserves.display_name(crop)
+				unit_price = int(row["unit_price"])
+				available = _world.basket.processed_count(crop_index, unit_price)
+				revenue = unit_price * qty
+				price_str = "固定单价:%d文" % unit_price
+				swatch_color = crop.color
+				if selected:
+					selected_detail = "%s：加工品固定单价 %d 文/份（不压价、不参与赶集热销）" % [
+						item_name, unit_price]
 			else:
 				var crop: CropType = _config.crops[crop_index]
 				item_name = "%s(蔫)" % crop.display_name if wilted else crop.display_name
@@ -697,10 +800,18 @@ func _draw_market_panel() -> void:
 					else:
 						selected_detail = "%s：再卖 1 份是 %d 文（基础价 %d 文，隔夜回涨）" % [
 							item_name, next_one, base_price]
+			var text_x := 224.0
+			if swatch_color.a > 0.0:
+				_canvas.draw_rect(Rect2(246, row_y - 13, 12, 12), swatch_color)
+				_canvas.draw_rect(Rect2(246, row_y - 13, 12, 12), Color(0.15, 0.12, 0.08), false, 1.0)
+				_canvas.draw_string(_font, Vector2(224, row_y), prefix,
+					HORIZONTAL_ALIGNMENT_LEFT, 24, 16, line_color)
+				text_x = 264.0
+				prefix = ""
 			var line := "%s%s%s   背篓:%d   %s   拟卖:%d份（+%d文）" % [
 				prefix, item_name, hot_tag, available, price_str, qty, revenue]
-			_canvas.draw_string(_font, Vector2(224, row_y), line,
-				HORIZONTAL_ALIGNMENT_LEFT, 830, 16, line_color)
+			_canvas.draw_string(_font, Vector2(text_x, row_y), line,
+				HORIZONTAL_ALIGNMENT_LEFT, 1054.0 - text_x, 16, line_color)
 			row_y += 30.0
 
 	if selected_detail != "":

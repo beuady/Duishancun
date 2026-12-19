@@ -16,6 +16,7 @@ const ACTION_PLANT: StringName = &"plant"
 const ACTION_WATER_PLOT: StringName = &"water_plot"
 const ACTION_WATER_FIELD: StringName = &"water_field"
 const ACTION_FORAGE: StringName = &"forage"
+const ACTION_PROCESS: StringName = &"process"
 
 var _maximum: int
 var _stamina: int
