@@ -357,7 +357,7 @@ func _handle_yard_input(keycode: Key) -> void:
 					_show_message(_world.process_crop(int(row["crop_index"]), bool(row["wilted"])))
 		KEY_T:
 			_active_panel = PanelMode.NONE
-			_show_message(_world.try_end_day(true))
+			_show_message(_world.try_end_day(_zone_at(_player_position()) == "house"))
 			_sync_outcome_mode()
 
 

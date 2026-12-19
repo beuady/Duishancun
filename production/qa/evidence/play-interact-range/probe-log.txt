@@ -1,0 +1,121 @@
+map ready: true
+viewport (1280.0, 720.0) window (1280, 720)
+PASS viewport is 1280x720
+spawn pos=(120.0, 120.0) zone= nearest=-1 dist=50.596 hint=''
+PASS AC-2.1 spawn nearest_plot is -1
+PASS AC-2.1 spawn has no farm hint
+PASS AC-2.1 spawn is not house or plot zone
+shot 01-spawn err=0 size=1280x720
+PASS shot 01-spawn is 1280x720
+spawn E panel=0 empty_plots 15 -> 15 stamina 12 -> 12 msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。'
+PASS AC-2.2 spawn E does not open yard
+PASS AC-2.2 spawn E does not plant
+PASS AC-2.2 spawn E spends no stamina
+shot 02-spawn-e err=0 size=1280x720
+PASS shot 02-spawn-e is 1280x720
+spawn T day 1 -> 1 stamina=12 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。'
+PASS spawn T does not overnight
+shot 03-spawn-t err=0 size=1280x720
+PASS shot 03-spawn-t is 1280x720
+HouseDoor pos=(104.0, 104.0) zone=house nearest=-1 dist_marker=0.000 hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 150 文）｜按 T 过夜'
+PASS AC-2.4 HouseDoor zone is house
+PASS AC-2.3 HouseDoor within 18
+PASS AC-2.4 HouseDoor nearest_plot is -1
+PASS AC-2.4 HouseDoor has no farm hint
+shot 04-housedoor-stand err=0 size=1280x720
+PASS shot 04-housedoor-stand is 1280x720
+HouseDoor E panel=1 empty 15 stamina 12 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。'
+PASS AC-2.3 HouseDoor E opens yard
+PASS AC-2.4 HouseDoor E does not farm
+PASS AC-2.3 HouseDoor E is not processing
+shot 05-housedoor-panel err=0 size=1280x720
+PASS shot 05-housedoor-panel is 1280x720
+PASS HouseDoor Esc closes yard
+RiceJar pos=(72.0, 117.9589) zone=house nearest=-1 dist_marker=2.041 hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 150 文）｜按 T 过夜'
+PASS AC-2.4 RiceJar zone is house
+PASS AC-2.3 RiceJar within 18
+PASS AC-2.4 RiceJar nearest_plot is -1
+PASS AC-2.4 RiceJar has no farm hint
+shot 04-ricejar-stand err=0 size=1280x720
+PASS shot 04-ricejar-stand is 1280x720
+RiceJar E panel=1 empty 15 stamina 12 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。'
+PASS AC-2.3 RiceJar E opens yard
+PASS AC-2.4 RiceJar E does not farm
+PASS AC-2.3 RiceJar E is not processing
+shot 05-ricejar-panel err=0 size=1280x720
+PASS shot 05-ricejar-panel is 1280x720
+PASS RiceJar Esc closes yard
+PickleJar pos=(88.0, 117.9589) zone=house nearest=-1 dist_marker=2.041 hint='按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 150 文）｜按 T 过夜'
+PASS AC-2.4 PickleJar zone is house
+PASS AC-2.3 PickleJar within 18
+PASS AC-2.4 PickleJar nearest_plot is -1
+PASS AC-2.4 PickleJar has no farm hint
+shot 04-picklejar-stand err=0 size=1280x720
+PASS shot 04-picklejar-stand is 1280x720
+PickleJar E panel=1 empty 15 stamina 12 msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。'
+PASS AC-2.3 PickleJar E opens yard
+PASS AC-2.4 PickleJar E does not farm
+PASS AC-2.3 PickleJar E is not processing
+shot 05-picklejar-panel err=0 size=1280x720
+PASS shot 05-picklejar-panel is 1280x720
+PASS PickleJar Esc closes yard
+plot near pos=(104.0, 168.0) nearest=0 dist=0.000 zone=plot hint='按 E 播种 白菜（3文，-1体力，3天熟｜肥力3）'
+PASS AC-2.5 standing on plot selects it
+PASS AC-2.5 near plot shows plant hint
+shot 06-plot-near err=0 size=1280x720
+PASS shot 06-plot-near is 1280x720
+plot E crop=2 stamina 12 -> 11 msg='播下白菜（-3文，-1体力）。'
+PASS AC-2.5 near plot E plants
+shot 07-plot-planted err=0 size=1280x720
+PASS shot 07-plot-planted is 1280x720
+plot 31.5 pos=(104.0, 136.5) nearest=0 dist=31.500 hint='按 E 浇水（-1体力，加速生长｜肥力3）'
+PASS AC-2.5 inside sample is < 32
+PASS AC-2.5 distance < 32 selects plot
+PASS AC-2.5 distance < 32 shows hint
+shot 08-plot-inside-31 err=0 size=1280x720
+PASS shot 08-plot-inside-31 is 1280x720
+plot 32.0 pos=(104.0, 136.0) nearest=-1 dist=32.000 zone= hint=''
+PASS AC-2.5 edge sample is >= 32
+PASS AC-2.5 distance >= 32 does not select plot
+PASS AC-2.5 distance >= 32 has no farm hint
+shot 09-plot-edge-32 err=0 size=1280x720
+PASS shot 09-plot-edge-32 is 1280x720
+spawn to plot1 dist=50.596 (legacy 76 would include this)
+PASS AC-2.7 spawn is inside old 76 and outside 32
+well pos=(136.0, 133.9589) zone=well nearest=-1 marker_dist=32.000 stand_dist=34.041 hint='按 E 挑井水浇透全田（-2体力）'
+PASS AC-2.6 well zone
+PASS AC-2.6 Well marker is 32.000 from nearest plot
+PASS AC-2.6 standing at well stays >= 32 from plots
+PASS AC-2.6 well nearest_plot is -1
+PASS AC-2.6 well hint is water field
+PASS AC-2.6 well has no plant hint
+shot 10-well err=0 size=1280x720
+PASS shot 10-well is 1280x720
+well E watered false -> true crop=2 stamina 11 -> 9 msg='从水井挑水，一口气浇透了 1 块田！（-2体力）'
+PASS AC-2.6 well E does not farm the plot
+PASS AC-2.6 well E waters the planted field
+PASS AC-2.6 well costs 2 stamina
+shot 11-well-e err=0 size=1280x720
+PASS shot 11-well-e is 1280x720
+upgrade origin zone= panel=0 msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。'
+PASS HouseUpgradeOrigin is not house zone
+PASS HouseUpgradeOrigin E does not open yard
+HouseDoor T zone=house day 1 -> 2 msg='第2天到了！体力已回满。'
+PASS HouseDoor overnight zone is house
+PASS HouseDoor T overnights
+shot 12-overnight-housedoor err=0 size=1280x720
+PASS shot 12-overnight-housedoor is 1280x720
+RiceJar T zone=house day 1 -> 2 msg='第2天到了！体力已回满。'
+PASS RiceJar overnight zone is house
+PASS RiceJar T overnights
+shot 12-overnight-ricejar err=0 size=1280x720
+PASS shot 12-overnight-ricejar is 1280x720
+PickleJar T zone=house day 1 -> 2 msg='第2天到了！体力已回满。'
+PASS PickleJar overnight zone is house
+PASS PickleJar T overnights
+shot 12-overnight-picklejar err=0 size=1280x720
+PASS shot 12-overnight-picklejar is 1280x720
+PLOT_INTERACT_RANGE=32.0 interact_range_config=76.0
+PASS plot range constant is 32
+PASS config interact_range stays 76 unused by plots
+failed=0
