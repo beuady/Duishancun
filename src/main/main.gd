@@ -1522,10 +1522,14 @@ func _draw_hud() -> void:
 	if _should_draw_opening_action():
 		_draw_opening_action()
 	if _active_panel == PanelMode.NONE:
-		var hint := _world.hint_text(_zone_at(_player_position()), _player_position(), _selected_crop)
+		var hint_zone := _zone_at(_player_position())
+		var hint := _world.hint_text(hint_zone, _player_position(), _selected_crop)
 		if hint != "":
+			var hint_color := HINT_TEXT
+			if _world.hint_is_stamina_refusal(hint_zone, _player_position(), _selected_crop):
+				hint_color = Color.YELLOW
 			_canvas.draw_string(_font, Vector2(340, height - HINT_BASELINE), hint,
-				HORIZONTAL_ALIGNMENT_LEFT, -1, HINT_FONT_SIZE, HINT_TEXT)
+				HORIZONTAL_ALIGNMENT_LEFT, -1, HINT_FONT_SIZE, hint_color)
 	if _message_left > 0.0 and _active_panel != PanelMode.GAME_OVER and _active_panel != PanelMode.ENDING:
 		_canvas.draw_string(_font, Vector2(340, height - MESSAGE_BASELINE), _message,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, MESSAGE_FONT_SIZE, Color.YELLOW)
@@ -1778,6 +1782,14 @@ func _draw_yard_panel() -> void:
 	var house_line := _world.yard_house_line()
 	_canvas.draw_string(_font, Vector2(220, 468), house_line,
 		HORIZONTAL_ALIGNMENT_LEFT, 840, 15, Color(0.95, 0.90, 0.65))
+
+	## Panel hint sits inside the frame, above the footer key row.
+	if not rows.is_empty():
+		_panel_cursor = clampi(_panel_cursor, 0, rows.size() - 1)
+		var process_hint := _world.yard_process_stamina_hint(String(rows[_panel_cursor]["kind"]))
+		if process_hint != "":
+			_canvas.draw_string(_font, Vector2(220, 492), process_hint,
+				HORIZONTAL_ALIGNMENT_LEFT, 840, 15, Color.YELLOW)
 
 	var footer := "W/S选菜  D/E拨进缸(%d)  F一键凑饭  A/X拨回  P腌菜(-%d体力,2换1)  U修房  Esc关" % [
 		_config.food_transfer_batch_size, _world.budget.cost_of(DayBudget.ACTION_PROCESS)]

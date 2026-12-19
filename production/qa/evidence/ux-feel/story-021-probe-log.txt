@@ -1,0 +1,39 @@
+map ready: true
+plant-short zone=plot stamina=0 hint=播种要 1 点体力，今天只剩 0 点。回家按 T 过夜。 refusal=true pos=(104.0, 168.0)
+shot 01-plant-short-stamina err=0 size=1280x720
+plant-after-e msg=播种要 1 点体力，今天只剩 0 点。回家按 T 过夜。 kept=true before={ "stamina": 0, "money": 50, "basket": 2, "plot0_crop": -1, "plot0_watered": false, "plot0_days": 0 } now={ "stamina": 0, "money": 50, "basket": 2, "plot0_crop": -1, "plot0_watered": false, "plot0_days": 0 }
+shot 02-plant-refused-after-e err=0 size=1280x720
+water-plot-short zone=plot stamina=0 hint=浇一块地要 1 点体力，今天只剩 0 点。回家按 T 过夜。 refusal=true pos=(104.0, 168.0)
+shot 03-water-plot-short-stamina err=0 size=1280x720
+water-after-e msg=浇一块地要 1 点体力，今天只剩 0 点。回家按 T 过夜。 kept=true before={ "stamina": 0, "money": 47, "basket": 2, "plot0_crop": 2, "plot0_watered": false, "plot0_days": 0 } now={ "stamina": 0, "money": 47, "basket": 2, "plot0_crop": 2, "plot0_watered": false, "plot0_days": 0 } watered=false
+shot 04-water-plot-refused-after-e err=0 size=1280x720
+well-short zone=well stamina=1 hint=挑井水浇全田要 2 点体力，今天只剩 1 点。回家按 T 过夜。 refusal=true pos=(136.0, 133.9589)
+shot 05-well-short-stamina err=0 size=1280x720
+well-after-e msg=挑井水浇全田要 2 点体力，今天只剩 1 点。回家按 T 过夜。 kept=true before={ "stamina": 1, "money": 47, "basket": 2, "plot0_crop": 2, "plot0_watered": false, "plot0_days": 0 } now={ "stamina": 1, "money": 47, "basket": 2, "plot0_crop": 2, "plot0_watered": false, "plot0_days": 0 } watered=false
+shot 06-well-refused-after-e err=0 size=1280x720
+well-no-thirsty zone=well stamina=0 hint=水井：地里暂时不需要浇水。 refusal=false pos=(136.0, 133.9589)
+shot 07-well-no-thirsty err=0 size=1280x720
+mountain arrived=true scene=res://src/world/maps/map_mountain.tscn
+forage-short zone=mountain stamina=2 hint=上堆山砍柴挖笋要 3 点体力，今天只剩 2 点。回家按 T 过夜。 refusal=true pos=(232.0, 232.0)
+shot 08-forage-short-stamina err=0 size=1280x720
+forage-after-e msg=上堆山砍柴挖笋要 3 点体力，今天只剩 2 点。回家按 T 过夜。 kept=true before={ "stamina": 2, "money": 50, "basket": 2, "plot0_crop": -1, "plot0_watered": false, "plot0_days": 0 } now={ "stamina": 2, "money": 50, "basket": 2, "plot0_crop": -1, "plot0_watered": false, "plot0_days": 0 }
+shot 09-forage-refused-after-e err=0 size=1280x720
+yard panel=1 cursor=1 rows=2 hint=加工腌菜要 2 点体力，今天只剩 1 点。回家按 T 过夜。 pos=(72.0, 117.9589)
+shot 10-pickle-short-stamina err=0 size=1280x720
+pickle-after-p msg=加工腌菜要 2 点体力，今天只剩 1 点。回家按 T 过夜。 kept=true before={ "stamina": 1, "money": 50, "basket": 2, "plot0_crop": -1, "plot0_watered": false, "plot0_days": 0 } now={ "stamina": 1, "money": 50, "basket": 2, "plot0_crop": -1, "plot0_watered": false, "plot0_days": 0 }
+shot 11-pickle-refused-after-p err=0 size=1280x720
+plant-exact zone=plot stamina=1 hint=按 E 播种 白菜（3文，-1体力，3天熟｜肥力3） refusal=false pos=(104.0, 168.0)
+shot 12-plant-exact-stamina err=0 size=1280x720
+water-exact zone=plot stamina=1 hint=按 E 浇水（-1体力，加速生长｜肥力3） refusal=false pos=(104.0, 168.0)
+shot 13-water-plot-exact-stamina err=0 size=1280x720
+well-exact zone=well stamina=2 hint=按 E 挑井水浇透全田（-2体力） refusal=false pos=(136.0, 133.9589)
+shot 14-well-exact-stamina err=0 size=1280x720
+mountain arrived=true scene=res://src/world/maps/map_mountain.tscn
+forage-exact zone=mountain stamina=3 hint=按 E 上堆山采山货（-3体力，进背篓，可卖或拨进米缸） refusal=false pos=(232.0, 232.0)
+shot 15-forage-exact-stamina err=0 size=1280x720
+pickle-exact panel=1 hint= footer-cost=2 pos=(72.0, 117.9589)
+shot 16-pickle-exact-stamina err=0 size=1280x720
+harvest-zero-stamina zone=plot stamina=0 hint=按 E 收获 白菜（肥力→3，可得2份，进背篓） refusal=false pos=(104.0, 168.0)
+shot 17-harvest-hint-unchanged err=0 size=1280x720
+house-door zone=house stamina=0 hint=按 E 拨菜进出米缸 / 腌菜 / 修院（需 200 文，差 153 文）｜按 T 过夜 refusal=false pos=(104.0, 104.0)
+shot 18-house-hint-unchanged err=0 size=1280x720
