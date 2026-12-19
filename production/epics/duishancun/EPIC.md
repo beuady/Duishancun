@@ -34,7 +34,7 @@ brief 的 6 条 Features：
 | Order | System | Story | Layer | Type | Status | ADR |
 |-------|--------|-------|-------|------|--------|-----|
 | 1 | 1 作物与物品数据表 | 无独立 story（数据在 `data/config.json`） | Foundation | — | — | N/A |
-| 2 | 2 世界地图与场景切换 | 007 农田家园 / 008 菜市场 / 009 山上 | Foundation | Visual/Feel | In Progress | N/A |
+| 2 | 2 世界地图与场景切换 | 007 农田家园 / 008 菜市场 / 009 山上 | Foundation | Visual/Feel | Complete | N/A |
 | 3 | 3 日程与天气 | 无独立 story（并入 001 的过夜与天气结算、004 的赶集日） | Foundation | — | — | N/A |
 | 4 | 5 体力与过夜结算 | 001 一天有预算：体力 12 与只在家过夜 | Core | Logic | Complete | N/A |
 | 5 | 7 背篓与库存变质 | 003 库存会变：背篓上限与速生菜变蔫 | Core | Logic | Complete | N/A |
