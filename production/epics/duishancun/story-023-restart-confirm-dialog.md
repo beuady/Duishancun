@@ -1,7 +1,7 @@
 # Story 023: 按 R 先出确认弹窗，Enter 重开，Esc 取消
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Core
 > **Type**: UI
 > **Estimate**: M
@@ -78,7 +78,16 @@
 ## Files
 
 - `src/main/main.gd`
-- `production/qa/evidence/ux-feel/`
+- `production/qa/evidence/ux-feel/023-evidence.md`
+- `production/qa/evidence/ux-feel/023-probe-log.txt`
+- `production/qa/evidence/ux-feel/023-01-walk-r-confirm.png`
+- `production/qa/evidence/ux-feel/023-02-walk-esc-cancel.png`
+- `production/qa/evidence/ux-feel/023-03-enter-reset-spawn.png`
+- `production/qa/evidence/ux-feel/023-04-transition-r-confirm.png`
+- `production/qa/evidence/ux-feel/023-05-gameover-r-confirm.png`
+- `production/qa/evidence/ux-feel/023-06-gameover-esc.png`
+- `production/qa/evidence/ux-feel/023-08-ending-r-confirm.png`
+- `production/qa/evidence/ux-feel/023-09-ending-esc.png`
 
 （`qa.level: minimal` — 不写测试文件）
 
@@ -99,7 +108,7 @@
 - 至少覆盖：自由行走按 `R` 后的确认弹窗（能读出 `Enter` 与 `Esc`）；`Enter` 后第 1 天家园 `Spawn`；`Esc` 后本局不变；切图中按 `R` 先确认；失败画面 `R` / `Esc` / `Enter`；结局画面同样三步。
 - 跑游戏：`godot-nofocus --path . --windowed --resolution 1280x720`。不要改 `/Applications/Godot.app`。
 
-**Status**: [ ] Not yet created
+**Status**: [x] Captured — `production/qa/evidence/ux-feel/`（实机 1280×720；`023-evidence.md`、`023-probe-log.txt`、`023-01` 至 `023-06`、`023-08`、`023-09`）。本轮不跑 `/story-done`。
 
 ---
 

@@ -12,7 +12,9 @@ enum PanelMode { NONE, YARD, MARKET, TRANSITIONING, GAME_OVER, ENDING }
 
 const WILD_GOODS_ITEM_ID := -1
 const MESSAGE_SECONDS := 3.5
-const CONTROLS_HINT := "WASD移动  E/空格互动(院内拨米缸/集市挑菜卖)  [ ]或滚轮/数字键选种  T回家过夜  R重开"
+const CONTROLS_HINT := "WASD移动  E/空格互动(院内拨米缸/集市挑菜卖)  [ ]或滚轮/数字键选种  T回家过夜  R先确认"
+## Restart confirm. Enter restarts; Esc cancels. Both keys stay on the dialog.
+const RESTART_CONFIRM_LINE := "要重开本局吗？Enter 确认，Esc 取消。"
 ## Opening action line. Drawn beside the west field, never in hint_text or the bottom bar.
 const OPENING_ACTION_LINE := "WASD 走到褐色的地里，按 E 播种。"
 const OPENING_ACTION_FONT := 15
@@ -158,6 +160,9 @@ var _message := ""
 var _message_left := 0.0
 
 var _active_panel := PanelMode.NONE
+## True while the restart confirm dialog is open. Remembers the mode underneath.
+var _confirm_restart := false
+var _confirm_return_mode := PanelMode.NONE
 var _panel_cursor := 0
 var _market_sell_count := 1
 ## -1 decrease, +1 increase, 0 idle. Driven by hold timing, never by event.echo.
@@ -222,6 +227,8 @@ func _reset() -> void:
 	_world.reset()
 	_selected_crop = _default_crop_index()
 	_active_panel = PanelMode.NONE
+	_confirm_restart = false
+	_confirm_return_mode = PanelMode.NONE
 	_panel_cursor = 0
 	_market_sell_count = 1
 	_clear_market_qty_hold()
@@ -281,7 +288,7 @@ func _process(delta: float) -> void:
 
 
 func can_walk() -> bool:
-	return _active_panel == PanelMode.NONE
+	return _active_panel == PanelMode.NONE and not _confirm_restart
 
 
 func walk_speed() -> float:
@@ -296,6 +303,8 @@ func begin_transition() -> void:
 	if _active_panel == PanelMode.GAME_OVER or _active_panel == PanelMode.ENDING:
 		return
 	_active_panel = PanelMode.TRANSITIONING
+	if _confirm_restart and _confirm_return_mode != PanelMode.GAME_OVER and _confirm_return_mode != PanelMode.ENDING:
+		_confirm_return_mode = PanelMode.TRANSITIONING
 	if not _keep_message_on_transition:
 		_clear_yellow_message()
 
@@ -303,10 +312,14 @@ func begin_transition() -> void:
 func end_transition() -> void:
 	if _active_panel == PanelMode.TRANSITIONING:
 		_active_panel = PanelMode.NONE
+	if _confirm_restart and _confirm_return_mode == PanelMode.TRANSITIONING:
+		_confirm_return_mode = PanelMode.NONE
 	if not _keep_message_on_transition:
 		_clear_yellow_message()
 	_keep_message_on_transition = false
 	_sync_outcome_mode()
+	if _confirm_restart and (_active_panel == PanelMode.GAME_OVER or _active_panel == PanelMode.ENDING):
+		_confirm_return_mode = _active_panel
 	if _router.current_scene_path() == MapRouterScript.SCENE_FARM:
 		_router._apply_house_look(_router.current_map())
 
@@ -337,10 +350,39 @@ func _sync_outcome_mode() -> void:
 		_active_panel = PanelMode.GAME_OVER
 	elif _world.ending_shown:
 		_active_panel = PanelMode.ENDING
+	if _confirm_restart and (_active_panel == PanelMode.GAME_OVER or _active_panel == PanelMode.ENDING):
+		_confirm_return_mode = _active_panel
+
+
+## Opens the restart confirm. Day, stamina, maps and panels stay as they are.
+func _open_restart_confirm() -> void:
+	if _confirm_restart:
+		return
+	_confirm_return_mode = _active_panel
+	_confirm_restart = true
+	_stop_market_qty_hold()
+
+
+## Esc closes confirm and restores the mode from before R.
+func _cancel_restart_confirm() -> void:
+	if not _confirm_restart:
+		return
+	_confirm_restart = false
+	if _active_panel == PanelMode.TRANSITIONING:
+		_confirm_return_mode = PanelMode.NONE
+		return
+	if _confirm_return_mode == PanelMode.TRANSITIONING:
+		_active_panel = PanelMode.NONE
+		_sync_outcome_mode()
+	else:
+		_active_panel = _confirm_return_mode
+	_confirm_return_mode = PanelMode.NONE
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
+		if _confirm_restart:
+			return
 		if _active_panel == PanelMode.NONE:
 			if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 				_cycle_crop(-1)
@@ -360,7 +402,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.echo:
 			return
 		if event.keycode == KEY_R and event.pressed:
-			_reset()
+			_open_restart_confirm()
+			return
+		if _confirm_restart:
+			if not event.pressed:
+				_end_market_qty_hold(event.keycode)
+				return
+			if event.keycode == KEY_ENTER:
+				_reset()
+			elif event.keycode == KEY_ESCAPE:
+				_cancel_restart_confirm()
 			return
 		if _active_panel == PanelMode.GAME_OVER or _active_panel == PanelMode.ENDING or _active_panel == PanelMode.TRANSITIONING:
 			if not event.pressed:
@@ -622,6 +673,7 @@ func _market_qty_dir_for(keycode: Key) -> int:
 func _market_qty_input_allowed() -> bool:
 	return (
 		_active_panel == PanelMode.MARKET
+		and not _confirm_restart
 		and _world != null
 		and not _world.is_game_over
 		and not _world.ending_shown
@@ -817,6 +869,8 @@ func draw_overlay(canvas: CanvasItem) -> void:
 		_draw_game_over_panel()
 	elif _active_panel == PanelMode.ENDING:
 		_draw_ending_panel()
+	if _confirm_restart:
+		_draw_restart_confirm()
 	_draw_brick_goal()
 
 
@@ -1521,7 +1575,7 @@ func _draw_hud() -> void:
 
 	if _should_draw_opening_action():
 		_draw_opening_action()
-	if _active_panel == PanelMode.NONE:
+	if _active_panel == PanelMode.NONE and not _confirm_restart:
 		var hint_zone := _zone_at(_player_position())
 		var hint := _world.hint_text(hint_zone, _player_position(), _selected_crop)
 		if hint != "":
@@ -1569,6 +1623,8 @@ func _hide_opening_daily_report() -> bool:
 
 func _should_draw_opening_action() -> bool:
 	if not _show_opening_action or _opening_first_plant_done:
+		return false
+	if _confirm_restart:
 		return false
 	if _active_panel != PanelMode.NONE:
 		return false
@@ -1920,8 +1976,17 @@ func _draw_game_over_panel() -> void:
 		_canvas.draw_string(_font, Vector2(290, line_y), "• " + _world.milestones[index],
 			HORIZONTAL_ALIGNMENT_LEFT, 700, 16, Color.WHITE)
 		line_y += 32
-	_canvas.draw_string(_font, Vector2(250, 460), "按 R 重开新局",
+	_canvas.draw_string(_font, Vector2(250, 460), "按 R 先确认。Enter 重开本局，Esc 取消。",
 		HORIZONTAL_ALIGNMENT_CENTER, 780, 18, Color(1.0, 0.92, 0.60))
+
+
+## Confirm sits above fail, ending, yard, market and the walk HUD.
+func _draw_restart_confirm() -> void:
+	var panel_rect := Rect2(280, 250, 720, 180)
+	_canvas.draw_rect(panel_rect, Color(0.08, 0.07, 0.05, 0.94))
+	_canvas.draw_rect(panel_rect, Color(0.95, 0.82, 0.42), false, 3.0)
+	_canvas.draw_string(_font, Vector2(280, 330), RESTART_CONFIRM_LINE,
+		HORIZONTAL_ALIGNMENT_CENTER, 720, 22, Color(1.0, 0.96, 0.82))
 
 
 func _draw_ending_panel() -> void:
@@ -1935,5 +2000,5 @@ func _draw_ending_panel() -> void:
 		_canvas.draw_string(_font, Vector2(290, line_y), "• " + _world.milestones[index],
 			HORIZONTAL_ALIGNMENT_LEFT, 700, 17, Color.WHITE)
 		line_y += 34
-	_canvas.draw_string(_font, Vector2(250, 460), "按 R 重开",
+	_canvas.draw_string(_font, Vector2(250, 460), "按 R 先确认。Enter 重开本局，Esc 取消。",
 		HORIZONTAL_ALIGNMENT_CENTER, 780, 16, Color(0.85, 0.95, 0.80))
