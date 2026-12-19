@@ -189,6 +189,7 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	assert(config.basket_capacity > 0, "GameConfig: basket.capacity must be > 0")
 	assert(config.wilt_shelf_nights > 0, "GameConfig: basket.wilt_shelf_nights must be > 0")
 
+	assert(data.has("house"), "GameConfig: data/config.json is missing house")
 	var house_data: Dictionary = data["house"]
 	config.house_stage2_cost = int(house_data["stage2_cost"])
 	config.house_stage2_family = int(house_data["stage2_family"])
@@ -196,6 +197,10 @@ static func _from_dictionary(data: Dictionary) -> GameConfig:
 	config.house_stage3_cost = int(house_data["stage3_cost"])
 	config.house_stage3_family = int(house_data["stage3_family"])
 	config.house_stage3_welfare_gain = float(house_data["stage3_welfare_gain"])
+	assert(config.house_stage2_cost > 0 and config.house_stage3_cost > 0,
+		"GameConfig: house upgrade costs must be > 0")
+	assert(config.house_stage2_family > 0 and config.house_stage3_family > 0,
+		"GameConfig: house family sizes must be > 0")
 
 	var food_data: Dictionary = data["food"]
 	config.food_portions_per_person = int(food_data["portions_per_person"])

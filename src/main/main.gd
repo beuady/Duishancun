@@ -449,13 +449,14 @@ func draw_plots(canvas: CanvasItem) -> void:
 		_draw_plot(index)
 		if index == near:
 			_canvas.draw_rect(_world.plot_rect(index).grow(1.0), Color.YELLOW, false, 1.0)
-	var stage_label := "老瓦房"
+	var stage_label := Homestead.stage_name(_world.house_stage)
+	var stage_color := Color(1.0, 0.95, 0.80)
 	match _world.house_stage:
-		2:
-			stage_label = "修缮瓦房"
-		3:
-			stage_label = "红砖楼"
-	_canvas.draw_string(_font, Vector2(52, 28), stage_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1.0, 0.95, 0.8))
+		Homestead.STAGE_YARD:
+			stage_color = Color(0.85, 1.0, 0.78)
+		Homestead.STAGE_BRICK:
+			stage_color = Color(1.0, 0.82, 0.55)
+	_canvas.draw_string(_font, Vector2(52, 28), stage_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, stage_color)
 	_canvas = saved
 
 
@@ -562,7 +563,7 @@ func _draw_hud() -> void:
 		if hint != "":
 			_canvas.draw_string(_font, Vector2(340, height - HINT_BASELINE), hint,
 				HORIZONTAL_ALIGNMENT_LEFT, -1, HINT_FONT_SIZE, HINT_TEXT)
-	if _message_left > 0.0:
+	if _message_left > 0.0 and _active_panel != PanelMode.GAME_OVER and _active_panel != PanelMode.ENDING:
 		_canvas.draw_string(_font, Vector2(340, height - MESSAGE_BASELINE), _message,
 			HORIZONTAL_ALIGNMENT_LEFT, -1, MESSAGE_FONT_SIZE, Color.YELLOW)
 
@@ -625,14 +626,7 @@ func _draw_yard_panel() -> void:
 				HORIZONTAL_ALIGNMENT_LEFT, 830, 16, line_color)
 			row_y += 30.0
 
-	var house_line := ""
-	match _world.house_stage:
-		1:
-			house_line = "按 U：修院+大娃成婚（需 %d 文，当前 %d 文）" % [_config.house_stage2_cost, _world.money]
-		2:
-			house_line = "按 U：盖两层红砖楼+二娃成婚（需 %d 文，当前 %d 文）" % [_config.house_stage3_cost, _world.money]
-		_:
-			house_line = "两层红砖楼已建成（按 T 过夜）"
+	var house_line := _world.yard_house_line()
 	_canvas.draw_string(_font, Vector2(220, 468), house_line,
 		HORIZONTAL_ALIGNMENT_LEFT, 840, 15, Color(0.95, 0.90, 0.65))
 
@@ -753,8 +747,9 @@ func _draw_ending_panel() -> void:
 	_canvas.draw_string(_font, Vector2(250, 215), "安居乐业 · 堆山村人生账本",
 		HORIZONTAL_ALIGNMENT_CENTER, 780, 26, Color.GOLD)
 	var line_y := 260
-	for milestone in _world.milestones:
-		_canvas.draw_string(_font, Vector2(290, line_y), "• " + milestone,
+	var start_index := maxi(0, _world.milestones.size() - 5)
+	for index in range(start_index, _world.milestones.size()):
+		_canvas.draw_string(_font, Vector2(290, line_y), "• " + _world.milestones[index],
 			HORIZONTAL_ALIGNMENT_LEFT, 700, 17, Color.WHITE)
 		line_y += 34
 	_canvas.draw_string(_font, Vector2(250, 460), "按 R 重开",
