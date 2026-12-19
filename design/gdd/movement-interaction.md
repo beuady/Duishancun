@@ -2,7 +2,7 @@
 
 > **Status**: Approved
 > **Author**: user + agents
-> **Last Updated**: 2026-12-17
+> **Last Updated**: 2026-12-19
 > **Last Verified**: 2026-12-17
 > **Implements Pillar**: 键位极简直观（WASD 走、E 一次互动、T 回家过夜），绝不让玩家因为操作繁琐感到「烦」（`design/game-brief.md` Controls & Kill condition；无 `game-pillars.md`）
 
@@ -34,9 +34,9 @@
    - 在 `NONE` 状态下按下 `E` 或 `Space`，按固定区域优先级分发（防止多区域重叠时行为飘忽）：
      1. **大平镇菜市场（`market_zone` / `SellPoint`）** → 打开 `MARKET` 面板（仅展示背篓可售物品）。
      2. **堆山（`mountain_zone` / 任一采集点）** → 执行同一次 `forage()`（`-3` 体力 → `+1` 山货进背篓）。`Forage_Bamboo_01/02` 与 `Forage_DryWood_01/02` 不分开计数，也不是每点每天各采一次。
-     3. **自家院内（`house_zone` / `RiceJar` / `HouseDoor`）** → 打开 `YARD` 面板（米缸拨菜、修房 `U`、加工 `P`）。腌菜缸不是按 `E` 的加工入口。
-     4. **村口水井（`well_zone`）** → 执行 `water_field()`（`-2` 体力浇透全田）。合拢像素底图后仍保留，不改成纯装饰。
-     5. **最近农田地块（距地块中心 `< interact_range`，默认 `76.0 px`）** → 空田播种、成熟收获、未浇水则单块浇水、已浇水提示等待成熟。
+     3. **自家院内（走近 `HouseDoor` / `RiceJar` / `PickleJar`，距该点 `≤ 18.0 px`）** → 打开 `YARD` 面板（米缸拨菜、修房 `U`、加工 `P`）。`Spawn` 不计入院内。腌菜缸不是按 `E` 的加工入口。
+     4. **村口水井（`well_zone`）** → 执行 `water_field()`（`-2` 体力浇透全田）。合拢像素底图后仍保留，不改成纯装饰。`Well` 离最近田心正好 `32.000 px`，地块判定是 `< 32.0`，故水井处不走地块农活。
+     5. **最近农田地块（距地块中心 `< 32.0 px`）** → 空田播种、成熟收获、未浇水则单块浇水、已浇水提示等待成熟。提示、黄色高亮与按 `E` 农活共用这一半径；地块判定不再读 `interact_range`（旧默认 `76.0 px`）。
      6. **其余位置** → 返回提示「走近农田、堆山、水井、我家或大平镇菜市场再按 E。」
 4. **模态面板键位契约（对齐 `src/main/main.gd` 现行实现）**：
    - **`YARD`（自家院内面板）**：
@@ -105,7 +105,7 @@
 ## Visual/Audio Requirements
 
 - 像素底图角色（`player.gd`）按主移动轴（`|x| > |y|`）切换四方向行走帧（3 帧循环，8 fps），静止时停在中间帧（列 1）。
-- 最近可交互地块以黄色边框（3 px）高亮，让玩家按 `E` 前一眼确认目标地块。
+- 仅当角色距某田块中心 `< 32.0 px` 时，该地块以黄色边框（3 px）高亮，让玩家按 `E` 前一眼确认目标地块；超出该半径不高亮。
 
 ## Game Feel
 
@@ -129,10 +129,14 @@
 - **GIVEN** 角色处于 `NONE` 状态且未结束本局，**WHEN** 玩家同时按住 `W` 和 `D` 移动 1 秒，**THEN** 角色沿东北方向移动的距离约等于 `player.speed × 1s`（不超过直线速度），且不超出地图边界或穿过障碍。
 - **GIVEN** 角色处于 `NONE` 状态，**WHEN** 依次按下 `]`、`[`、数字键 `1`、`0`、`-`，**THEN** 当前选中作物分别正确循环切换或跳转到红苔菜（0）、大蒜（9）、南瓜（10）。
 - **GIVEN** 角色站在自家院内，**WHEN** 按下 `E`，**THEN** 打开 `YARD` 面板，此后按 `WASD` 不再移动角色，而是操作光标与拨菜；按 `Esc` 或 `Q` 返回 `NONE` 状态恢复移动。
+- **GIVEN** 角色站在开局点 `Spawn (7,7)`，**WHEN** 查看提示并按下 `E`，**THEN** 不出现播种/浇水/收获提示、地块不高亮，且不播种、不打开 `YARD` 面板。
+- **GIVEN** 角色走近 `HouseDoor` 或 `RiceJar`（距该点 `≤ 18.0 px`），**WHEN** 按下 `E`，**THEN** 仍打开 `YARD` 面板。
+- **GIVEN** 角色距某田块中心 `< 32.0 px`，**WHEN** 查看提示、高亮并按下 `E`，**THEN** 该块提示、黄色高亮与播种/浇水/收获同时生效；距中心 `≥ 32.0 px` 时三者同时不生效。
+- **GIVEN** 角色站在 `Well (8,8)`，**WHEN** 按下 `E`，**THEN** 浇全田，且不出现单块地提示、不误触地块农活。
 - **GIVEN** 角色站在大平镇菜市场且背篓有 3 份白菜，**WHEN** 按 `E` 打开 `MARKET` 面板，按 `D` 一次将份数调为 `2` 再按 `E`，**THEN** 精确卖出 `2` 份白菜，背篓剩余 `1` 份，面板拟卖份数自动钳位为 `1`。
 - **GIVEN** `is_game_over == true`，**WHEN** 玩家按 `W`、`E`、`T`，**THEN** 全部被忽略无状态变化；**WHEN** 按 `R`，**THEN** 立即重置为第 1 天且恢复正常移动与互动。
 - **GIVEN** 角色站在田块与院子交界区域，**WHEN** 查看 `hint_text` 并按下 `E`，**THEN** 实际执行的动作与 `hint_text` 描述完全一致，且遵守 `market > mountain > house > well > nearest_plot` 优先级。
 
 ## Open Questions
 
-无未决问题。2026-12-17 已确认：修房永久用 `U`；加工只在院内面板按 `P`；`hint_text` 与 `interact` 都按 `market > mountain > house > well > nearest_plot`。水井保留浇全田，山上四个采集点共用一次 `forage`。
+无未决问题。2026-12-17 已确认：修房永久用 `U`；加工只在院内面板按 `P`；`hint_text` 与 `interact` 都按 `market > mountain > house > well > nearest_plot`。水井保留浇全田，山上四个采集点共用一次 `forage`。2026-12-19 已确认：地块提示、高亮与按 `E` 农活共用近身半径 `32.0 px`，不再读 `interact_range` 76；院内面板仍只在走近 `HouseDoor` / `RiceJar` / `PickleJar` 时打开，半径保持 `18.0 px`。
