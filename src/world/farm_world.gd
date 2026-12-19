@@ -156,10 +156,16 @@ func plot_rect(index: int) -> Rect2:
 	return Rect2(plot_centers[index] - size * 0.5, size)
 
 
-## The plot closest to `position` within interaction range, or -1 when none is.
+## Plot hint, yellow highlight and E farm work share this radius (world px).
+## Distance to the plot center must be strictly less than this value.
+## Plot checks no longer read `config.interact_range` (legacy 76.0).
+const PLOT_INTERACT_RANGE := 32.0
+
+
+## The plot closest to `position` within [constant PLOT_INTERACT_RANGE], or -1.
 func nearest_plot_index(position: Vector2) -> int:
 	var best := -1
-	var best_distance := config.interact_range
+	var best_distance := PLOT_INTERACT_RANGE
 	for index in range(plots.size()):
 		if index >= plot_centers.size():
 			break
@@ -233,13 +239,13 @@ func interact(zone: String, position: Vector2, crop_index: int) -> String:
 	return _plot_action(plot_index, crop_index)
 
 
-## Ends the day, but only inside 自家院内. Pressed anywhere else it explains why
-## and changes nothing: no day advance, no stamina refill.
+## Ends the day only when Main reports the player is near HouseDoor, RiceJar
+## or PickleJar. Spawn and anywhere else refuse: no day advance, no refill.
 func try_end_day(in_yard: bool) -> String:
 	if is_ended():
 		return _locked_message()
 	if not in_yard:
-		return "只有回到自家院内才能按 T 过夜；田间、堆山、集市都过不了夜。"
+		return "只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。"
 	var spoiled := _advance_day()
 	if is_game_over:
 		return "安居归零，一家挨饿散伙！本局结束，按 R 重开。"

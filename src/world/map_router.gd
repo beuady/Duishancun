@@ -44,7 +44,8 @@ const PORTALS := {
 	],
 }
 
-const HOUSE_MARKERS: Array[String] = ["HouseDoor", "RiceJar", "PickleJar", "HouseUpgradeOrigin"]
+## Yard panel (E) and overnight (T) only. Spawn and HouseUpgradeOrigin stay out.
+const HOUSE_MARKERS: Array[String] = ["HouseDoor", "RiceJar", "PickleJar"]
 const FORAGE_MARKERS: Array[String] = [
 	"Forage_Bamboo_01", "Forage_Bamboo_02", "Forage_DryWood_01", "Forage_DryWood_02",
 ]
