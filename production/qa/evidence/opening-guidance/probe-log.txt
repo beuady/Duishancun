@@ -1,0 +1,15 @@
+shot 01-spawn err=0 size=1280x720
+S0 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 panel=0 opening=true hint='' msg='' min_plot=50.596
+shot 02-spawn-e err=0 size=1280x720
+S1 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 panel=0 opening=true hint='' msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。' min_plot=50.596
+shot 03-spawn-t err=0 size=1280x720
+S2 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 panel=0 opening=true hint='' msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。' min_plot=50.596
+walk from (120.0, 120.0) to (120.0, 126.6667) dist_moved=6.667 min_plot=44.322 nearest=-1
+shot 04-wasd-before-plot err=0 size=1280x720
+S3 pos=(120.0, 126.6667) day=1 stamina=12/12 jar=4 need=4 panel=0 opening=true hint='' msg='' min_plot=44.322
+shot 08-after-r err=0 size=1280x720
+S7 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 panel=0 opening=true hint='' msg='' min_plot=50.596
+shot 09-after-r-spawn-e err=0 size=1280x720
+S8 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 panel=0 opening=true hint='' msg='走近农田、堆山、水井、我家或大平镇菜市场再按 E。' min_plot=50.596
+shot 10-after-r-spawn-t err=0 size=1280x720
+S9 pos=(120.0, 120.0) day=1 stamina=12/12 jar=4 need=4 panel=0 opening=true hint='' msg='只有走近屋门、米缸或腌菜缸才能按 T 过夜；田间、堆山、集市都过不了夜。' min_plot=50.596

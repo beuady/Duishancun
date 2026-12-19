@@ -1,7 +1,7 @@
 # Story 014: 开局收字与一条行动句
 
 > **Epic**: 堆山村
-> **Status**: Ready
+> **Status**: In Progress
 > **Layer**: Presentation
 > **Type**: UI
 > **Estimate**: M
@@ -69,11 +69,8 @@
 
 ## Files
 
-*计划改动；`/dev-story` 换成实际列表。`qa.level: minimal` 不写测试文件。*
-
-- `src/main/main.gd`
-- `src/world/player.gd`
-- 可选：`src/main/opening_guidance.gd`
+src/main/main.gd
+src/world/player.gd
 
 ---
 

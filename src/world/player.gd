@@ -67,8 +67,6 @@ func _physics_process(delta: float) -> void:
 				direction.x += 1.0
 		if direction != Vector2.ZERO:
 			direction = direction.normalized()
-			if _main != null and _main.has_method("dismiss_opening_hints"):
-				_main.dismiss_opening_hints()
 	var speed := 80.0
 	if _main != null:
 		speed = _main.walk_speed()

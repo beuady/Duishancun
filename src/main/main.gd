@@ -13,6 +13,22 @@ enum PanelMode { NONE, YARD, MARKET, TRANSITIONING, GAME_OVER, ENDING }
 const WILD_GOODS_ITEM_ID := -1
 const MESSAGE_SECONDS := 3.5
 const CONTROLS_HINT := "WASD移动  E/空格互动(院内拨米缸/集市挑菜卖)  [ ]或滚轮/数字键选种  T回家过夜  R重开"
+## Opening action line. Drawn beside the west field, never in hint_text or the bottom bar.
+const OPENING_ACTION_LINE := "WASD 走到褐色的地里，按 E 播种。"
+const OPENING_ACTION_FONT := 15
+const OPENING_ACTION_LEFT := 540.0
+const OPENING_ACTION_RIGHT_MAX := 1264.0
+const OPENING_ACTION_GAP := 8.0
+const OPENING_ACTION_PAD_X := 8.0
+const OPENING_ACTION_PAD_Y := 4.0
+const OPENING_ACTION_COLOR := Color("#fff6d8")
+const OPENING_ACTION_BORDER := Color("#f0c14a")
+const TOP_HUD_HEIGHT := 54.0
+## West-field north row is FieldWest Plot00–Plot02.
+const WEST_NORTH_PLOT_INDICES: Array[int] = [0, 1, 2]
+## South plantable row: west Plot06–Plot08 and east Plot04–Plot05.
+const SOUTH_PLOT_INDICES: Array[int] = [6, 7, 8, 13, 14]
+const PLANTABLE_CELL := 16.0
 # Baselines for the prompt and the message, measured up from the bottom edge.
 # The 26 px gap between them clears both font sizes; the pair sits below the
 # field's last-row labels and above the road label.
@@ -75,8 +91,8 @@ var _message_left := 0.0
 var _active_panel := PanelMode.NONE
 var _panel_cursor := 0
 var _market_sell_count := 1
-var _show_opening_hints := false
-## Reset reloads the farm through MapRouter; keep the opening yellow line.
+var _show_opening_action := false
+## Reset reloads the farm through MapRouter; keep a live short message if one is up.
 var _keep_message_on_transition := false
 
 
@@ -123,15 +139,16 @@ func _reset() -> void:
 	_active_panel = PanelMode.NONE
 	_panel_cursor = 0
 	_market_sell_count = 1
-	_show_opening_hints = true
-	_keep_message_on_transition = true
-	_show_message("WASD移动 | E互动(院内拨米缸/集市挑菜) | [ ]选种 | T回家过夜 | R重开")
+	_show_opening_action = true
+	_keep_message_on_transition = false
+	_clear_yellow_message()
 	if _router != null:
 		_router.force_farm()
 
 
+## Ends the opening action line. Walk, seed change, Spawn E and Spawn T do not call this.
 func dismiss_opening_hints() -> void:
-	_show_opening_hints = false
+	_show_opening_action = false
 
 
 ## New game and R both start on 白菜, which does not wilt. Days, seed price,
@@ -236,7 +253,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_E, KEY_SPACE:
 				_trigger_interact()
 			KEY_T:
-				dismiss_opening_hints()
 				_show_message(_world.try_end_day(_zone_at(_player_position()) == "house"))
 				_sync_outcome_mode()
 			KEY_BRACKETLEFT:
@@ -257,7 +273,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _trigger_interact() -> void:
-	dismiss_opening_hints()
 	var position := _player_position()
 	var zone := _zone_at(position)
 	if zone == "house":
@@ -767,8 +782,9 @@ func _draw_hud() -> void:
 		_world.day, weather, market, _world.budget.stamina(), _world.budget.maximum(),
 		_world.family, _world.money, int(_world.welfare), crop.display_name, crop.seed_cost]
 	_canvas.draw_string(_font, Vector2(14, 24), top, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color.WHITE)
-	_canvas.draw_string(_font, Vector2(14, 46), _world.daily_report,
-		HORIZONTAL_ALIGNMENT_LEFT, width - 28, 13, REPORT_TEXT)
+	if not _hide_opening_daily_report():
+		_canvas.draw_string(_font, Vector2(14, 46), _world.daily_report,
+			HORIZONTAL_ALIGNMENT_LEFT, width - 28, 13, REPORT_TEXT)
 
 	_canvas.draw_rect(Rect2(0, height - BOTTOM_HUD_HEIGHT, width, BOTTOM_HUD_HEIGHT), HUD_BACKDROP)
 	var basket_text := "背篓（%d/%d，可卖/可拨）：%s" % [
@@ -786,12 +802,13 @@ func _draw_hud() -> void:
 	else:
 		_draw_jar_short_bar(width, height, jar_food, need)
 
-	_canvas.draw_string(_font, Vector2(14, height - 16), CONTROLS_HINT,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, CONTROLS_TEXT)
+	if not _show_opening_action:
+		_canvas.draw_string(_font, Vector2(14, height - 16), CONTROLS_HINT,
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 13, CONTROLS_TEXT)
 
+	if _should_draw_opening_action():
+		_draw_opening_action()
 	if _active_panel == PanelMode.NONE:
-		if _show_opening_hints:
-			_draw_opening_hints()
 		var hint := _world.hint_text(_zone_at(_player_position()), _player_position(), _selected_crop)
 		if hint != "":
 			_canvas.draw_string(_font, Vector2(340, height - HINT_BASELINE), hint,
@@ -828,26 +845,128 @@ func _draw_jar_short_bar(width: float, height: float, jar_food: int, need: int) 
 		HORIZONTAL_ALIGNMENT_LEFT, max_width, 15, JAR_WARN_TEXT)
 
 
-func _opening_purpose_lines() -> PackedStringArray:
-	return PackedStringArray([
-		"今晚 %d 口人要留够 %d 份晚饭" % [_world.family, _world.dinner_need()],
-		"攒钱把老瓦房盖成红砖楼",
-		"走到褐色的地里，按 E 播种",
-	])
+## Day-1 opening briefing stays off the top bar; overnight settlement still draws.
+func _hide_opening_daily_report() -> bool:
+	return _show_opening_action and _world.daily_report.contains("开局：")
 
 
-func _draw_opening_hints() -> void:
-	var lines := _opening_purpose_lines()
-	var font_size := 15
-	var text_width := 0.0
-	for line in lines:
-		text_width = maxf(text_width, _font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
-	var box := Rect2(14, 64, text_width + 24.0, 86)
+func _should_draw_opening_action() -> bool:
+	if not _show_opening_action:
+		return false
+	if _active_panel != PanelMode.NONE:
+		return false
+	if _world.is_game_over or _world.ending_shown:
+		return false
+	if _router == null or _router.current_scene_path() != MapRouterScript.SCENE_FARM:
+		return false
+	return _world.plot_centers.size() == _world.plot_count()
+
+
+func _world_to_screen(world: Vector2) -> Vector2:
+	return get_viewport().get_canvas_transform() * world
+
+
+## 16×16 plantable cell in screen space, matching the visual spec tile size.
+func _plot_cell_screen_rect(index: int) -> Rect2:
+	var center: Vector2 = _world.plot_centers[index]
+	var top_left := _world_to_screen(center - Vector2(PLANTABLE_CELL, PLANTABLE_CELL) * 0.5)
+	var bottom_right := _world_to_screen(center + Vector2(PLANTABLE_CELL, PLANTABLE_CELL) * 0.5)
+	return Rect2(top_left, bottom_right - top_left)
+
+
+func _union_plot_cells(indices: Array[int]) -> Rect2:
+	var united := Rect2()
+	var started := false
+	for index in indices:
+		if index < 0 or index >= _world.plot_centers.size():
+			continue
+		var cell := _plot_cell_screen_rect(index)
+		if not started:
+			united = cell
+			started = true
+		else:
+			united = united.merge(cell)
+	return united
+
+
+func _marker_screen_rect(world: Vector2) -> Rect2:
+	var top_left := _world_to_screen(world - Vector2(PLANTABLE_CELL, PLANTABLE_CELL) * 0.5)
+	var bottom_right := _world_to_screen(world + Vector2(PLANTABLE_CELL, PLANTABLE_CELL) * 0.5)
+	return Rect2(top_left, bottom_right - top_left)
+
+
+func _opening_action_blocked(box: Rect2) -> bool:
+	var height := float(_config.viewport_size.y)
+	if box.position.y < TOP_HUD_HEIGHT:
+		return true
+	if box.end.y > height - BOTTOM_HUD_HEIGHT:
+		return true
+	if box.end.x > OPENING_ACTION_RIGHT_MAX + 0.5:
+		return true
+	if box.position.x < 0.0:
+		return true
+	for index in range(_world.plot_count()):
+		if box.intersects(_plot_cell_screen_rect(index)):
+			return true
+	var north := _union_plot_cells(WEST_NORTH_PLOT_INDICES)
+	if north.size != Vector2.ZERO and box.intersects(north):
+		return true
+	var south := _union_plot_cells(SOUTH_PLOT_INDICES)
+	if south.size != Vector2.ZERO and box.intersects(south):
+		return true
+	var markers: Array[Vector2] = [
+		Vector2(104, 104), Vector2(72, 120), Vector2(88, 120),
+		Vector2(136, 136), Vector2(120, 120),
+	]
+	for marker in markers:
+		if box.intersects(_marker_screen_rect(marker)):
+			return true
+	return false
+
+
+## Prefer the spec spawn slot; if the camera moved, keep north and south rows clear.
+func _opening_action_box(box_size: Vector2) -> Rect2:
+	var north := _union_plot_cells(WEST_NORTH_PLOT_INDICES)
+	var preferred := Rect2(
+		OPENING_ACTION_LEFT,
+		north.position.y - OPENING_ACTION_GAP - box_size.y,
+		box_size.x,
+		box_size.y)
+	if not _opening_action_blocked(preferred):
+		return preferred
+	var east := Rect2(
+		north.end.x + OPENING_ACTION_GAP,
+		north.position.y - OPENING_ACTION_GAP - box_size.y,
+		box_size.x,
+		box_size.y)
+	if east.end.x > OPENING_ACTION_RIGHT_MAX:
+		east.position.x = OPENING_ACTION_RIGHT_MAX - box_size.x
+	if not _opening_action_blocked(east):
+		return east
+	var beside := Rect2(
+		north.end.x + OPENING_ACTION_GAP,
+		north.position.y,
+		box_size.x,
+		box_size.y)
+	if beside.end.x > OPENING_ACTION_RIGHT_MAX:
+		beside.position.x = OPENING_ACTION_RIGHT_MAX - box_size.x
+	if not _opening_action_blocked(beside):
+		return beside
+	return preferred
+
+
+func _draw_opening_action() -> void:
+	var text_size := _font.get_string_size(
+		OPENING_ACTION_LINE, HORIZONTAL_ALIGNMENT_LEFT, -1, OPENING_ACTION_FONT)
+	var box_size := Vector2(
+		text_size.x + OPENING_ACTION_PAD_X * 2.0,
+		text_size.y + OPENING_ACTION_PAD_Y * 2.0)
+	var box := _opening_action_box(box_size)
 	_canvas.draw_rect(box, HUD_BACKDROP)
-	_canvas.draw_rect(box, Color(0.85, 0.78, 0.55, 0.75), false, 1.5)
-	for i in range(lines.size()):
-		_canvas.draw_string(_font, Vector2(26, 88 + i * 24), lines[i],
-			HORIZONTAL_ALIGNMENT_LEFT, text_width + 4.0, font_size, REPORT_TEXT)
+	_canvas.draw_rect(box, OPENING_ACTION_BORDER, false, 1.0)
+	var baseline := box.position.y + OPENING_ACTION_PAD_Y + _font.get_ascent(OPENING_ACTION_FONT)
+	_canvas.draw_string(_font, Vector2(box.position.x + OPENING_ACTION_PAD_X, baseline),
+		OPENING_ACTION_LINE, HORIZONTAL_ALIGNMENT_LEFT, -1, OPENING_ACTION_FONT, OPENING_ACTION_COLOR)
 
 
 func _draw_yard_panel() -> void:
