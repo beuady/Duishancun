@@ -55,17 +55,18 @@
      - `Esc` / `Q`：关闭面板
 5. **全局快捷键**：
    - `T`：在 `NONE` 或 `YARD` 状态下调用 `try_end_day(player_pos)`。过夜院内与开面板同一判定：走近 `HouseDoor` / `RiceJar` / `PickleJar`、距该点 `≤ 18.0 px`。站在 `Spawn` 按 `T` 不过夜。在 `MARKET` 面板内不响应。
-   - `R`：任意时刻（含 `GAME_OVER` 与 `ending_shown` 状态）均可立即重开新局。
+   - `R`：任意时刻（含 `GAME_OVER`、`ending_shown` 与切图中）按 `R` 先打开确认弹窗，不立刻重开。确认键写死为 `Enter`，取消键写死为 `Esc`。`Enter` 才执行重开：回到第 1 天，人回家园 `Spawn`。`Esc` 关掉弹窗，本局完全不变。弹窗打开期间本局状态冻结：除 `Enter` 确认、`Esc` 取消外，其余玩法键和滚轮都不生效，至少包括 `Q`、`D`、`A`、`X`、`Backspace`、滚轮、`E`、`Space`、`T`、`P`、`U`、`F`、`WASD`、方向键、选种键、市场调份数键。`Q` 不得关掉底下的院内或卖菜面板。弹窗打开时再按 `R`，弹窗保持打开。若打开前是卖菜面板，确认用的 `Enter` 不得卖出。`GAME_OVER` 与结局同样先确认。细则见 `design/quick-specs/ux-feel-2026-12-19.md`。
    - 按键均忽略长按系统自动连发（`not event.echo`），防止误触多次过夜、多次卖菜或多次修房。唯一例外是 `MARKET` 面板调拟卖份数：连续加减由面板按住计时驱动，不把 `event.echo` 当作调份数输入，也不走 `event.echo` 连卖。
 
 ### States and Transitions
 
 | 输入模式（`PanelMode`） | 允许输入 | 离开条件 |
 |---|---|---|
-| `NONE`（自由行走） | `WASD`/方向键移动、选种、`E`/`Space` 互动、`T` 过夜、`R` 重开 | 走近 `HouseDoor` / `RiceJar` / `PickleJar` 且距该点 `≤ 18.0` 后按 `E` → `YARD`；市场按 `E` → `MARKET`；安居归零 → `LOCKED_GAME_OVER` |
-| `YARD`（院内面板） | `W/S`/滚轮选行、`D/E/F/A/X` 拨菜、`U` 修房、`P` 加工、`T` 过夜、`Esc/Q` 关闭、`R` 重开 | `Esc/Q` 或 `T` → `NONE`；过夜饿死 → `LOCKED_GAME_OVER` |
-| `MARKET`（卖菜面板） | `W/S`/滚轮选行、`A/D` 调份数、`E/Space/Enter` 卖、`F` 卖全样、`Esc/Q` 关闭、`R` 重开 | `Esc/Q` → `NONE` |
-| `LOCKED_GAME_OVER` | 仅 `R` 重开（其余全部忽略） | 按 `R` → `NONE`（新局第 1 天） |
+| `NONE`（自由行走） | `WASD`/方向键移动、选种、`E`/`Space` 互动、`T` 过夜、`R` 打开重开确认 | 走近 `HouseDoor` / `RiceJar` / `PickleJar` 且距该点 `≤ 18.0` 后按 `E` → `YARD`；市场按 `E` → `MARKET`；安居归零 → `LOCKED_GAME_OVER`；按 `R` → `CONFIRM_RESTART` |
+| `YARD`（院内面板） | `W/S`/滚轮选行、`D/E/F/A/X` 拨菜、`U` 修房、`P` 加工、`T` 过夜、`Esc/Q` 关闭、`R` 打开重开确认 | `Esc/Q` 或 `T` → `NONE`；过夜饿死 → `LOCKED_GAME_OVER`；按 `R` → `CONFIRM_RESTART` |
+| `MARKET`（卖菜面板） | `W/S`/滚轮选行、`A/D` 调份数、`E/Space/Enter` 卖、`F` 卖全样、`Esc/Q` 关闭、`R` 打开重开确认 | `Esc/Q` → `NONE`；按 `R` → `CONFIRM_RESTART` |
+| `LOCKED_GAME_OVER` | 仅 `R` 打开重开确认（其余全部忽略） | 按 `R` → `CONFIRM_RESTART`；`Enter` 确认后 → `NONE`（新局第 1 天）；`Esc` 后仍停在失败 |
+| `CONFIRM_RESTART` | 仅 `Enter` 确认重开、`Esc` 取消。其余玩法键和滚轮都不生效 | `Enter` → `NONE`（新局第 1 天）；`Esc` → 回到打开前的模式，本局不变 |
 
 ### Interactions with Other Systems
 
@@ -86,7 +87,8 @@
 - **If** 在 `MARKET` 面板卖出某作物的最后 1 份后该行消失：光标 `_panel_cursor` 自动钳位到剩余列表合法范围，`_market_sell_count` 重新同步为 `[1, available]`；若背篓已空则显示空背篓提示且按 `E/F` 安全无操作。
 - **If** 在 `YARD` 面板拨空全部物品后背篓与米缸都为空：光标归 `0`，按 `D/E/A/X` 安全无操作，不越界崩溃。
 - **If** 在 `YARD` 或 `MARKET` 面板打开时玩家按住 `WASD`：`W/S` 仅移动面板光标，`A/D` 仅调拨或调份数，角色在世界地图上不移动。
-- **If** `is_game_over == true`：禁止打开面板、禁止移动、禁止 `E`/`T`，只响应 `R` 重开。
+- **If** `is_game_over == true`：禁止打开面板、禁止移动、禁止 `E`/`T`。按 `R` 只打开确认，不立刻清档；`Esc` 后仍停在失败；`Enter` 后才重开。
+- **If** 确认弹窗已打开：除 `Enter`、`Esc` 外，其余玩法键和滚轮都不生效。院内或卖菜面板若打开前已开着，保持打开前的样子。切图中按 `R` 同样先出确认。
 - **If** 玩家同时按住 `W` 和 `D` 斜向走动：移动向量经归一化处理，斜向速度不超过直线速度 `player.speed`。
 
 ## Dependencies
@@ -116,8 +118,8 @@
 ## UI Requirements
 
 - 底部 HUD 在第一次成功播种之后显示一行简洁键位提示；开局第一眼不显示这行。院内与市场面板底部各自显示该面板的完整快捷键说明（`hud-feedback.md`）。
-- 屏幕下方实时显示上下文提示行（`hint_text`），明确告知「现在按 E 会做什么、花多少体力」。
-- **开局行动句出现/消失（不改 E/T 判定）**：新开一局或按 `R` 重开后，人在 `Spawn` 时显示「WASD 走到褐色的地里，按 E 播种。」仅走路、仅选种、在 `Spawn` 按 E、在 `Spawn` 按 T、打开又关闭院内面板，都不结束这句。播种前关掉院内面板后，若人尚未近田，行动句回到同一句。玩家走近任一块田（距田心 `< 32`），或本局成功播下第一块地，二者先到的那一帧必须消失。近田后不得继续显示开局行动句。细则见 `design/quick-specs/opening-guidance-2026-12-19.md`。
+- 屏幕下方实时显示上下文提示行（`hint_text`），明确告知「现在按 E 会做什么、花多少体力」。体力不够做当前提示对应的耗体力动作时，按 `E` 之前就要写出拒绝原因。
+- **开局行动句出现/消失（不改 E/T 判定）**：新开一局或确认重开后，人在 `Spawn` 时显示「WASD 走到褐色的地里，按 E 播种。」第一次按 `R` 只开确认，不算重开生效。仅走路、仅选种、在 `Spawn` 按 E、在 `Spawn` 按 T、打开又关闭院内面板，都不结束这句。播种前关掉院内面板后，若人尚未近田，行动句回到同一句。玩家走近任一块田（距田心 `< 32`），或本局成功播下第一块地，二者先到的那一帧必须消失。近田后不得继续显示开局行动句。细则见 `design/quick-specs/opening-guidance-2026-12-19.md`。
 
 ## Cross-References
 
@@ -141,7 +143,8 @@
 - **GIVEN** 角色打开 `MARKET` 面板且当前行 `available ≥ 2`、拟卖为 `1`，**WHEN** 点一下 `D`（或 `→`），**THEN** 拟卖立刻变成 `2`，预览跟着变；再点一下 `A`（或 `←`）立刻回到 `1`。短按期间金钱、背篓份数与该作物压价状态都不变。
 - **GIVEN** 角色打开 `MARKET` 面板且当前行 `available ≥ 8`、拟卖为 `1`，**WHEN** 按住 `D`（或 `→`）不放，**THEN** 按下瞬间先变成 `2`；随后有一段短暂停顿，份数停在 `2`；`0.40` 秒等待结束后第一次连调立刻发生，之后每隔 `0.08` 秒连续上升，能看到 `3`、`4`、`5` 依次出现，预览跟着变。全程不卖出。
 - **GIVEN** 角色打开 `MARKET` 面板、拟卖为 `2` 且该行 `available ≥ 4`，**WHEN** 按住 `E` 至少 1 秒再松开，**THEN** 只卖出这一笔 2 份，金钱只加这一笔的预览额，该行仍剩原来的 `available - 2`，不得出现第二笔卖出。`Space`、`Enter` 同样按住不连卖。
-- **GIVEN** `is_game_over == true`，**WHEN** 玩家按 `W`、`E`、`T`，**THEN** 全部被忽略无状态变化；**WHEN** 按 `R`，**THEN** 立即重置为第 1 天且恢复正常移动与互动。
+- **GIVEN** `is_game_over == true`，**WHEN** 玩家按 `W`、`E`、`T`，**THEN** 全部被忽略无状态变化；**WHEN** 按 `R`，**THEN** 先出确认弹窗，天数不变。**WHEN** 按 `Esc`，**THEN** 仍是失败画面。**WHEN** 再按 `R` 后按 `Enter`，**THEN** 重置为第 1 天且恢复正常移动与互动。
+- **GIVEN** 自由行走、院内面板、卖菜面板、切图中、失败或结局，**WHEN** 按 `R`，**THEN** 先出现确认弹窗，本局状态不变。**WHEN** 弹窗打开时按 `E`、`T`、`WASD`、`Q`、拨菜键或滚轮，**THEN** 不重开、不互动、不走路、不关原来的面板、不改选中行或份数。
 - **GIVEN** 角色站在田块与院子交界区域，**WHEN** 查看 `hint_text` 并按下 `E`，**THEN** 实际执行的动作与 `hint_text` 描述完全一致，且遵守 `market > mountain > house > well > nearest_plot` 优先级。
 
 ## Open Questions

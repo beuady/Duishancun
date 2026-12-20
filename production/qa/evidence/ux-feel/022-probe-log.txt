@@ -1,0 +1,37 @@
+scene change []  -> res://src/world/maps/map_farm_home.tscn accepted=1 switching=false pos=(120.0, 120.0)
+map ready: true
+viewport 1280x720 window=(1280, 720)
+portal radius=18.0 cooldown=0.35
+boot scene=res://src/world/maps/map_farm_home.tscn accepted=1 pos=(120.0, 120.0) spawn_marker=(120.0, 120.0)
+boot snapshot={ "day": 1, "stamina": 12, "basket": 2, "wild": 0, "jar": 4, "money": 50 }
+shot 022-01-spawn err=0 size=1280x720 scene=res://src/world/maps/map_farm_home.tscn pos=(120.0, 120.0)
+waypoint (88.0, 120.0) reached=false pos=(99.00316, 120.0) scene=res://src/world/maps/map_farm_home.tscn
+waypoint (88.0, 264.0) reached=true pos=(88.51132, 258.1491) scene=res://src/world/maps/map_farm_home.tscn
+waypoint (248.0, 264.0) reached=true pos=(243.0745, 263.8193) scene=res://src/world/maps/map_farm_home.tscn
+waypoint (248.0, 40.0) reached=true pos=(247.8854, 45.206) scene=res://src/world/maps/map_farm_home.tscn
+scene change [north] res://src/world/maps/map_farm_home.tscn -> res://src/world/maps/map_mountain.tscn accepted=2 switching=false pos=(248.0, 368.0)
+north done ok=true scene=res://src/world/maps/map_mountain.tscn transitions=1 pos=(248.0, 368.0) expected=(248, 368) dist=0.0
+north scene trail:  -> res://src/world/maps/map_farm_home.tscn accepted=1 switching=false pos=(120.0, 120.0) | res://src/world/maps/map_farm_home.tscn -> res://src/world/maps/map_mountain.tscn accepted=2 switching=false pos=(248.0, 368.0)
+after north snapshot={ "day": 1, "stamina": 12, "basket": 2, "wild": 0, "jar": 4, "money": 50 }
+shot 022-02-mountain-land err=0 size=1280x720 scene=res://src/world/maps/map_mountain.tscn pos=(248.0, 368.0)
+waypoint (248.0, 232.0) reached=true pos=(248.0, 237.3326) scene=res://src/world/maps/map_mountain.tscn
+waypoint (232.0, 232.0) reached=true pos=(236.6157, 233.5383) scene=res://src/world/maps/map_mountain.tscn
+forage msg=在堆山采了 1 捆山货放进背篓（可拨进米缸顶 2 份口粮，或去大平镇卖 14 文）！ before={ "day": 1, "stamina": 12, "basket": 2, "wild": 0, "jar": 4, "money": 50 } now={ "day": 1, "stamina": 9, "basket": 3, "wild": 1, "jar": 4, "money": 50 }
+shot 022-03-forage err=0 size=1280x720 scene=res://src/world/maps/map_mountain.tscn pos=(236.6157, 233.5383)
+waypoint (248.0, 360.0) reached=true pos=(247.6355, 354.5072) scene=res://src/world/maps/map_mountain.tscn
+scene change [return] res://src/world/maps/map_mountain.tscn -> res://src/world/maps/map_farm_home.tscn accepted=3 switching=false pos=(248.0, 32.0)
+return done ok=true scene=res://src/world/maps/map_farm_home.tscn transitions=1 pos=(248.0, 32.0) expected=(248, 32) dist=0.0
+return scene trail: res://src/world/maps/map_mountain.tscn -> res://src/world/maps/map_farm_home.tscn accepted=3 switching=false pos=(248.0, 32.0)
+after return kept=true before={ "day": 1, "stamina": 9, "basket": 3, "wild": 1, "jar": 4, "money": 50 } now={ "day": 1, "stamina": 9, "basket": 3, "wild": 1, "jar": 4, "money": 50 }
+shot 022-04-farm-return err=0 size=1280x720 scene=res://src/world/maps/map_farm_home.tscn pos=(248.0, 32.0)
+waypoint (248.0, 264.0) reached=true pos=(248.0, 258.6663) scene=res://src/world/maps/map_farm_home.tscn
+waypoint (600.0, 264.0) reached=true pos=(594.6295, 263.9187) scene=res://src/world/maps/map_farm_home.tscn
+scene change [market] res://src/world/maps/map_farm_home.tscn -> res://src/world/maps/map_market.tscn accepted=4 switching=false pos=(32.0, 264.0)
+market arrive ok=true scene=res://src/world/maps/map_market.tscn pos=(32.0, 264.0)
+after market kept=true before={ "day": 1, "stamina": 9, "basket": 3, "wild": 1, "jar": 4, "money": 50 } now={ "day": 1, "stamina": 9, "basket": 3, "wild": 1, "jar": 4, "money": 50 }
+shot 022-05-market-arrive err=0 size=1280x720 scene=res://src/world/maps/map_market.tscn pos=(32.0, 264.0)
+scene change [market] res://src/world/maps/map_market.tscn -> res://src/world/maps/map_farm_home.tscn accepted=5 switching=false pos=(608.0, 264.0)
+west return ok=true scene=res://src/world/maps/map_farm_home.tscn pos=(608.0, 264.0)
+after west return kept=true before={ "day": 1, "stamina": 9, "basket": 3, "wild": 1, "jar": 4, "money": 50 } now={ "day": 1, "stamina": 9, "basket": 3, "wild": 1, "jar": 4, "money": 50 }
+shot 022-06-farm-from-market err=0 size=1280x720 scene=res://src/world/maps/map_farm_home.tscn pos=(608.0, 264.0)
+RESULT north_transitions=1 return_transitions=1 mountain_scene=res://src/world/maps/map_mountain.tscn mountain_pos=(248.0, 368.0) farm_pos=(248.0, 32.0)

@@ -44,6 +44,42 @@ stories:
     estimate_days: 1
     blocker: ""
     completed: "2026-12-19"
+  - id: "021"
+    name: "没体力时按动作键前就能看见拒绝原因"
+    file: "production/epics/duishancun/story-021-stamina-hint-before-action.md"
+    priority: must-have
+    status: done
+    owner: "gameplay-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: "2026-12-19"
+  - id: "022"
+    name: "家园北口去堆山只切一次且落地必须是堆山"
+    file: "production/epics/duishancun/story-022-north-exit-to-mountain.md"
+    priority: must-have
+    status: done
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: "2026-12-19"
+  - id: "023"
+    name: "按 R 先出确认弹窗，Enter 重开，Esc 取消"
+    file: "production/epics/duishancun/story-023-restart-confirm-dialog.md"
+    priority: must-have
+    status: done
+    owner: "gameplay-programmer"
+    estimate_days: 1
+    blocker: ""
+    completed: "2026-12-19"
+  - id: "024"
+    name: "确认弹窗打开期间冻结面板键、拨菜、滚轮与卖菜 Enter"
+    file: "production/epics/duishancun/story-024-restart-confirm-freeze.md"
+    priority: must-have
+    status: done
+    owner: "gameplay-programmer"
+    estimate_days: 0.5
+    blocker: ""
+    completed: "2026-12-19"
   - id: "025"
     name: "声音资产初稿：6 条新作 BGM、共用雨声、底噪与必做短音"
     file: "production/epics/duishancun/story-025-audio-assets-draft.md"
@@ -72,3 +108,4 @@ stories:
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
+

@@ -288,10 +288,16 @@ func hint_text(zone: String, position: Vector2, crop_index: int) -> String:
 			return "按 E 在大平镇菜市场挑菜出售（今日赶集 %s 倍价！只卖背篓）" % config.hot_multiplier
 		return "按 E 在大平镇菜市场挑菜出售（只卖背篓，米缸不动）"
 	if zone == "mountain":
+		if not budget.can_afford(DayBudget.ACTION_FORAGE):
+			return _short_of_stamina(DayBudget.ACTION_FORAGE, "上堆山砍柴挖笋")
 		return "按 E 上堆山采山货（-%d体力，进背篓，可卖或拨进米缸）" % budget.cost_of(DayBudget.ACTION_FORAGE)
 	if zone == "house":
 		return homestead.house_hint_line(house_stage, money, welfare)
 	if zone == "well":
+		if _thirsty_plot_count() == 0:
+			return "水井：地里暂时不需要浇水。"
+		if not budget.can_afford(DayBudget.ACTION_WATER_FIELD):
+			return _short_of_stamina(DayBudget.ACTION_WATER_FIELD, "挑井水浇全田")
 		return "按 E 挑井水浇透全田（-%d体力）" % budget.cost_of(DayBudget.ACTION_WATER_FIELD)
 	var plot_index := nearest_plot_index(position)
 	if plot_index < 0:
@@ -299,6 +305,8 @@ func hint_text(zone: String, position: Vector2, crop_index: int) -> String:
 	var plot: Plot = plots[plot_index]
 	var fert_tag := "肥力%d·休" % plot.fertility if plot.fertility <= config.soil_fertility_min else "肥力%d" % plot.fertility
 	if plot.crop_index < 0:
+		if not budget.can_afford(DayBudget.ACTION_PLANT):
+			return _short_of_stamina(DayBudget.ACTION_PLANT, "播种")
 		var crop: CropType = config.crops[crop_index]
 		return "按 E 播种 %s（%d文，-%d体力，%d天熟｜%s）" % [
 			crop.display_name, crop.seed_cost, budget.cost_of(DayBudget.ACTION_PLANT), crop.days, fert_tag]
@@ -308,8 +316,44 @@ func hint_text(zone: String, position: Vector2, crop_index: int) -> String:
 		return "按 E 收获 %s（肥力→%d，可得%d份，进背篓）" % [
 			grown.display_name, int(preview["new_fertility"]), int(preview["yield"])]
 	if not plot.watered:
+		if not budget.can_afford(DayBudget.ACTION_WATER_PLOT):
+			return _short_of_stamina(DayBudget.ACTION_WATER_PLOT, "浇一块地")
 		return "按 E 浇水（-%d体力，加速生长｜%s）" % [budget.cost_of(DayBudget.ACTION_WATER_PLOT), fert_tag]
 	return "%s 生长中（已浇水 %d/%d天｜%s）" % [grown.display_name, plot.days, grown.days, fert_tag]
+
+
+## True when [method hint_text] is a stamina refusal, so the HUD can paint yellow
+## without guessing from the sentence.
+func hint_is_stamina_refusal(zone: String, position: Vector2, _crop_index: int) -> bool:
+	if is_ended():
+		return false
+	if zone == "market" or zone == "house":
+		return false
+	if zone == "mountain":
+		return not budget.can_afford(DayBudget.ACTION_FORAGE)
+	if zone == "well":
+		return _thirsty_plot_count() > 0 and not budget.can_afford(DayBudget.ACTION_WATER_FIELD)
+	var plot_index := nearest_plot_index(position)
+	if plot_index < 0:
+		return false
+	var plot: Plot = plots[plot_index]
+	if plot.crop_index < 0:
+		return not budget.can_afford(DayBudget.ACTION_PLANT)
+	if plot.days >= config.crops[plot.crop_index].days:
+		return false
+	if not plot.watered:
+		return not budget.can_afford(DayBudget.ACTION_WATER_PLOT)
+	return false
+
+
+## Yard-panel hint before P. Empty unless the selected row is a processable crop
+## and today's stamina cannot cover processing.
+func yard_process_stamina_hint(row_kind: String) -> String:
+	if row_kind != "crop":
+		return ""
+	if budget.can_afford(DayBudget.ACTION_PROCESS):
+		return ""
+	return _short_of_stamina(DayBudget.ACTION_PROCESS, "加工腌菜")
 
 
 # --- Field actions ---------------------------------------------------------
@@ -401,10 +445,7 @@ func water_field() -> String:
 	last_audio_cue = AudioCue.NONE
 	if is_ended():
 		return _locked_message()
-	var thirsty := 0
-	for plot in plots:
-		if _needs_water(plot):
-			thirsty += 1
+	var thirsty := _thirsty_plot_count()
 	if thirsty == 0:
 		return "水井：地里暂时不需要浇水。"
 	if not budget.can_afford(DayBudget.ACTION_WATER_FIELD):
@@ -931,6 +972,14 @@ func _needs_water(plot: Plot) -> bool:
 	if plot.crop_index < 0 or plot.watered:
 		return false
 	return plot.days < config.crops[plot.crop_index].days
+
+
+func _thirsty_plot_count() -> int:
+	var thirsty := 0
+	for plot in plots:
+		if _needs_water(plot):
+			thirsty += 1
+	return thirsty
 
 
 func _short_of_stamina(action: StringName, label: String) -> String:
