@@ -60,13 +60,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build/windows
-          "${RUNNER_TEMP}/godot" --headless --path . --export-release "Windows Desktop" build/windows/EarlyBreakfast.exe
+          "${RUNNER_TEMP}/godot" --headless --path . --export-release "Windows Desktop" build/windows/Duishancun.exe
           ls -lh build/windows
-          file build/windows/EarlyBreakfast.exe
+          file build/windows/Duishancun.exe
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: EarlyBreakfast-windows
+          name: Duishancun-windows
           path: build/windows/
           if-no-files-found: error
