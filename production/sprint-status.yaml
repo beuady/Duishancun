@@ -14,7 +14,7 @@ goal: "把第 2 段「变质 + 压价」做进游戏：速生菜隔天变蔫，�
 start: "2026-12-17"
 end: "2026-12-23"
 generated: "2026-12-17"
-updated: "2026-12-19"
+updated: "2026-12-20"
 
 stories:
   - id: "003"
@@ -104,8 +104,9 @@ stories:
     name: "听辨验收：混音让路、画面兜底与规格全文收口"
     file: "production/epics/duishancun/story-027-audio-listen-accept.md"
     priority: must-have
-    status: in-progress
+    status: done
     owner: "gameplay-programmer"
     estimate_days: 1
     blocker: ""
+    completed: "2026-12-20"
 

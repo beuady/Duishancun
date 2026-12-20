@@ -61,4 +61,4 @@ brief 的 6 条 Features：
 | 26 | 4 移动与互动 | 024 确认弹窗打开期间冻结面板键、拨菜、滚轮与卖菜 Enter | Core | Integration | Complete | N/A |
 | 27 | 音效与背景音乐 | 025 声音资产初稿：6 条新作 BGM、共用雨声、底噪与必做短音 | Polish | Config/Data | Complete | N/A |
 | 28 | 音效与背景音乐 | 026 播放挂钩：分地图晴雨 BGM、雨声底噪与必做短音 | Polish | Integration | Complete | N/A |
-| 29 | 音效与背景音乐 | 027 听辨验收：混音让路、画面兜底与规格全文收口 | Polish | Visual/Feel | Ready | N/A |
+| 29 | 音效与背景音乐 | 027 听辨验收：混音让路、画面兜底与规格全文收口 | Polish | Visual/Feel | Complete | N/A |
